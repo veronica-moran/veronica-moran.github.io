@@ -6,7 +6,7 @@ categories: [Geospatial, Aquaculture, R]
 bibliography: references.bib
 citation:
     url: https://veronica-moran.github.io/posts/2026-11-24-eez-aquaculture/
-image: ../../images/oyster_farm.jpeg
+image: oyster_farm.jpeg
 draft: false # false = posts to website, true = saves as a draft
 format:
   html:

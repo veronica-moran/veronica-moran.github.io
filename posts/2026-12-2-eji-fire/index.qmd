@@ -6,7 +6,7 @@ categories: [Remote Sensing, Geospatial Analysis, Python]
 # bibliography: references.bib
 citation:
   url: https://veronica-moran.github.io/posts/2026-12-2-eji-fire/
-image: ../../images/palisades_mt.jpquarto renderg
+image: palisades_mt.jpg
 draft: false # false = posts to website, true = saves as a draft
 format:
   html:

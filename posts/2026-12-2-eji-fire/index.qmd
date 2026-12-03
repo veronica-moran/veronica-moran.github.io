@@ -20,7 +20,7 @@ https://github.com/veronica-moran/palisades-eaton-eji.git
 
 
 
-![Figure 1. Palisades Fire. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palisades_Playa_Vista.jpg)](images/palisades_mt.jpg){width=95%}
+![Figure 1. Palisades Fire. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palisades_Playa_Vista.jpg)](palisades_mt.jpg){width=95%}
 
 
 # Background
@@ -421,7 +421,7 @@ eaton_tracts = eaton_clip
 
 # Environmental Impacts and Community Response
 
-![Figure 2. Eaton home engulfed in flames. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2025_Southern_California_fires_and_the_United_States_Forest_Service_(USFS)_-_Eaton_Fire_Initial_Attack_(54263456529).jpg)](images/eaton_fire.jpg){width=95%}
+![Figure 2. Eaton home engulfed in flames. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2025_Southern_California_fires_and_the_United_States_Forest_Service_(USFS)_-_Eaton_Fire_Initial_Attack_(54263456529).jpg)](eaton_fire.jpg){width=95%}
 
 ## False Color Imagery: Palisades and Eaton Fire Burn Scars 
 Palisades and Eaton fire scars, outlined in blue, are shown using false-color Landsat 8 imagery. Shortwave infrared (SWIR), near-infrared (NIR), and red bands are displayed in the red, green and blue channels to highlight differences in land cover. SWIR is strongly absorbed by water and moisture in leaves. When vegetation is burned or removed, exposed soil and burned areas reflect more SWIR and less NIR. Healthy vegetation strongly reflects NIR and due to chlorophyll strongly absorbs red light. These differences in how land cover absorbs or reflects light cause burn scars to appear red or rust colored, healthy vegetation to appear bright green, and water to appear black or dark blue [3].
@@ -563,7 +563,7 @@ Additional social vulnerability variables, such as unemployment, disability stat
 
 
 
-![Figure 3. Eaton fire wreckage. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eaton_Fire_-_4283820946.jpg)](images/eaton_home.jpg){width=95%}
+![Figure 3. Eaton fire wreckage. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eaton_Fire_-_4283820946.jpg)](eaton_home.jpg){width=95%}
 
 
 ## References

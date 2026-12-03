@@ -1,0 +1,535 @@
+---
+title: "Ocean Cultivation: Farming of the Future?"
+description: "Mapping Bivalve Aquaculture Suitability Along the U.S. West Coast"
+date: 11-24-2026
+categories: [Geospatial, Aquaculture, R]
+bibliography: references.bib
+citation:
+    url: https://veronica-moran.github.io/posts/2026-11-24-eez-aquaculture/
+image: ../../images/oyster_farm.jpeg
+draft: false # false = posts to website, true = saves as a draft
+format:
+  html:
+    code-fold: true
+    toc: true
+    html-table-processing: none
+---
+
+![Researcher surveys an intertidal oyster farm in Washington. Photo: NOAA Fisheries.](oyster_farm.jpeg)
+
+# Background
+
+As global seafood demand continues to increase, marine aquaculture expansion is being assessed as an economically and resource-efficient way to meet those needs [2]. Marine aquaculture consists of breeding, rearing, and harvesting marine animals and plants [1]. Constraints for potential marine aquaculture include depth, temperature, dissolved oxygen, phytoplankton availability, shipping traffic, oil rigs, and marine protected areas [3]. The U.S. Exclusive Economic Zone (EEZ) extends no more than 200 nautical miles from the U.S. territorial sea baseline, and the U.S. has sovereign rights to explore, exploit, conserve, and manage natural resources within that boundary [4]. Within these federal waters, NOAA is identifying Aquaculture Opportunity Areas, regions evaluated as suitable for sustainable commercial aquaculture [2].
+
+Responsibly managed commercial aquaculture has been identified as an environmentally sustainable method for producing protein [1]. However, sustainability and affordability depend on cultivating species with low resource requirements, regulations that protect natural resources and communities, and limiting impacts on water quality, wild fish populations, and local fisheries [5].
+
+The environmental impacts of aquaculture vary widely depending on the species farmed and the [methods used](https://oceana.org/sites/default/files/994812/Aquaculutre_InfographicFinal.jpg). Finfish cultivation affects the local environment through excess waste and nutrients, the spread of parasites and disease to wild fish, and escaped fish that compete and interbreed with wild populations [5]. Offshore farms can also affect marine wildlife through entanglement and marine debris [7].
+
+Bivalves are filter feeders that require fewer resources to grow. They remove phytoplankton, organic matter, and excess nutrients from the water, improving water clarity and quality [10]. Bivalve aquaculture farms can function as reefs, creating habitat for fish and invertebrates [10]. 
+
+![Cluster of bottom-culture oysters in eelgrass. Photo: NOAA Fisheries.](oyster_bottom.jpg){width=70%}
+
+Bivalve cultivation can also have some negative environmental impacts [6]. These farms can impact eelgrass beds, which provide important habitat for many marine species [6]. Different growing methods can have varying effects on eelgrass [6]. Off-bottom aquaculture can reduce light reaching the seafloor, decreasing eelgrass reproduction, density, and percent cover, but it can also stabilize sediment [6]. On-bottom aquaculture can compete with eelgrass for space, decreasing its density and biomass, but it may also increase eelgrass growth [6].
+
+When evaluating regions of the EEZ for potential Aquaculture Opportunity Areas, it is important to consider not only species suitability but also other environmental constraints, placement, and scale of aquaculture operations to minimize impacts on surrounding marine ecosystems.
+
+# Purpose
+
+*This analysis identifies which West Coast EEZ regions have suitable temperature and depth conditions for oyster and scallop aquaculture, and considers the limitations and risks of expanding ocean cultivation.*
+
+# Data and Methods
+
+## Libraries
+
+R libraries used in this analysis:
+
+- `sf`
+- `terra`
+- `tidyverse`
+- `tmap`
+- `here`
+- `gt`
+
+```{r}
+#| message: false
+library(sf)
+library(terra)
+library(tidyverse)
+library(tmap)
+library(here)
+library(gt)
+```
+
+## Data Sources
+
+### Species Suitability: Depth and Sea Surface Temperature
+
+This analysis compares a well-established aquaculture species, oysters (*Crassostrea* spp.), with a potential new one, the Pacific calico scallop (*Argopecten ventricosus*).
+
+Oysters can tolerate a wide range of environmental conditions and have relatively fast growth rates, making them suitable for aquaculture [10]. A single oyster can filter up to 50 gallons of water per day [10].
+
+The Pacific calico scallop was selected from SeaLifeBase's list of species with potential for U.S. aquaculture, which identifies it as native to the U.S. and farmed commercially elsewhere but rarely or never cultivated locally [8].
+
+Temperature and depth suitable ranges for oysters and Pacific calico scallop were obtained from the [SeaLifeBase website](https://www.sealifebase.ca/search.php?__cf_chl_tk=dcPyoh_45Iaw0CJFNn99f7C3VRL3d8fprSGSM7dbyY4-1794201298-1.0.1.1-X51KmLlZhcEOIGMnNls7ti8ydyLM.wHWBIRZtwkrn3U).
+
+
+```{r}
+oysters_sr <- list(
+  species_name = "Oysters",
+  min_sst = 11,
+  max_sst = 30,
+  min_depth = -70,
+  max_depth = 0
+)
+
+scallop_sr <- list(
+  species_name = "Pacific calico scallop",
+  min_sst = 11,
+  max_sst = 28.5,
+  min_depth = -180,
+  max_depth = 0
+)
+```
+
+```{r}
+#| echo: false
+
+suitability_ranges <- bind_rows(oysters_sr, scallop_sr)
+mist <- "#edf2f2"
+
+suitability_ranges |>
+  gt() |>
+  tab_header(
+    title = "Species Suitability Ranges"
+  ) |>
+    tab_spanner(
+    label = "Depth (m)",
+    columns = c(min_depth, max_depth)
+  ) |>
+  tab_spanner(
+    label = "Sea Surface Temperature (°C)",
+    columns = c(min_sst, max_sst)
+  ) |>
+  cols_label(
+    species_name = "Species",
+    min_sst = "Minimum",
+    max_sst = "Maximum",
+    min_depth = "Minimum",
+    max_depth = "Maximum"
+  ) |>
+  cols_align(align = "center") |>
+  fmt_number(
+    columns = c(min_sst, max_sst, min_depth, max_depth),
+    decimals = 1,
+    drop_trailing_zeros = TRUE
+  ) |>
+    tab_options(
+      table.width = pct(80),
+      table.background.color = mist,
+      heading.background.color = mist,
+      column_labels.background.color = mist,
+      row.striping.include_table_body = FALSE
+)|> 
+    tab_style(
+      style = cell_text(weight = "bold"),
+      locations = list(
+        cells_title(),
+        cells_column_labels())
+        )
+```
+
+### Exclusive Economic Zones
+
+Exclusive Economic Zone boundaries, which mark the waters where the U.S. manages marine resources, were obtained from [Marineregions.org](https://www.marineregions.org/eez.php). The West Coast EEZ is divided into five regions of interest: Washington, Oregon, Northern California, Central California, and Southern California.
+
+```{r}
+#| output: false
+regions <- st_read(here("posts/2026-11-24-eez-aquaculture/data/wc_regions_clean.shp"))
+```
+
+### Bathymetry
+
+[General Bathymetric Chart of the Oceans (GEBCO)](https://www.gebco.net/data-products/gridded-bathymetry-data#area) bathymetry data was used to identify waters within each species' suitable depth range.
+
+```{r}
+#| output: false
+depth <- rast(here("posts/2026-11-24-eez-aquaculture/data/depth.tif"))
+```
+
+### Sea Surface Temperature
+
+Annual average sea surface temperature (SST) rasters for 2008–2012 from [NOAA’s 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php) were used to identify waters within each species' suitable temperature range.
+
+```{r}
+#| output: false
+# Reading in rasters and shapefile
+
+annual_temp_08 <- rast(here("posts/2026-11-24-eez-aquaculture/data/average_annual_sst_2008.tif"))
+
+annual_temp_09 <- rast(here("posts/2026-11-24-eez-aquaculture/data/average_annual_sst_2009.tif"))
+
+annual_temp_10 <- rast(here("posts/2026-11-24-eez-aquaculture/data/average_annual_sst_2010.tif"))
+
+annual_temp_11 <- rast(here("posts/2026-11-24-eez-aquaculture/data/average_annual_sst_2011.tif"))
+
+annual_temp_12 <- rast(here("posts/2026-11-24-eez-aquaculture/data/average_annual_sst_2012.tif"))
+
+# Stacking temperature rasters
+temp_stack <- c(annual_temp_08, annual_temp_09, annual_temp_10, annual_temp_11, annual_temp_12)
+```
+
+
+## Analysis Workflow
+
+### Aligning the Rasters
+
+To find suitable areas that meet each species' temperature and depth requirements, both datasets needed to use the same map projection and align on the same grid.
+
+Sea surface temperature rasters were reprojected to match the bathymetry CRS, averaged across 2008–2012, and converted from Kelvin to degrees Celsius. The bathymetry raster was then cropped and resampled to match the SST raster's extent, resolution, and alignment, so the two layers could be combined cell by cell using map algebra. Checks confirmed that both rasters share the same resolution, extent, and CRS.
+
+```{r}
+#| output: false
+#| warning: false
+# Checking if coordinate reference systems match
+if (st_crs(regions) == st_crs(depth)) {
+  print("Coordinate reference systems match")
+} else {
+  warning("Updating regions CRS to match bathymetry CRS")
+
+   # Transform EEZ regions (vector) to match depth CRS,
+  regions <- st_transform(
+    regions,
+    crs(depth)
+  )
+}
+
+
+if (crs(temp_stack) == crs(depth)) {
+  print("Coordinate reference systems match")
+} else {
+  warning("Updating coordinate reference system to match")
+  
+  # Transform raster to match depth CRS
+  temp_stack <- project(
+    temp_stack,
+    crs(depth)
+  )
+}
+
+
+
+
+# Mean SST from 2008-2012
+mean_sst <- app(temp_stack, mean, na.rm = TRUE)
+
+# Convert mean SST from Kelvin to Celsius
+mean_sst <- mean_sst - 273.15
+
+# Crop depth to SST extent
+depth_crop <- crop(depth, mean_sst)
+
+# Resample cropped depth to match SST resolution and alignment
+depth_resampled <- resample(
+  depth_crop,
+  mean_sst,
+  method = "bilinear"
+)
+
+
+
+
+# Checking resolution, extent, and crs
+
+# Check Resolution
+if (all(res(depth_resampled) == res(mean_sst))) {
+  print("Resolutions match")
+} else {
+  warning("Resolutions don't match")
+}
+
+# Check Resolution
+if (all(res(depth_resampled) == res(mean_sst))) {
+  print("Extents match")
+} else {
+  warning("Extents don't match")
+}
+
+# Check crs
+
+if (crs(depth) == crs(mean_sst)) {
+  print("Coordinate reference systems match")
+} else {
+  warning("Coordinate reference systems to don't match")}
+
+# Check if depth and SST can be stacked
+depth_sst <- c(depth_resampled, mean_sst)
+
+
+```
+
+### Measuring Area Within Each Region
+
+To identify the total suitable area within each region, each grid cell within the EEZ needed to be labeled by region and given an area.
+
+EEZ region polygons were rasterized using region ID to match the SST raster. Cell area was calculated in square kilometers and masked to EEZ boundaries.
+
+```{r}
+# Rasterizing EEZ regions using region IDs
+region_rast <- terra::rasterize(regions, mean_sst, field = "rgn_id")
+
+# Calculating cell area as km^2
+cell_area <- cellSize(mean_sst) / 1e6
+
+# Masking cell sizes to EEZ regions
+eez_cell_area<- mask(cell_area, regions)
+```
+
+### Creating a Function
+
+A function was created to make the analysis reproducible using the known suitable temperature and depth ranges of any species. The function finds locations where both temperature and depth fall within a species' suitable range, then totals that area for each region.
+
+This function calculated and mapped suitable EEZ habitat for oysters and the Pacific calico scallop, using the following arguments:
+
+- `min_sst` - minimum suitable sea surface temperature (°C)
+- `max_sst` - maximum suitable sea surface temperature (°C)
+- `min_depth` - minimum suitable depth (m, negative below sea level)
+- `max_depth` - maximum suitable depth (m)
+- `species_name` - species name used to label the map and table
+
+The SST and depth rasters were reclassified, assigning suitable cells a value of 1 and unsuitable cells 0. The two suitability rasters were then multiplied together, and only cells that met both SST and depth suitability remained assigned as 1. Unsuitable cells were converted to NA, and suitable cells were multiplied by the cell area. Suitable habitat area was then summed within each EEZ region, joined with the EEZ shapefile, and returned as a map and summary table.
+
+```{r}
+# Function for creating mapping suitable Exclusive Economic Zones for Aquaculture
+suitable_eez <- function(species) {
+
+  min_sst <- species$min_sst
+  max_sst <- species$max_sst
+  min_depth <- species$min_depth
+  max_depth <- species$max_depth
+  species_name <- species$species_name
+
+# Reclassifying SST for species suitability
+sst_rcl <- matrix(
+  c(
+    -Inf, min_sst, 0,
+    min_sst, max_sst, 1,
+    max_sst, Inf, 0
+  ),
+  ncol = 3,
+  byrow = TRUE
+)
+
+# Reclassify sst based on species sst suitability range
+sst_stbl <- classify(mean_sst, rcl = sst_rcl)
+
+
+# Reclassifying depth for species suitability
+depth_rcl <- matrix(
+  c(
+    -Inf, min_depth, 0,
+    min_depth, max_depth, 1,
+    max_depth, Inf, 0
+  ),
+  ncol = 3,
+  byrow = TRUE
+)
+
+# Reclassify depth based on species depth suitability range
+depth_stbl<- classify(depth_resampled, rcl = depth_rcl)
+
+# Combining suitability rasters
+habitat_stbl <- lapp(c(sst_stbl, depth_stbl), fun=function(sst, depth)sst * depth)
+
+names(habitat_stbl) <- "suitability"
+
+# Changing cells less than 1 to NA
+habitat_stbl[habitat_stbl < 1] <- NA
+
+# Calculating area for each suitable habitat cell
+area_stbl <- habitat_stbl * eez_cell_area
+
+# Summing suitable habitat area for each EEZ region
+total_suitable_area <- zonal(
+  area_stbl,
+  region_rast,
+  fun = "sum",
+  na.rm = TRUE)|>
+  rename(suitable_area_km2 = suitability)
+
+# Joining total suitable habitat to EEZ regions
+regions_area <- regions |>
+  left_join(
+    total_suitable_area,
+    by = "rgn_id"
+  )
+
+# Creating summary table of suitable area
+area_table <- regions_area |>
+  st_drop_geometry() |>
+  select(rgn, suitable_area_km2) |>
+  arrange(desc(suitable_area_km2)) |> 
+  mutate(percent = suitable_area_km2 / sum(suitable_area_km2) * 100) |> 
+  gt() |>
+  tab_header(
+  title = species_name,
+  subtitle = "Aquaculture Suitability Area"
+)|>
+  cols_label(
+    rgn = "Region",
+    suitable_area_km2 = "Suitable Area (km²)"
+  ) |>
+  cols_align(align = "center") |>
+  fmt_number(
+    columns = suitable_area_km2,
+    decimals = 0
+  ) |> fmt_number(columns = percent,     decimals = 1,
+    pattern = "{x}%") |>
+cols_label(percent = "Percent of Total Suitable Area") |> 
+  tab_options(
+    table.width = pct(80),
+    table.background.color = mist,
+    heading.background.color = mist,
+    column_labels.background.color = mist,
+    row.striping.include_table_body = FALSE
+  ) |> 
+    tab_style(
+      style = cell_text(weight = "bold"),
+      locations = list(
+        cells_title(),
+        cells_column_labels())
+        )
+
+# Creating map of suitable area by EEZ region
+habitat_map <- 
+  tm_basemap("Esri.NatGeoWorldMap", zoom = 5, alpha = 0.55) +
+  tm_shape(regions_area) +
+  tm_polygons(
+    fill = "suitable_area_km2",
+    fill.scale = tm_scale_continuous(
+      values = c("#f0f9e8", "#a1dab4", "#41b6c4", "#1c9099", "#016c59")
+    ),
+    fill.legend = tm_legend(
+      title = "Suitable Area (km²)",
+      position = tm_pos_out("right", "center")
+    ),
+    col = "black",
+    lwd = 1
+  ) + 
+  tm_text("rgn", size = 0.62, fontface = "bold",
+        bgcol = "white", bgcol_alpha = 0.4)+
+  tm_compass(position = c("left", "top"), size = 1.5) +
+  tm_scalebar(position = c("left", "bottom"), width = 9) +
+  tm_title(
+    paste0(species_name, ": Suitable Area by EEZ Region"),
+    position = tm_pos_out(
+      "center",
+      "top",
+      pos.h = "center"
+    ), size = 1
+  ) +
+  tm_layout(
+    inner.margins = c(0.08, 0.10, 0.02, 0.02),
+    component.autoscale = FALSE,
+    bg.color = mist,
+    outer.bg.color = mist
+  )
+
+return(list(
+  table = area_table,
+  map = habitat_map
+))
+}
+```
+
+# EEZ Suitability Results
+
+## Oysters (*Crassostrea* spp.) Suitability
+
+Oysters are an important food source for coastal communities worldwide. Global production has grown dramatically since 1950, reaching 7 million tons in 2022 and making oysters the world's leading aquaculture species by weight [11]. Oyster aquaculture in Asia accounts for 95% of the world's oyster production [11]. In 2022, the U.S. produced 29.7 million pounds of oysters, valued at $199 million [10]. Bivalve cultivation is a growing segment of the U.S. seafood industry [12].
+
+The Central California EEZ region had the highest amount of total suitable habitat at approximately 4,390 km², followed by Southern California at 3,348 km² and Washington at 3,063 km². The regions with the lowest total suitable habitat were Oregon and Northern California, which contained 1,381 km² and 340 km², respectively.
+
+```{r}
+#| fig-height: 7
+#| fig-width: 6
+#| fig-align: center
+#| warning: false
+#| echo: false
+oysters_results <- suitable_eez(oysters_sr)
+
+oysters_results$map
+
+oysters_results$table
+```
+
+Central and Southern California EEZ regions contain more than 60% of all suitable oyster habitat on the West Coast.
+
+## Pacific Calico Scallop (*Argopecten ventricosus*) Suitability
+
+The Pacific calico scallop (*Argopecten ventricosus*) was historically harvested in southern California, but overexploitation beginning in the early 1900s led to the fishery's decline by the 1950s [8]. In 1954, the California Fish and Game Commission set protections for this species [8]. Commercial fisheries and aquaculture of these scallops have operated in Mexico since the 1980s, and it is now one of the most commercially important scallop species in the country [9]. Because the species tolerates a wide range of temperatures, depths, and salinities and has high commercial value, it has strong potential for aquaculture development in California [8,9].
+
+Oregon had the highest suitable area at approximately 10,799 km², followed by Central California at 9,113 km². Southern California and Washington had similar amounts of suitable habitat, with 7,986 km² and 7,815 km², respectively. Northern California had the lowest total suitable habitat at 1,367 km².
+
+```{r}
+#| fig-height: 7
+#| fig-width: 5.75
+#| fig-align: center
+#| warning: false
+#| echo: false
+scallop_results <- suitable_eez(scallop_sr)
+
+scallop_results$map
+
+scallop_results$table
+```
+
+Suitable scallop habitat is spread more evenly along the coast compared to oysters. Four of the five regions each contain 20–30% of the total suitable area.
+
+# Conclusion
+
+## Key Findings
+
+Suitable aquaculture habitat varied among EEZ regions and between oysters and Pacific calico scallops. Central California had the highest total suitable area for oysters, and Oregon had the highest total suitable area for Pacific calico scallops. Pacific calico scallops had more total suitable habitat across all regions compared to oysters. Northern California had the lowest total suitable area for both oysters and Pacific calico scallops. The wider suitable depth range for scallops (0–180 m) compared to oysters (0–70 m) likely contributed to this difference, as the suitable temperature ranges were relatively similar. Central and Southern California accounted for more than 60% of the total suitable oyster habitat, whereas suitable scallop habitat was more evenly distributed along the West Coast. This analysis shows how species-specific habitat requirements can limit or expand the areas within EEZ regions that may have potential for aquaculture.
+
+## Limitations
+
+This analysis only considered sea surface temperature and depth when identifying suitable aquaculture habitat. Other environmental variables that can affect species suitability, such as dissolved oxygen, salinity, and phytoplankton availability, were not considered. Additionally, areas identified as suitable may overlap with marine protected areas, shipping routes, oil rigs, and other infrastructure in EEZ regions. 
+
+Sea surface temperature data used in this analysis were averaged across 2008–2012 and may not be representative of current ocean conditions. Using annual averages also does not account for seasonal temperature variations or extreme temperature events that may affect species growth and survival.
+
+While this analysis identified the total amount of suitable habitat within each EEZ region, the maps do not show the specific locations of suitable habitat within those regions.
+
+## Future Directions
+
+Future analyses could incorporate additional environmental variables and spatial constraints to better assess the potential for aquaculture development within the West Coast EEZ. Incorporating more recent sea surface temperature data and climate projections could help identify changes in suitable aquaculture habitat over time. Suitability mapping could be used to identify sites for bivalve restoration, not just commercial farming.
+
+When identifying potential locations for offshore aquaculture, it is also important to consider the distribution of marine wildlife and ecologically important habitats. Potential threats to marine wildlife from offshore aquaculture include changes in behavior, habitat exclusion, and entanglement in nets and mooring lines [7]. Marine mammals have been documented becoming entangled in bivalve farm gear [7]. Pinnipeds and cetaceans are the marine mammals most often involved in direct interactions with aquaculture farms, since they are widely distributed and must surface to breathe. Large, less agile baleen whales are considered more vulnerable to entanglement, and animals that roll when caught may become wrapped. Aquaculture farms can contribute to marine debris through the loss of gear, including ropes, nets, buoys, and plastics [7]. Marine debris can degrade marine habitats, entangle wildlife, be ingested by wildlife and bioaccumulate in the food web [7].
+
+This analysis provides an initial understanding of where suitable temperature and depth conditions exist for oyster and Pacific calico scallop aquaculture. However, additional environmental, ecological, social, and economic factors need to be considered when identifying potential areas for aquaculture development.
+
+![An oyster farm in washington. Photo: NOAA Fisheries.](farm.jpg){width=70%}
+
+# References
+
+[1] NOAA Fisheries. (n.d.). *Aquaculture*. National Oceanic and Atmospheric Administration. https://www.fisheries.noaa.gov/topic/aquaculture [Accessed November 7, 2026]
+
+[2] National Centers for Coastal Ocean Science. (2021, October 19). *Aquaculture opportunity areas for federal waters of the United States Exclusive Economic Zone*. National Oceanic and Atmospheric Administration. https://coastalscience.noaa.gov/project/aquaculture-opportunity-areas-for-federal-waters-of-the-united-states-exclusive-economic-zone/ [Accessed November 7, 2026]
+
+[3] Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. (2017). *Mapping the global potential for marine aquaculture*. *Nature Ecology & Evolution, 1*, 1317–1324. https://doi.org/10.1038/s41559-017-0257-9
+
+[4] National Oceanic and Atmospheric Administration. (2026, September 23). *What is the EEZ?* National Ocean Service. https://oceanservice.noaa.gov/facts/eez.html [Accessed November 7, 2026]
+
+
+[6] Bridget E. Ferriss, Letitia L. Conway-Cranos, Beth L. Sanderson, Laura Hoberecht,Bivalve aquaculture and eelgrass: A global meta-analysis, Aquaculture, Volume 498, 2019, Pages 254-262, ISSN 0044-8486, https://doi.org/10.1016/j.aquaculture.2018.08.046 https://www.sciencedirect.com/science/article/pii/S0044848618311797 [Accessed November 25]
+
+[7] Bath, G. E., Price, C. A., Riley, K. L., & Morris, J. A., Jr. (2023). A global review of protected species interactions with marine aquaculture. Reviews in Aquaculture, 15(4), 1686–1719. https://doi.org/10.1111/raq.12811
+
+[8] Palomares, M.L.D. and D. Pauly. 2024. “SeaLifeBase.” https://www.sealifebase.org.
+
+[9] Huo, Y.; Pritzl, J.; Drawbridge, M. Effect of Stocking Rate on Growth of Pacific Calico Scallop (Argopecten ventricosus) Spat in Land-Based Downweller and Upweller Nursery Systems. Fishes 2026, 11, 428.
+
+[10] NOAA Fisheries. (2026, April 13). Pacific oyster. National Oceanic and Atmospheric Administration. https://www.fisheries.noaa.gov/species/pacific-oyster [Accessed November 25, 2026]
+
+[11] Qi Li, Gaowei Jiang, Ximing Guo, Vengatesen Thiyagarajan, Chapter 13 - Oyster aquaculture, Genetic Breeding and Aquaculture of Shellfish, Academic Press, 2026, Pages 303-324, ISBN 9780443336065, https://doi.org/10.1016/B978-0-443-33606-5.00023-0. (https://www.sciencedirect.com/science/article/pii/B9780443336065000230)
+
+[12] https://www.fisheries.noaa.gov/insight/understanding-shellfish-aquaculture

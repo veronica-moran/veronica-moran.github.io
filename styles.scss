@@ -11,7 +11,7 @@ $black: #000000;
 $teal2: #15616D;
 $charcoal: #313131;
 $fog: #BED1D0;
-
+$mist: #edf2f2;
 
 // Assign to Quarto Sass variables
 $navbar-bg: $peacock;        // navbar background
@@ -22,7 +22,7 @@ $body-color: $charcoal;        // page text
 $footer-bg: $grayteal;        // footer background
 $footer-fg: $charcoal;
 $link-color: $charcoal;    // hyperlinks
-$code-bg: $teal;          // inline code background
+$code-bg: $mist;          // inline code background
 $code-color: $black;      // inline code text
 
 /*-- scss:defaults --*/
@@ -45,3 +45,8 @@ h1, h2 {
   letter-spacing: 5px;
   font-weight: 800;
 }
+
+.ref-link {
+  text-decoration: none;
+}
+

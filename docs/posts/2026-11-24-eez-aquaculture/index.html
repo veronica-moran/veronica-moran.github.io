@@ -64,7 +64,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -83,7 +103,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f322dacbe51a40f58f1c5c477e399788.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-f4fb00ead094fe9fff7e7a4e1ee9472f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -241,6 +261,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   <li><a href="#future-directions" id="toc-future-directions" class="nav-link" data-scroll-target="#future-directions">Future Directions</a></li>
   </ul></li>
+  <li><a href="#data-sources-1" id="toc-data-sources-1" class="nav-link" data-scroll-target="#data-sources-1">Data Sources</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -260,22 +281,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="background" class="level1">
 <h1>Background</h1>
-<p>As global seafood demand continues to increase, marine aquaculture expansion is being assessed as an economically and resource-efficient way to meet those needs [2]. Marine aquaculture consists of breeding, rearing, and harvesting marine animals and plants [1]. Constraints for potential marine aquaculture include depth, temperature, dissolved oxygen, phytoplankton availability, shipping traffic, oil rigs, and marine protected areas [3]. The U.S. Exclusive Economic Zone (EEZ) extends no more than 200 nautical miles from the U.S. territorial sea baseline, and the U.S. has sovereign rights to explore, exploit, conserve, and manage natural resources within that boundary [4]. Within these federal waters, NOAA is identifying Aquaculture Opportunity Areas, regions evaluated as suitable for sustainable commercial aquaculture [2].</p>
-<p>Responsibly managed commercial aquaculture has been identified as an environmentally sustainable method for producing protein [1]. However, sustainability and affordability depend on cultivating species with low resource requirements, regulations that protect natural resources and communities, and limiting impacts on water quality, wild fish populations, and local fisheries [5].</p>
-<p>The environmental impacts of aquaculture vary widely depending on the species farmed and the <a href="https://oceana.org/sites/default/files/994812/Aquaculutre_InfographicFinal.jpg">methods used</a>. Finfish cultivation affects the local environment through excess waste and nutrients, the spread of parasites and disease to wild fish, and escaped fish that compete and interbreed with wild populations [5]. Offshore farms can also affect marine wildlife through entanglement and marine debris [7].</p>
-<p>Bivalves are filter feeders that require fewer resources to grow. They remove phytoplankton, organic matter, and excess nutrients from the water, improving water clarity and quality [10]. Bivalve aquaculture farms can function as reefs, creating habitat for fish and invertebrates [10].</p>
+<p>As global seafood demand continues to increase, marine aquaculture expansion is being assessed as an economically and resource-efficient way to meet those needs<span class="citation" data-cites="nccos2021"><sup><a href="#ref-nccos2021" role="doc-biblioref">1</a></sup></span>. Marine aquaculture consists of breeding, rearing, and harvesting marine animals and plants<span class="citation" data-cites="noaa_aquaculture"><sup><a href="#ref-noaa_aquaculture" role="doc-biblioref">2</a></sup></span>. Constraints for potential marine aquaculture include depth, temperature, dissolved oxygen, phytoplankton availability, shipping traffic, oil rigs, and marine protected areas<span class="citation" data-cites="gentry2017"><sup><a href="#ref-gentry2017" role="doc-biblioref">3</a></sup></span>. The U.S. Exclusive Economic Zone (EEZ) extends no more than 200 nautical miles from the U.S. territorial sea baseline, and the U.S. has sovereign rights to explore, exploit, conserve, and manage natural resources within that boundary<span class="citation" data-cites="noaa_eez"><sup><a href="#ref-noaa_eez" role="doc-biblioref">4</a></sup></span>. Within these federal waters, NOAA is identifying Aquaculture Opportunity Areas, regions evaluated as suitable for sustainable commercial aquaculture<span class="citation" data-cites="nccos2021"><sup><a href="#ref-nccos2021" role="doc-biblioref">1</a></sup></span>.</p>
+<p>Responsibly managed commercial aquaculture has been identified as an environmentally sustainable method for producing protein<span class="citation" data-cites="noaa_aquaculture"><sup><a href="#ref-noaa_aquaculture" role="doc-biblioref">2</a></sup></span>. However, sustainability and affordability depend on cultivating species with low resource requirements, regulations that protect natural resources and communities, and limiting impacts on water quality, wild fish populations, and local fisheries<span class="citation" data-cites="nebeker2020"><sup><a href="#ref-nebeker2020" role="doc-biblioref">5</a></sup></span>.</p>
+<p>The environmental impacts of aquaculture vary widely depending on the species farmed and the <a href="https://oceana.org/wp-content/uploads/sites/18/994812/Aquaculutre_InfographicFinal.jpg" target="_blank">methods used</a>. Finfish cultivation affects the local environment through excess waste and nutrients, the spread of parasites and disease to wild fish, and escaped fish that compete and interbreed with wild populations<span class="citation" data-cites="nebeker2020"><sup><a href="#ref-nebeker2020" role="doc-biblioref">5</a></sup></span>. Offshore farms can also affect marine wildlife through entanglement and marine debris<span class="citation" data-cites="bath2023"><sup><a href="#ref-bath2023" role="doc-biblioref">6</a></sup></span>.</p>
+<p>Bivalves are filter feeders that require fewer resources to grow. They remove phytoplankton, organic matter, and excess nutrients from the water, improving water clarity and quality<span class="citation" data-cites="noaa_oyster"><sup><a href="#ref-noaa_oyster" role="doc-biblioref">7</a></sup></span>. Bivalve aquaculture farms can function as reefs, creating habitat for fish and invertebrates <!--[@noaa_oyster]-->.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="oyster_bottom.jpg" class="img-fluid figure-img" style="width:70.0%"></p>
 <figcaption>Cluster of bottom-culture oysters in eelgrass. Photo: NOAA Fisheries.</figcaption>
 </figure>
 </div>
-<p>Bivalve cultivation can also have some negative environmental impacts [6]. These farms can impact eelgrass beds, which provide important habitat for many marine species [6]. Different growing methods can have varying effects on eelgrass [6]. Off-bottom aquaculture can reduce light reaching the seafloor, decreasing eelgrass reproduction, density, and percent cover, but it can also stabilize sediment [6]. On-bottom aquaculture can compete with eelgrass for space, decreasing its density and biomass, but it may also increase eelgrass growth [6].</p>
+<p>Bivalve cultivation can also have some negative environmental impacts<span class="citation" data-cites="ferriss2019"><sup><a href="#ref-ferriss2019" role="doc-biblioref">8</a></sup></span>. These farms can impact eelgrass beds, which provide important habitat for many marine species <!--[@ferriss2019]-->. Different growing methods can have varying effects on eelgrass <!--[@ferriss2019]-->. Off-bottom aquaculture can reduce light reaching the seafloor, decreasing eelgrass reproduction, density, and percent cover, but it can also stabilize sediment <!--[@ferriss2019]-->. On-bottom aquaculture can compete with eelgrass for space, decreasing its density and biomass, but it may also increase eelgrass growth <!--[@ferriss2019]-->.</p>
 <p>When evaluating regions of the EEZ for potential Aquaculture Opportunity Areas, it is important to consider not only species suitability but also other environmental constraints, placement, and scale of aquaculture operations to minimize impacts on surrounding marine ecosystems.</p>
 </section>
 <section id="purpose" class="level1">
 <h1>Purpose</h1>
-<p><em>This analysis identifies which West Coast EEZ regions have suitable temperature and depth conditions for oyster and scallop aquaculture, and considers the limitations and risks of expanding ocean cultivation.</em></p>
+<p><em>This analysis uses raster reclassification, map algebra, and zonal statistics to identify and compare suitable habitat for oyster and Pacific calico scallop aquaculture within West Coast EEZ regions. A function was created to calculate and map suitable habitat based on species-specific temperature and depth requirements, allowing the workflow to be applied to other species. The limitations and potential environmental impacts of expanding ocean cultivation are also considered.</em></p>
 </section>
 <section id="data-and-methods" class="level1">
 <h1>Data and Methods</h1>
@@ -307,8 +328,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="species-suitability-depth-and-sea-surface-temperature" class="level3">
 <h3 class="anchored" data-anchor-id="species-suitability-depth-and-sea-surface-temperature">Species Suitability: Depth and Sea Surface Temperature</h3>
 <p>This analysis compares a well-established aquaculture species, oysters (<em>Crassostrea</em> spp.), with a potential new one, the Pacific calico scallop (<em>Argopecten ventricosus</em>).</p>
-<p>Oysters can tolerate a wide range of environmental conditions and have relatively fast growth rates, making them suitable for aquaculture [10]. A single oyster can filter up to 50 gallons of water per day [10].</p>
-<p>The Pacific calico scallop was selected from SeaLifeBase’s list of species with potential for U.S. aquaculture, which identifies it as native to the U.S. and farmed commercially elsewhere but rarely or never cultivated locally [8].</p>
+<p>Oysters can tolerate a wide range of environmental conditions and have relatively fast growth rates, making them suitable for aquaculture<span class="citation" data-cites="noaa_oyster"><sup><a href="#ref-noaa_oyster" role="doc-biblioref">7</a></sup></span>. A single oyster can filter up to 50 gallons of water per day <!--[@noaa_oyster]-->.</p>
+<p>The Pacific calico scallop was selected from SeaLifeBase’s list of species with potential for U.S. aquaculture, which identifies it as native to the U.S. and farmed commercially elsewhere but rarely or never cultivated locally<span class="citation" data-cites="sealifebase2024"><sup><a href="#ref-sealifebase2024" role="doc-biblioref">9</a></sup></span>.</p>
 <p>Temperature and depth suitable ranges for oysters and Pacific calico scallop were obtained from the <a href="https://www.sealifebase.ca/search.php?__cf_chl_tk=dcPyoh_45Iaw0CJFNn99f7C3VRL3d8fprSGSM7dbyY4-1794201298-1.0.1.1-X51KmLlZhcEOIGMnNls7ti8ydyLM.wHWBIRZtwkrn3U">SeaLifeBase website</a>.</p>
 <div class="cell">
 <details class="code-fold">
@@ -332,23 +353,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="zauzoiymub" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zauzoiymub table {
+<div id="hjgfrufevm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hjgfrufevm table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zauzoiymub thead, #zauzoiymub tbody, #zauzoiymub tfoot, #zauzoiymub tr, #zauzoiymub td, #zauzoiymub th {
+#hjgfrufevm thead, #hjgfrufevm tbody, #hjgfrufevm tfoot, #hjgfrufevm tr, #hjgfrufevm td, #hjgfrufevm th {
   border-style: none;
 }
 
-#zauzoiymub p {
+#hjgfrufevm p {
   margin: 0;
   padding: 0;
 }
 
-#zauzoiymub .gt_table {
+#hjgfrufevm .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -374,12 +395,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_caption {
+#hjgfrufevm .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zauzoiymub .gt_title {
+#hjgfrufevm .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -391,7 +412,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#zauzoiymub .gt_subtitle {
+#hjgfrufevm .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -403,7 +424,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#zauzoiymub .gt_heading {
+#hjgfrufevm .gt_heading {
   background-color: #EDF2F2;
   text-align: center;
   border-bottom-color: #EDF2F2;
@@ -415,13 +436,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_bottom_border {
+#hjgfrufevm .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_col_headings {
+#hjgfrufevm .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -436,7 +457,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_col_heading {
+#hjgfrufevm .gt_col_heading {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -456,7 +477,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#zauzoiymub .gt_column_spanner_outer {
+#hjgfrufevm .gt_column_spanner_outer {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -468,15 +489,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#zauzoiymub .gt_column_spanner_outer:first-child {
+#hjgfrufevm .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zauzoiymub .gt_column_spanner_outer:last-child {
+#hjgfrufevm .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zauzoiymub .gt_column_spanner {
+#hjgfrufevm .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -488,11 +509,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#zauzoiymub .gt_spanner_row {
+#hjgfrufevm .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zauzoiymub .gt_group_heading {
+#hjgfrufevm .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -518,7 +539,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#zauzoiymub .gt_empty_group_heading {
+#hjgfrufevm .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #EDF2F2;
@@ -533,15 +554,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#zauzoiymub .gt_from_md > :first-child {
+#hjgfrufevm .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zauzoiymub .gt_from_md > :last-child {
+#hjgfrufevm .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zauzoiymub .gt_row {
+#hjgfrufevm .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -560,7 +581,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#zauzoiymub .gt_stub {
+#hjgfrufevm .gt_stub {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -573,7 +594,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#zauzoiymub .gt_stub_row_group {
+#hjgfrufevm .gt_stub_row_group {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -587,15 +608,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#zauzoiymub .gt_row_group_first td {
+#hjgfrufevm .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zauzoiymub .gt_row_group_first th {
+#hjgfrufevm .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zauzoiymub .gt_summary_row {
+#hjgfrufevm .gt_summary_row {
   color: #333333;
   background-color: #EDF2F2;
   text-transform: inherit;
@@ -605,16 +626,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#zauzoiymub .gt_first_summary_row {
+#hjgfrufevm .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_first_summary_row.thick {
+#hjgfrufevm .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zauzoiymub .gt_last_summary_row {
+#hjgfrufevm .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -624,7 +645,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_grand_summary_row {
+#hjgfrufevm .gt_grand_summary_row {
   color: #333333;
   background-color: #EDF2F2;
   text-transform: inherit;
@@ -634,7 +655,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#zauzoiymub .gt_first_grand_summary_row {
+#hjgfrufevm .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -644,7 +665,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_last_grand_summary_row_top {
+#hjgfrufevm .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -654,11 +675,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_striped {
+#hjgfrufevm .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zauzoiymub .gt_table_body {
+#hjgfrufevm .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -667,7 +688,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_footnotes {
+#hjgfrufevm .gt_footnotes {
   color: #333333;
   background-color: #EDF2F2;
   border-bottom-style: none;
@@ -681,7 +702,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_footnote {
+#hjgfrufevm .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -690,7 +711,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#zauzoiymub .gt_sourcenotes {
+#hjgfrufevm .gt_sourcenotes {
   color: #333333;
   background-color: #EDF2F2;
   border-bottom-style: none;
@@ -704,7 +725,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#zauzoiymub .gt_sourcenote {
+#hjgfrufevm .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -712,72 +733,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#zauzoiymub .gt_left {
+#hjgfrufevm .gt_left {
   text-align: left;
 }
 
-#zauzoiymub .gt_center {
+#hjgfrufevm .gt_center {
   text-align: center;
 }
 
-#zauzoiymub .gt_right {
+#hjgfrufevm .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zauzoiymub .gt_font_normal {
+#hjgfrufevm .gt_font_normal {
   font-weight: normal;
 }
 
-#zauzoiymub .gt_font_bold {
+#hjgfrufevm .gt_font_bold {
   font-weight: bold;
 }
 
-#zauzoiymub .gt_font_italic {
+#hjgfrufevm .gt_font_italic {
   font-style: italic;
 }
 
-#zauzoiymub .gt_super {
+#hjgfrufevm .gt_super {
   font-size: 65%;
 }
 
-#zauzoiymub .gt_footnote_marks {
+#hjgfrufevm .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zauzoiymub .gt_asterisk {
+#hjgfrufevm .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zauzoiymub .gt_indent_1 {
+#hjgfrufevm .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zauzoiymub .gt_indent_2 {
+#hjgfrufevm .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zauzoiymub .gt_indent_3 {
+#hjgfrufevm .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zauzoiymub .gt_indent_4 {
+#hjgfrufevm .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zauzoiymub .gt_indent_5 {
+#hjgfrufevm .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zauzoiymub .katex-display {
+#hjgfrufevm .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zauzoiymub div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hjgfrufevm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -833,7 +854,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="bathymetry" class="level3">
 <h3 class="anchored" data-anchor-id="bathymetry">Bathymetry</h3>
-<p><a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">General Bathymetric Chart of the Oceans (GEBCO)</a> bathymetry data was used to identify waters within each species’ suitable depth range.</p>
+<p><a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">General Bathymetric Chart of the Oceans (GEBCO)</a> bathymetry data were used to identify waters within each species’ suitable depth range.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -979,7 +1000,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>max_depth</code> - maximum suitable depth (m)</li>
 <li><code>species_name</code> - species name used to label the map and table</li>
 </ul>
-<p>The SST and depth rasters were reclassified, assigning suitable cells a value of 1 and unsuitable cells 0. The two suitability rasters were then multiplied together, and only cells that met both SST and depth suitability remained assigned as 1. Unsuitable cells were converted to NA, and suitable cells were multiplied by the cell area. Suitable habitat area was then summed within each EEZ region, joined with the EEZ shapefile, and returned as a map and summary table.</p>
+<p>The SST and depth rasters were reclassified, assigning suitable cells a value of 1 and unsuitable cells 0. The two suitability rasters were then multiplied together, and only cells that met both SST and depth suitability remained assigned as 1. Unsuitable cells were converted to NA, and suitable cells were multiplied by the cell area. Suitable habitat area was then summed within each EEZ region using zonal statistics, joined with the EEZ shapefile, and returned as a map and summary table.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1098,31 +1119,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a>    ),</span>
 <span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">"black"</span>,</span>
 <span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a>    <span class="at">lwd =</span> <span class="dv">1</span></span>
-<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span> </span>
-<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_text</span>(<span class="st">"rgn"</span>, <span class="at">size =</span> <span class="fl">0.62</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>,</span>
-<span id="cb8-118"><a href="#cb8-118" aria-hidden="true" tabindex="-1"></a>        <span class="at">bgcol =</span> <span class="st">"white"</span>, <span class="at">bgcol_alpha =</span> <span class="fl">0.4</span>)<span class="sc">+</span></span>
-<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>), <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"bottom"</span>), <span class="at">width =</span> <span class="dv">9</span>) <span class="sc">+</span></span>
-<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_title</span>(</span>
-<span id="cb8-122"><a href="#cb8-122" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(species_name, <span class="st">": Suitable Area by EEZ Region"</span>),</span>
-<span id="cb8-123"><a href="#cb8-123" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">tm_pos_out</span>(</span>
-<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a>      <span class="st">"center"</span>,</span>
-<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a>      <span class="st">"top"</span>,</span>
-<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a>      <span class="at">pos.h =</span> <span class="st">"center"</span></span>
-<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">size =</span> <span class="dv">1</span></span>
-<span id="cb8-128"><a href="#cb8-128" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-129"><a href="#cb8-129" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_layout</span>(</span>
-<span id="cb8-130"><a href="#cb8-130" aria-hidden="true" tabindex="-1"></a>    <span class="at">inner.margins =</span> <span class="fu">c</span>(<span class="fl">0.08</span>, <span class="fl">0.10</span>, <span class="fl">0.02</span>, <span class="fl">0.02</span>),</span>
-<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a>    <span class="at">component.autoscale =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a>    <span class="at">bg.color =</span> mist,</span>
-<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a>    <span class="at">outer.bg.color =</span> mist</span>
-<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a><span class="fu">return</span>(<span class="fu">list</span>(</span>
-<span id="cb8-137"><a href="#cb8-137" aria-hidden="true" tabindex="-1"></a>  <span class="at">table =</span> area_table,</span>
-<span id="cb8-138"><a href="#cb8-138" aria-hidden="true" tabindex="-1"></a>  <span class="at">map =</span> habitat_map</span>
-<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a>))</span>
-<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(habitat_stbl) <span class="sc">+</span></span>
+<span id="cb8-118"><a href="#cb8-118" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_raster</span>(</span>
+<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">"suitability"</span>,</span>
+<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.scale =</span> <span class="fu">tm_scale_categorical</span>(</span>
+<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a>      <span class="at">values =</span> <span class="st">"#e25822"</span>,</span>
+<span id="cb8-122"><a href="#cb8-122" aria-hidden="true" tabindex="-1"></a>      <span class="at">labels =</span> <span class="st">"Suitable Habitat"</span>,</span>
+<span id="cb8-123"><a href="#cb8-123" aria-hidden="true" tabindex="-1"></a>      <span class="at">value.na =</span> <span class="st">"transparent"</span></span>
+<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.legend =</span> <span class="fu">tm_legend</span>(</span>
+<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a>      <span class="at">title =</span> <span class="st">""</span>,</span>
+<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a>      <span class="at">na.show =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb8-128"><a href="#cb8-128" aria-hidden="true" tabindex="-1"></a>      <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"right"</span>, <span class="st">"center"</span>)</span>
+<span id="cb8-129"><a href="#cb8-129" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb8-130"><a href="#cb8-130" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(regions_area) <span class="sc">+</span></span>
+<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_text</span>(<span class="st">"rgn"</span>, <span class="at">size =</span> <span class="fl">0.62</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>,</span>
+<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a>        <span class="at">bgcol =</span> <span class="st">"white"</span>, <span class="at">bgcol_alpha =</span> <span class="fl">0.4</span>)<span class="sc">+</span></span>
+<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>), <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"bottom"</span>), <span class="at">width =</span> <span class="dv">9</span>) <span class="sc">+</span></span>
+<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_title</span>(</span>
+<span id="cb8-137"><a href="#cb8-137" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(species_name, <span class="st">": Suitable Area by EEZ Region"</span>),</span>
+<span id="cb8-138"><a href="#cb8-138" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">tm_pos_out</span>(</span>
+<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a>      <span class="st">"center"</span>,</span>
+<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a>      <span class="st">"top"</span>,</span>
+<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a>      <span class="at">pos.h =</span> <span class="st">"center"</span></span>
+<span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">size =</span> <span class="dv">1</span></span>
+<span id="cb8-143"><a href="#cb8-143" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-144"><a href="#cb8-144" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_layout</span>(</span>
+<span id="cb8-145"><a href="#cb8-145" aria-hidden="true" tabindex="-1"></a>    <span class="at">inner.margins =</span> <span class="fu">c</span>(<span class="fl">0.08</span>, <span class="fl">0.10</span>, <span class="fl">0.02</span>, <span class="fl">0.02</span>),</span>
+<span id="cb8-146"><a href="#cb8-146" aria-hidden="true" tabindex="-1"></a>    <span class="at">component.autoscale =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb8-147"><a href="#cb8-147" aria-hidden="true" tabindex="-1"></a>    <span class="at">bg.color =</span> mist,</span>
+<span id="cb8-148"><a href="#cb8-148" aria-hidden="true" tabindex="-1"></a>    <span class="at">outer.bg.color =</span> mist</span>
+<span id="cb8-149"><a href="#cb8-149" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-150"><a href="#cb8-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-151"><a href="#cb8-151" aria-hidden="true" tabindex="-1"></a><span class="fu">return</span>(<span class="fu">list</span>(</span>
+<span id="cb8-152"><a href="#cb8-152" aria-hidden="true" tabindex="-1"></a>  <span class="at">table =</span> area_table,</span>
+<span id="cb8-153"><a href="#cb8-153" aria-hidden="true" tabindex="-1"></a>  <span class="at">map =</span> habitat_map</span>
+<span id="cb8-154"><a href="#cb8-154" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb8-155"><a href="#cb8-155" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1132,7 +1168,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>EEZ Suitability Results</h1>
 <section id="oysters-crassostrea-spp.-suitability" class="level2">
 <h2 class="anchored" data-anchor-id="oysters-crassostrea-spp.-suitability">Oysters (<em>Crassostrea</em> spp.) Suitability</h2>
-<p>Oysters are an important food source for coastal communities worldwide. Global production has grown dramatically since 1950, reaching 7 million tons in 2022 and making oysters the world’s leading aquaculture species by weight [11]. Oyster aquaculture in Asia accounts for 95% of the world’s oyster production [11]. In 2022, the U.S. produced 29.7 million pounds of oysters, valued at $199 million [10]. Bivalve cultivation is a growing segment of the U.S. seafood industry [12].</p>
+<p>Oysters are an important food source for coastal communities worldwide. Global production has grown dramatically since 1950, reaching 7 million tons in 2022 and making oysters the world’s leading aquaculture species by weight<span class="citation" data-cites="li2026"><sup><a href="#ref-li2026" role="doc-biblioref">10</a></sup></span>. Oyster aquaculture in Asia accounts for 95% of the world’s oyster production <!--[@li2026]-->. In 2022, the U.S. produced 29.7 million pounds of oysters, valued at $199 million<span class="citation" data-cites="noaa_oyster"><sup><a href="#ref-noaa_oyster" role="doc-biblioref">7</a></sup></span>. Bivalve cultivation is a growing segment of the U.S. seafood industry<span class="citation" data-cites="noaa_shellfish"><sup><a href="#ref-noaa_shellfish" role="doc-biblioref">11</a></sup></span>.</p>
 <p>The Central California EEZ region had the highest amount of total suitable habitat at approximately 4,390 km², followed by Southern California at 3,348 km² and Washington at 3,063 km². The regions with the lowest total suitable habitat were Oregon and Northern California, which contained 1,381 km² and 340 km², respectively.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1143,23 +1179,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell-output-display">
-<div id="bfudflxqil" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#bfudflxqil table {
+<div id="idmoacavhx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#idmoacavhx table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#bfudflxqil thead, #bfudflxqil tbody, #bfudflxqil tfoot, #bfudflxqil tr, #bfudflxqil td, #bfudflxqil th {
+#idmoacavhx thead, #idmoacavhx tbody, #idmoacavhx tfoot, #idmoacavhx tr, #idmoacavhx td, #idmoacavhx th {
   border-style: none;
 }
 
-#bfudflxqil p {
+#idmoacavhx p {
   margin: 0;
   padding: 0;
 }
 
-#bfudflxqil .gt_table {
+#idmoacavhx .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1185,12 +1221,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_caption {
+#idmoacavhx .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#bfudflxqil .gt_title {
+#idmoacavhx .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1202,7 +1238,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#bfudflxqil .gt_subtitle {
+#idmoacavhx .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1214,7 +1250,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#bfudflxqil .gt_heading {
+#idmoacavhx .gt_heading {
   background-color: #EDF2F2;
   text-align: center;
   border-bottom-color: #EDF2F2;
@@ -1226,13 +1262,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_bottom_border {
+#idmoacavhx .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_col_headings {
+#idmoacavhx .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1247,7 +1283,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_col_heading {
+#idmoacavhx .gt_col_heading {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -1267,7 +1303,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#bfudflxqil .gt_column_spanner_outer {
+#idmoacavhx .gt_column_spanner_outer {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -1279,15 +1315,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#bfudflxqil .gt_column_spanner_outer:first-child {
+#idmoacavhx .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#bfudflxqil .gt_column_spanner_outer:last-child {
+#idmoacavhx .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#bfudflxqil .gt_column_spanner {
+#idmoacavhx .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1299,11 +1335,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#bfudflxqil .gt_spanner_row {
+#idmoacavhx .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#bfudflxqil .gt_group_heading {
+#idmoacavhx .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1329,7 +1365,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#bfudflxqil .gt_empty_group_heading {
+#idmoacavhx .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #EDF2F2;
@@ -1344,15 +1380,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#bfudflxqil .gt_from_md > :first-child {
+#idmoacavhx .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#bfudflxqil .gt_from_md > :last-child {
+#idmoacavhx .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#bfudflxqil .gt_row {
+#idmoacavhx .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1371,7 +1407,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#bfudflxqil .gt_stub {
+#idmoacavhx .gt_stub {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -1384,7 +1420,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#bfudflxqil .gt_stub_row_group {
+#idmoacavhx .gt_stub_row_group {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -1398,15 +1434,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#bfudflxqil .gt_row_group_first td {
+#idmoacavhx .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#bfudflxqil .gt_row_group_first th {
+#idmoacavhx .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#bfudflxqil .gt_summary_row {
+#idmoacavhx .gt_summary_row {
   color: #333333;
   background-color: #EDF2F2;
   text-transform: inherit;
@@ -1416,16 +1452,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#bfudflxqil .gt_first_summary_row {
+#idmoacavhx .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_first_summary_row.thick {
+#idmoacavhx .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#bfudflxqil .gt_last_summary_row {
+#idmoacavhx .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1435,7 +1471,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_grand_summary_row {
+#idmoacavhx .gt_grand_summary_row {
   color: #333333;
   background-color: #EDF2F2;
   text-transform: inherit;
@@ -1445,7 +1481,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#bfudflxqil .gt_first_grand_summary_row {
+#idmoacavhx .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1455,7 +1491,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_last_grand_summary_row_top {
+#idmoacavhx .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1465,11 +1501,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_striped {
+#idmoacavhx .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#bfudflxqil .gt_table_body {
+#idmoacavhx .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1478,7 +1514,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_footnotes {
+#idmoacavhx .gt_footnotes {
   color: #333333;
   background-color: #EDF2F2;
   border-bottom-style: none;
@@ -1492,7 +1528,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_footnote {
+#idmoacavhx .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1501,7 +1537,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#bfudflxqil .gt_sourcenotes {
+#idmoacavhx .gt_sourcenotes {
   color: #333333;
   background-color: #EDF2F2;
   border-bottom-style: none;
@@ -1515,7 +1551,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#bfudflxqil .gt_sourcenote {
+#idmoacavhx .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1523,72 +1559,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#bfudflxqil .gt_left {
+#idmoacavhx .gt_left {
   text-align: left;
 }
 
-#bfudflxqil .gt_center {
+#idmoacavhx .gt_center {
   text-align: center;
 }
 
-#bfudflxqil .gt_right {
+#idmoacavhx .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#bfudflxqil .gt_font_normal {
+#idmoacavhx .gt_font_normal {
   font-weight: normal;
 }
 
-#bfudflxqil .gt_font_bold {
+#idmoacavhx .gt_font_bold {
   font-weight: bold;
 }
 
-#bfudflxqil .gt_font_italic {
+#idmoacavhx .gt_font_italic {
   font-style: italic;
 }
 
-#bfudflxqil .gt_super {
+#idmoacavhx .gt_super {
   font-size: 65%;
 }
 
-#bfudflxqil .gt_footnote_marks {
+#idmoacavhx .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#bfudflxqil .gt_asterisk {
+#idmoacavhx .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#bfudflxqil .gt_indent_1 {
+#idmoacavhx .gt_indent_1 {
   text-indent: 5px;
 }
 
-#bfudflxqil .gt_indent_2 {
+#idmoacavhx .gt_indent_2 {
   text-indent: 10px;
 }
 
-#bfudflxqil .gt_indent_3 {
+#idmoacavhx .gt_indent_3 {
   text-indent: 15px;
 }
 
-#bfudflxqil .gt_indent_4 {
+#idmoacavhx .gt_indent_4 {
   text-indent: 20px;
 }
 
-#bfudflxqil .gt_indent_5 {
+#idmoacavhx .gt_indent_5 {
   text-indent: 25px;
 }
 
-#bfudflxqil .katex-display {
+#idmoacavhx .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#bfudflxqil div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#idmoacavhx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1632,7 +1668,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="pacific-calico-scallop-argopecten-ventricosus-suitability" class="level2">
 <h2 class="anchored" data-anchor-id="pacific-calico-scallop-argopecten-ventricosus-suitability">Pacific Calico Scallop (<em>Argopecten ventricosus</em>) Suitability</h2>
-<p>The Pacific calico scallop (<em>Argopecten ventricosus</em>) was historically harvested in southern California, but overexploitation beginning in the early 1900s led to the fishery’s decline by the 1950s [8]. In 1954, the California Fish and Game Commission set protections for this species [8]. Commercial fisheries and aquaculture of these scallops have operated in Mexico since the 1980s, and it is now one of the most commercially important scallop species in the country [9]. Because the species tolerates a wide range of temperatures, depths, and salinities and has high commercial value, it has strong potential for aquaculture development in California [8,9].</p>
+<p>The Pacific calico scallop (<em>Argopecten ventricosus</em>) was historically harvested in southern California, but overexploitation beginning in the early 1900s led to the fishery’s decline by the 1950s<span class="citation" data-cites="sealifebase2024"><sup><a href="#ref-sealifebase2024" role="doc-biblioref">9</a></sup></span>. In 1954, the California Fish and Game Commission set protections for this species <!--[@sealifebase2024]-->. Commercial fisheries and aquaculture of these scallops have operated in Mexico since the 1980s, and it is now one of the most commercially important scallop species in the country<span class="citation" data-cites="huo2026"><sup><a href="#ref-huo2026" role="doc-biblioref">12</a></sup></span>. Because the species tolerates a wide range of temperatures, depths, and salinities and has high commercial value, it has strong potential for aquaculture development in California<span class="citation" data-cites="sealifebase2024 huo2026"><sup><a href="#ref-sealifebase2024" role="doc-biblioref">9</a>,<a href="#ref-huo2026" role="doc-biblioref">12</a></sup></span>.</p>
 <p>Oregon had the highest suitable area at approximately 10,799 km², followed by Central California at 9,113 km². Southern California and Washington had similar amounts of suitable habitat, with 7,986 km² and 7,815 km², respectively. Northern California had the lowest total suitable habitat at 1,367 km².</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -1643,23 +1679,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell-output-display">
-<div id="wnmepspzqi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wnmepspzqi table {
+<div id="duklvntueo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#duklvntueo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wnmepspzqi thead, #wnmepspzqi tbody, #wnmepspzqi tfoot, #wnmepspzqi tr, #wnmepspzqi td, #wnmepspzqi th {
+#duklvntueo thead, #duklvntueo tbody, #duklvntueo tfoot, #duklvntueo tr, #duklvntueo td, #duklvntueo th {
   border-style: none;
 }
 
-#wnmepspzqi p {
+#duklvntueo p {
   margin: 0;
   padding: 0;
 }
 
-#wnmepspzqi .gt_table {
+#duklvntueo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1685,12 +1721,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_caption {
+#duklvntueo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wnmepspzqi .gt_title {
+#duklvntueo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1702,7 +1738,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#wnmepspzqi .gt_subtitle {
+#duklvntueo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1714,7 +1750,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#wnmepspzqi .gt_heading {
+#duklvntueo .gt_heading {
   background-color: #EDF2F2;
   text-align: center;
   border-bottom-color: #EDF2F2;
@@ -1726,13 +1762,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_bottom_border {
+#duklvntueo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_col_headings {
+#duklvntueo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1747,7 +1783,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_col_heading {
+#duklvntueo .gt_col_heading {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -1767,7 +1803,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#wnmepspzqi .gt_column_spanner_outer {
+#duklvntueo .gt_column_spanner_outer {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -1779,15 +1815,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#wnmepspzqi .gt_column_spanner_outer:first-child {
+#duklvntueo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wnmepspzqi .gt_column_spanner_outer:last-child {
+#duklvntueo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wnmepspzqi .gt_column_spanner {
+#duklvntueo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1799,11 +1835,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#wnmepspzqi .gt_spanner_row {
+#duklvntueo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wnmepspzqi .gt_group_heading {
+#duklvntueo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1829,7 +1865,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#wnmepspzqi .gt_empty_group_heading {
+#duklvntueo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #EDF2F2;
@@ -1844,15 +1880,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#wnmepspzqi .gt_from_md > :first-child {
+#duklvntueo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wnmepspzqi .gt_from_md > :last-child {
+#duklvntueo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wnmepspzqi .gt_row {
+#duklvntueo .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1871,7 +1907,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#wnmepspzqi .gt_stub {
+#duklvntueo .gt_stub {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -1884,7 +1920,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#wnmepspzqi .gt_stub_row_group {
+#duklvntueo .gt_stub_row_group {
   color: #333333;
   background-color: #EDF2F2;
   font-size: 100%;
@@ -1898,15 +1934,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#wnmepspzqi .gt_row_group_first td {
+#duklvntueo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wnmepspzqi .gt_row_group_first th {
+#duklvntueo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wnmepspzqi .gt_summary_row {
+#duklvntueo .gt_summary_row {
   color: #333333;
   background-color: #EDF2F2;
   text-transform: inherit;
@@ -1916,16 +1952,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#wnmepspzqi .gt_first_summary_row {
+#duklvntueo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_first_summary_row.thick {
+#duklvntueo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wnmepspzqi .gt_last_summary_row {
+#duklvntueo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1935,7 +1971,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_grand_summary_row {
+#duklvntueo .gt_grand_summary_row {
   color: #333333;
   background-color: #EDF2F2;
   text-transform: inherit;
@@ -1945,7 +1981,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#wnmepspzqi .gt_first_grand_summary_row {
+#duklvntueo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1955,7 +1991,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_last_grand_summary_row_top {
+#duklvntueo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1965,11 +2001,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_striped {
+#duklvntueo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wnmepspzqi .gt_table_body {
+#duklvntueo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1978,7 +2014,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_footnotes {
+#duklvntueo .gt_footnotes {
   color: #333333;
   background-color: #EDF2F2;
   border-bottom-style: none;
@@ -1992,7 +2028,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_footnote {
+#duklvntueo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2001,7 +2037,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#wnmepspzqi .gt_sourcenotes {
+#duklvntueo .gt_sourcenotes {
   color: #333333;
   background-color: #EDF2F2;
   border-bottom-style: none;
@@ -2015,7 +2051,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#wnmepspzqi .gt_sourcenote {
+#duklvntueo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2023,72 +2059,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#wnmepspzqi .gt_left {
+#duklvntueo .gt_left {
   text-align: left;
 }
 
-#wnmepspzqi .gt_center {
+#duklvntueo .gt_center {
   text-align: center;
 }
 
-#wnmepspzqi .gt_right {
+#duklvntueo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wnmepspzqi .gt_font_normal {
+#duklvntueo .gt_font_normal {
   font-weight: normal;
 }
 
-#wnmepspzqi .gt_font_bold {
+#duklvntueo .gt_font_bold {
   font-weight: bold;
 }
 
-#wnmepspzqi .gt_font_italic {
+#duklvntueo .gt_font_italic {
   font-style: italic;
 }
 
-#wnmepspzqi .gt_super {
+#duklvntueo .gt_super {
   font-size: 65%;
 }
 
-#wnmepspzqi .gt_footnote_marks {
+#duklvntueo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wnmepspzqi .gt_asterisk {
+#duklvntueo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wnmepspzqi .gt_indent_1 {
+#duklvntueo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wnmepspzqi .gt_indent_2 {
+#duklvntueo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wnmepspzqi .gt_indent_3 {
+#duklvntueo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wnmepspzqi .gt_indent_4 {
+#duklvntueo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wnmepspzqi .gt_indent_5 {
+#duklvntueo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wnmepspzqi .katex-display {
+#duklvntueo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wnmepspzqi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#duklvntueo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2141,34 +2177,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <p>This analysis only considered sea surface temperature and depth when identifying suitable aquaculture habitat. Other environmental variables that can affect species suitability, such as dissolved oxygen, salinity, and phytoplankton availability, were not considered. Additionally, areas identified as suitable may overlap with marine protected areas, shipping routes, oil rigs, and other infrastructure in EEZ regions.</p>
 <p>Sea surface temperature data used in this analysis were averaged across 2008–2012 and may not be representative of current ocean conditions. Using annual averages also does not account for seasonal temperature variations or extreme temperature events that may affect species growth and survival.</p>
-<p>While this analysis identified the total amount of suitable habitat within each EEZ region, the maps do not show the specific locations of suitable habitat within those regions.</p>
 </section>
 <section id="future-directions" class="level2">
 <h2 class="anchored" data-anchor-id="future-directions">Future Directions</h2>
 <p>Future analyses could incorporate additional environmental variables and spatial constraints to better assess the potential for aquaculture development within the West Coast EEZ. Incorporating more recent sea surface temperature data and climate projections could help identify changes in suitable aquaculture habitat over time. Suitability mapping could be used to identify sites for bivalve restoration, not just commercial farming.</p>
-<p>When identifying potential locations for offshore aquaculture, it is also important to consider the distribution of marine wildlife and ecologically important habitats. Potential threats to marine wildlife from offshore aquaculture include changes in behavior, habitat exclusion, and entanglement in nets and mooring lines [7]. Marine mammals have been documented becoming entangled in bivalve farm gear [7]. Pinnipeds and cetaceans are the marine mammals most often involved in direct interactions with aquaculture farms, since they are widely distributed and must surface to breathe. Large, less agile baleen whales are considered more vulnerable to entanglement, and animals that roll when caught may become wrapped. Aquaculture farms can contribute to marine debris through the loss of gear, including ropes, nets, buoys, and plastics [7]. Marine debris can degrade marine habitats, entangle wildlife, be ingested by wildlife and bioaccumulate in the food web [7].</p>
+<p>When identifying potential locations for offshore aquaculture, it is also important to consider the distribution of marine wildlife and ecologically important habitats. Potential threats to marine wildlife from offshore aquaculture include changes in behavior, habitat exclusion, and entanglement in nets and mooring lines<span class="citation" data-cites="bath2023"><sup><a href="#ref-bath2023" role="doc-biblioref">6</a></sup></span>. Marine mammals have been documented becoming entangled in bivalve farm gear <!--[@bath2023]-->. Pinnipeds and cetaceans are the marine mammals most often involved in direct interactions with aquaculture farms, since they are widely distributed and must surface to breathe. Large, less agile baleen whales are considered more vulnerable to entanglement, and animals that roll when caught may become wrapped <!--[@bath2023]-->. Aquaculture farms can contribute to marine debris through the loss of gear, including ropes, nets, buoys, and plastics <!--[@bath2023]-->. Marine debris can degrade marine habitats, entangle wildlife, be ingested by wildlife, and bioaccumulate in the food web <!--[@bath2023]-->.</p>
 <p>This analysis provides an initial understanding of where suitable temperature and depth conditions exist for oyster and Pacific calico scallop aquaculture. However, additional environmental, ecological, social, and economic factors need to be considered when identifying potential areas for aquaculture development.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="farm.jpg" class="img-fluid figure-img" style="width:70.0%"></p>
-<figcaption>An oyster farm in washington. Photo: NOAA Fisheries.</figcaption>
+<figcaption>An oyster farm in Washington. Photo: NOAA Fisheries.</figcaption>
 </figure>
 </div>
 </section>
 </section>
+<section id="data-sources-1" class="level1">
+<h1>Data Sources</h1>
+<p><strong>Species Suitability:</strong> Palomares, M. L. D., &amp; Pauly, D. (2024). <em>SeaLifeBase</em>. https://www.sealifebase.org/</p>
+<p><strong>Exclusive Economic Zones:</strong> Flanders Marine Institute (VLIZ). <em>Maritime Boundaries and Exclusive Economic Zones</em>. Marine Regions. https://www.marineregions.org/eez.php</p>
+<p><strong>Bathymetry:</strong> General Bathymetric Chart of the Oceans (GEBCO). <em>Gridded Bathymetric Data</em>. https://www.gebco.net/data-products/gridded-bathymetry-data</p>
+<p><strong>Sea Surface Temperature:</strong> NOAA Coral Reef Watch. <em>Daily Global 5km Satellite Sea Surface Temperature Anomaly, Version 3.1</em>. National Oceanic and Atmospheric Administration. https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php</p>
+</section>
 <section id="references" class="level1">
 <h1>References</h1>
-<p>[1] NOAA Fisheries. (n.d.). <em>Aquaculture</em>. National Oceanic and Atmospheric Administration. https://www.fisheries.noaa.gov/topic/aquaculture [Accessed November 7, 2026]</p>
-<p>[2] National Centers for Coastal Ocean Science. (2021, October 19). <em>Aquaculture opportunity areas for federal waters of the United States Exclusive Economic Zone</em>. National Oceanic and Atmospheric Administration. https://coastalscience.noaa.gov/project/aquaculture-opportunity-areas-for-federal-waters-of-the-united-states-exclusive-economic-zone/ [Accessed November 7, 2026]</p>
-<p>[3] Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., &amp; Halpern, B. S. (2017). <em>Mapping the global potential for marine aquaculture</em>. <em>Nature Ecology &amp; Evolution, 1</em>, 1317–1324. https://doi.org/10.1038/s41559-017-0257-9</p>
-<p>[4] National Oceanic and Atmospheric Administration. (2026, September 23). <em>What is the EEZ?</em> National Ocean Service. https://oceanservice.noaa.gov/facts/eez.html [Accessed November 7, 2026]</p>
-<p>[6] Bridget E. Ferriss, Letitia L. Conway-Cranos, Beth L. Sanderson, Laura Hoberecht,Bivalve aquaculture and eelgrass: A global meta-analysis, Aquaculture, Volume 498, 2019, Pages 254-262, ISSN 0044-8486, https://doi.org/10.1016/j.aquaculture.2018.08.046 https://www.sciencedirect.com/science/article/pii/S0044848618311797 [Accessed November 25]</p>
-<p>[7] Bath, G. E., Price, C. A., Riley, K. L., &amp; Morris, J. A., Jr.&nbsp;(2023). A global review of protected species interactions with marine aquaculture. Reviews in Aquaculture, 15(4), 1686–1719. https://doi.org/10.1111/raq.12811</p>
-<p>[8] Palomares, M.L.D. and D. Pauly. 2024. “SeaLifeBase.” https://www.sealifebase.org.</p>
-<p>[9] Huo, Y.; Pritzl, J.; Drawbridge, M. Effect of Stocking Rate on Growth of Pacific Calico Scallop (Argopecten ventricosus) Spat in Land-Based Downweller and Upweller Nursery Systems. Fishes 2026, 11, 428.</p>
-<p>[10] NOAA Fisheries. (2026, April 13). Pacific oyster. National Oceanic and Atmospheric Administration. https://www.fisheries.noaa.gov/species/pacific-oyster [Accessed November 25, 2026]</p>
-<p>[11] Qi Li, Gaowei Jiang, Ximing Guo, Vengatesen Thiyagarajan, Chapter 13 - Oyster aquaculture, Genetic Breeding and Aquaculture of Shellfish, Academic Press, 2026, Pages 303-324, ISBN 9780443336065, https://doi.org/10.1016/B978-0-443-33606-5.00023-0. (https://www.sciencedirect.com/science/article/pii/B9780443336065000230)</p>
-<p>[12] https://www.fisheries.noaa.gov/insight/understanding-shellfish-aquaculture</p>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-nccos2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">National Centers for Coastal Ocean Science. Aquaculture opportunity areas for federal waters of the <span>United States</span> <span>Exclusive Economic Zone</span>. <a href="https://coastalscience.noaa.gov/project/aquaculture-opportunity-areas-for-federal-waters-of-the-united-states-exclusive-economic-zone/">https://coastalscience.noaa.gov/project/aquaculture-opportunity-areas-for-federal-waters-of-the-united-states-exclusive-economic-zone/</a> (2021).</div>
+</div>
+<div id="ref-noaa_aquaculture" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">NOAA Fisheries. Aquaculture. <a href="https://www.fisheries.noaa.gov/topic/aquaculture">https://www.fisheries.noaa.gov/topic/aquaculture</a>.</div>
+</div>
+<div id="ref-gentry2017" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Gentry, R. R. <em>et al.</em> <a href="https://doi.org/10.1038/s41559-017-0257-9">Mapping the global potential for marine aquaculture</a>. <em>Nature Ecology &amp; Evolution</em> <strong>1</strong>, 1317–1324 (2017).</div>
+</div>
+<div id="ref-noaa_eez" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">National Oceanic and Atmospheric Administration. What is the <span>EEZ</span>? <a href="https://oceanservice.noaa.gov/facts/eez.html">https://oceanservice.noaa.gov/facts/eez.html</a> (2026).</div>
+</div>
+<div id="ref-nebeker2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Nebeker, R. The <span>FoodPrint</span> of farmed seafood. <a href="https://foodprint.org/reports/the-foodprint-of-farmed-seafood/">https://foodprint.org/reports/the-foodprint-of-farmed-seafood/</a> (2020).</div>
+</div>
+<div id="ref-bath2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Bath, G. E., Price, C. A., Riley, K. L. &amp; Morris, J. A., Jr. <a href="https://doi.org/10.1111/raq.12811">A global review of protected species interactions with marine aquaculture</a>. <em>Reviews in Aquaculture</em> <strong>15</strong>, 1686–1719 (2023).</div>
+</div>
+<div id="ref-noaa_oyster" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">NOAA Fisheries. Pacific oyster. <a href="https://www.fisheries.noaa.gov/species/pacific-oyster">https://www.fisheries.noaa.gov/species/pacific-oyster</a> (2026).</div>
+</div>
+<div id="ref-ferriss2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Ferriss, B. E., Conway-Cranos, L. L., Sanderson, B. L. &amp; Hoberecht, L. <a href="https://doi.org/10.1016/j.aquaculture.2018.08.046">Bivalve aquaculture and eelgrass: A global meta-analysis</a>. <em>Aquaculture</em> <strong>498</strong>, 254–262 (2019).</div>
+</div>
+<div id="ref-sealifebase2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Palomares, M. L. D. &amp; Pauly, D. <span>SeaLifeBase</span>. <a href="https://www.sealifebase.org">https://www.sealifebase.org</a> (2024).</div>
+</div>
+<div id="ref-li2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Li, Q., Jiang, G., Guo, X. &amp; Thiyagarajan, V. Oyster aquaculture. in <em>Genetic breeding and aquaculture of shellfish</em> 303–324 (Academic Press, 2026). doi:<a href="https://doi.org/10.1016/B978-0-443-33606-5.00023-0">10.1016/B978-0-443-33606-5.00023-0</a>.</div>
+</div>
+<div id="ref-noaa_shellfish" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">NOAA Fisheries. Understanding shellfish aquaculture. <a href="https://www.fisheries.noaa.gov/insight/understanding-shellfish-aquaculture">https://www.fisheries.noaa.gov/insight/understanding-shellfish-aquaculture</a>.</div>
+</div>
+<div id="ref-huo2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">Huo, Y., Pritzl, J. &amp; Drawbridge, M. <a href="https://doi.org/10.3390/fishes11070428">Effect of stocking rate on growth of <span>Pacific</span> calico scallop (<em><span>Argopecten</span> <span class="nocase">ventricosus</span></em>) spat in land-based downweller and upweller nursery systems</a>. <em>Fishes</em> <strong>11</strong>, 428 (2026).</div>
+</div>
+</div>
 
 
 </section>
@@ -2181,8 +2250,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   langid = {en}
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-moran2026" class="csl-entry quarto-appendix-citeas" role="listitem">
-Moran, Veronica. 2026. <span>“Ocean Cultivation: Farming of the
-Future?”</span> November 24. <a href="https://veronica-moran.github.io/posts/2026-11-24-eez-aquaculture/">https://veronica-moran.github.io/posts/2026-11-24-eez-aquaculture/</a>.
+<div class="">Moran, V. Ocean Cultivation: Farming of the
+Future? <a href="https://veronica-moran.github.io/posts/2026-11-24-eez-aquaculture/">https://veronica-moran.github.io/posts/2026-11-24-eez-aquaculture/</a>
+(2026).</div>
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

@@ -523,7 +523,7 @@ This analysis provides an initial understanding of where suitable temperature an
 
 ![An oyster farm in Washington. Photo: NOAA Fisheries.](farm.jpg){width=70%}
 
-# Data Sources
+### Data Sources
 
 **Species Suitability:** Palomares, M. L. D., & Pauly, D. (2024). *SeaLifeBase*. https://www.sealifebase.org/
 
@@ -533,7 +533,7 @@ This analysis provides an initial understanding of where suitable temperature an
 
 **Sea Surface Temperature:** NOAA Coral Reef Watch. *Daily Global 5km Satellite Sea Surface Temperature Anomaly, Version 3.1*. National Oceanic and Atmospheric Administration. https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php
 
-# References
+### References
 
 ::: {#refs}
 :::

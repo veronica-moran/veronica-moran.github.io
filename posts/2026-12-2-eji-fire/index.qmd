@@ -3,7 +3,7 @@ title: "Palisades and Eaton Fires: Fire Burn Scars and Housing Cost Burden"
 description: "Mapping burn scars and housing cost burden in the Palisades and Eaton fire areas."
 date: 12-02-2026
 categories: [Remote Sensing, Geospatial Analysis, Python]
-# bibliography: references.bib
+bibliography: references.bib
 citation:
   url: https://veronica-moran.github.io/posts/2026-12-2-eji-fire/
 image: palisades_mt.jpg
@@ -16,37 +16,30 @@ format:
     html-table-processing: none
 ---
 
-https://github.com/veronica-moran/palisades-eaton-eji.git
-
-
 
 ![Figure 1. Palisades Fire. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palisades_Playa_Vista.jpg)](palisades_mt.jpg){width=95%}
 
 
 # Background
 
-On January 7, 2025, the Palisades and Eaton fires broke out in Los Angeles County. Together, the fires burned over 37,000 acres and destroyed more than 16,000 structures before being fully contained on January 31, 2025 [10].
+On January 7, 2025, the Palisades and Eaton fires broke out in Los Angeles County. Together, the fires burned over 37,000 acres and destroyed more than 16,000 structures before being fully contained on January 31, 2025 [@lacounty_factsheet].
 
-Wildfires can disproportionately affect lower-income households. A study of California wildfires from 2000 to 2020 found that census tracts highly impacted by wildfires had, on average, a 26% higher proportion of low-income residents and a 23% lower median household income compared to other census tracts [11]. Lower-income households may face greater financial challenges associated with home improvements and rising insurance premiums [12]. Households already burdened by housing costs may face additional challenges when recovering from a wildfire. Understanding the socioeconomic conditions of affected communities could help inform wildfire relief and recovery efforts.
+Wildfires can disproportionately affect lower-income households. A study of California wildfires from 2000 to 2020 found that census tracts highly impacted by wildfires had, on average, a 26% higher proportion of low-income residents and a 23% lower median household income compared to other census tracts [@masri2021]. Lower-income households may face greater financial challenges associated with home improvements and rising insurance premiums [@busch2022]. Households already burdened by housing costs may face additional challenges when recovering from a wildfire. Understanding the socioeconomic conditions of affected communities could help inform wildfire relief and recovery efforts.
 
 # Purpose
 
-*This analysis uses satellite imagery to visualize burn scars from the Palisades and Eaton fires and Environmental Justice Index (EJI) data to compare housing cost burden across affected census tracts. Housing cost burden is compared across census tracts within the Palisades and Eaton fire perimeters to better understand potential differences in evacuation and recovery needs.*
+*This analysis uses satellite imagery to visualize burn scars from the Palisades and Eaton fires and Environmental Justice Index (EJI) data to compare housing cost burden across affected census tracts. Housing cost burden is compared across census tracts within the Palisades and Eaton fire perimeters to better understand potential differences in recovery needs.*
 
+Repository: https://github.com/veronica-moran/palisades-eaton-eji.git. Full analysis and code are available in the GitHub repository.
 
 ## Highlights
 
-- Clean fire perimeter and Landsat data, restore spatial information, and align CRS.
+- Clean fire perimeter and Landsat data, restore spatial information, and align CRS using `geopandas`, `xarray`, and `rioxarray`.
 
-- Create true-color and false-color Landsat imagery.
+- Visualize burn scars with true-color and false-color Landsat imagery and map the fire perimeters using `xarray`, `matplotlib`, and `contextily`.
+- Spatially join and clip census tracts to fire perimeters using `geopandas`.
 
-- Spatially join and clip census tracts to fire perimeters and compare both methods.
-
-- Visualize fire perimeters over false-color satellite imagery and a basemap.
-
-- Explore EJI variables that could influence a community’s response to a wildfire.
-
-- Visualize and compare housing cost burden across both fire areas and discuss implications for wildfire relief.
+- Explore EJI variables and compare housing cost burden across both fire areas using `pandas`, `geopandas`, and `matplotlib`.
 
 # Data and Methods
 
@@ -55,8 +48,6 @@ Wildfires can disproportionately affect lower-income households. A study of Cali
 Python Libraries used in this analysis
 
 - `os`
-
-- `numpy`
 
 - `pandas`
 
@@ -74,7 +65,6 @@ Python Libraries used in this analysis
 
 ```{python}
 import os
-import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import geopandas as gpd
@@ -82,17 +72,16 @@ import xarray as xr
 import rioxarray
 import matplotlib.patheffects as pe
 import contextily as ctx
-from shapely.geometry import box
 pd.set_option('display.max_columns', None)
 ```
 
 ## Data Sources
 
-Simplified collection of bands (red, green, blue, near-infrared and shortwave infrared) from the Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data, collected by the Landsat 8 satellite. Retrieved from the [Microsoft Planetary Computer data catalog](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2) and clipped to an area surrounding the fire perimeters, the data was accessed as landsat8-2025-02-23-palisades-eaton.nc in the course shared data [Google Drive](https://drive.google.com/drive/u/1/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP).
+Simplified collection of bands (red, green, blue, near-infrared and shortwave infrared) from the Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data, collected by the Landsat 8 satellite. Retrieved from the [Microsoft Planetary Computer data catalog](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2){target="_blank"} and clipped to an area surrounding the fire perimeters, the data was accessed as landsat8-2025-02-23-palisades-eaton.nc in the course shared data [Google Drive](https://drive.google.com/drive/u/1/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP){target="_blank"}.
 
-The second dataset contains fire perimeters for the Eaton and Palisades fires. The data was retrieved from the [AVIRIS Data Portal](https://popo.jpl.nasa.gov/mmgis-aviris/?mission=LA_Fires). Most recent fire perimeter was from January 12, 2025. The data was accessed November 15, 2026.
+The second dataset contains fire perimeters for the Eaton and Palisades fires. The data was retrieved from the [AVIRIS Data Portal](https://popo.jpl.nasa.gov/mmgis-aviris/?mission=LA_Fires){target="_blank"}. The most recent fire perimeter was from January 12, 2025. The data was accessed November 15, 2026.
 
-The [Environmental Justice Index (EJI)](https://www.atsdr.cdc.gov/place-health/php/eji/index.html) is a dataset developed by the Center for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR) which measures demographic and environmental indicators that can impact health and equity [5].
+The [Environmental Justice Index (EJI)](https://www.atsdr.cdc.gov/place-health/php/eji/index.html){target="_blank"} is a census tract-level dataset for California (2024), developed by the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR) which measures demographic and environmental indicators that can impact health and equity [@eji2024_california].
 
 Health and Equity Indicators:
 
@@ -119,8 +108,8 @@ bands = xr.open_dataset(fp)
 # Read EJI dictionary
 eji_dictionary = pd.read_csv('data/EJI_2024_California/EJI_DATADICTIONARY_2024.csv',
                              skiprows=1, # skips first row in file, this row was a note about the dataset not column names
-                             encoding='cp1252') # tells pandas that he file uses Windows text encoding
-                             #wihtout it pandas assumes UTF-8 encoding which raises an error
+                             encoding='cp1252') # tells pandas that the file uses Windows text encoding
+                             #without it pandas assumes UTF-8 encoding which raises an error
 
 # Read census data
 fp = os.path.join('data', 'EJI_2024_California', 'EJI_2024_California.gdb')
@@ -131,22 +120,17 @@ census = gpd.read_file(fp)
 
 ### Fire Perimeter Data Exploration and Cleaning
 
-The fire perimeter datasets both contain 24 columns and 1 row. The data include fire names, acreage, cause, fire perimeter geometries. There are three missing values in each dataset. The CRS is WGS 84 (EPSG:4326), a geographic reference system. Graphs were produced to visualize perimeters. 
+The fire perimeter datasets both contain 24 columns and 1 row. The data include fire names, acreage, cause, and fire perimeter geometries. There are three missing values in each dataset. The CRS is WGS 84 (EPSG:4326), a geographic reference system. Graphs were produced to visualize perimeters. 
 
-```{python}
-#| message: false
-#| output: false
-palisades.head()
-```
 
 ```{python}
 # Create data exploration summary
 summary_data = {
-    'Dataset': ['Eaton', 'Palisades'],
-    'Rows': [len(eaton), len(palisades)],
-    'Columns': [len(eaton.columns), len(palisades.columns)],
+    'Dataset': ['Palisades', 'Eaton'],
+    'Rows': [len(palisades), len(eaton)],
+    'Columns': [len(palisades.columns), len(eaton.columns)],
     'Geographic': [palisades.crs.is_geographic, eaton.crs.is_geographic],
-    'Geometry Type': [eaton.geometry.type.unique()[0], palisades.geometry.type.unique()[0]],
+    'Geometry Type': [palisades.geometry.type.unique()[0], eaton.geometry.type.unique()[0]],
     'Projection': [palisades.crs.is_projected, eaton.crs.is_projected],
     'CRS': [palisades.crs, eaton.crs]
 }
@@ -154,13 +138,6 @@ summary_data = {
 # Create summary dataframe
 summary_df = pd.DataFrame(summary_data)
 summary_df
-```
-
-```{python}
-#| message: false
-#| output: false
-palisades.info()
-eaton.info()
 ```
 
 ```{python}
@@ -212,14 +189,14 @@ plt.show()
 
 ```
 
-The datasets were concatenated, to map perimeters with Landsat data to produce false color burn scar imagery map. Column names were transformed to all lowercase for consistency.
+The datasets were concatenated to map perimeters with Landsat data to produce a false color burn scar map. Column names were transformed to all lowercase for consistency.
 
 ```{python}
 # Stacking perimeters datasets
 perimeters = pd.concat(
     [eaton, palisades], axis=0, ignore_index=True )
 
-    # Updating columns to lowercase and replace double underscore with single underscore
+# Updating columns to lowercase
 perimeters.columns = perimeters.columns.str.lower()
 
 # Updating name column to lowercase fire names 
@@ -230,14 +207,14 @@ perimeters['name'] = perimeters['fire_name'].str.lower()
 
 ### Landsat Data Exploration and Cleaning
 
-The Landsat dataset contains five spectral bands: red, green, blue, near-infrared (nir08), and shortwave infrared (swir22). Each band contains 3,888,156 values stored as float32. Spatial dimensions are y (1,418 rows) and x (2,742 columns). The x and y coordinates units are in meters, with a spatial resolution of 30 meters. The CRS is WGS 84 / UTM zone 11N (EPSG:32611), which is a projected coordinate reference system. The Landsat data is geospatial but the CRS was not defined.
+The Landsat dataset contains five spectral bands: red, green, blue, near-infrared (nir08), and shortwave infrared (swir22). Each band contains 3,888,156 values stored as float32. Spatial dimensions are y (1,418 rows) and x (2,742 columns). The x and y coordinate units are meters, with a spatial resolution of 30 meters. The CRS is WGS 84 / UTM zone 11N (EPSG:32611), which is a projected coordinate reference system. The Landsat data is geospatial but the CRS was not defined.
 
 The bands dataset geospatial information was retrieved and written into the metadata. NaN values were converted to 0, which removes the missing values warning. The true color and false color bands were converted into a DataArray so that they can be combined and plotted. The perimeters dataset was reprojected to match the DataArray CRS for plotting.
 
-RGB values were outside of the range that is accepted by `imshow()` so the argument `robust= True` was used to adjust the color scaling.
+RGB values were outside of the range that is accepted by `imshow()` so the argument `robust=True` was used to adjust the color scaling.
 
 <details>
-<summary>Click to expand</summary>
+<summary>Code</summary>
 
 ```{python}
 # Checking bands information
@@ -257,11 +234,11 @@ print(bands.spatial_ref.crs_wkt)
 
 
 ```{python}
+# Landsat data is geospatial, but the CRS is not defined.
 # Recovering geospatial information
 bands = bands.rio.write_crs(bands.spatial_ref.crs_wkt)
 
 assert bands.rio.crs.to_epsg() == 32611
-# Landsat data is geospatial, but the CRS is not defined.
 ```
 
 
@@ -291,11 +268,11 @@ assert perimeters_fc.crs == bands.rio.crs
 fig, (ax1, ax2) = plt.subplots(2,1, figsize=(9, 8))
 
 
-# Plot fire perimeters with transparent fill
+# Plot true color imagery
 true_color.plot.imshow(ax = ax1, robust = True)
 ax1.set_title('True Color Imagery')
 
-# Plot fire perimeters with transparent fill
+# Plot false color imagery
 false_color.plot.imshow(ax= ax2, robust = True)
 ax2.set_title('False Color Imagery')
 
@@ -307,9 +284,9 @@ plt.show()
 
 ### EJI Data Exploration and Cleaning
 
-The EJI dictionary contains variable names and descriptions of the EJI dataset. The variable `E_HOUBDN` is used in this analysis and represents the percentage of households with an annual income below $75,000 that spend more than 30% of their monthly income on housing expenses [6].
+The EJI dictionary contains variable names and descriptions of the EJI dataset. The variable `E_HOUBDN` is used in this analysis and represents the percentage of households with an annual income below $75,000 that spend more than 30% of their monthly income on housing expenses [@eji2024_dictionary].
 
-The census CRS was reprojected to match the CRS of the perimeters dataframe. The census data was joined to both the Palisades Fire perimeter dataset and the Eaton perimeter dataset, so that census tract data can be plotted with perimeters. An inner merge was used to combine rows that have intersecting geometries. Merged dataframes were plotted to visualize the census tracts that intersect with the fire perimeter data.
+The census CRS was reprojected to match the CRS of the perimeters dataframe. The census data was joined to both the Palisades Fire perimeter dataset and the Eaton perimeter dataset, so that census tract data can be plotted with perimeters. An inner spatial join was used to keep only census tracts with geometries that intersect the fire perimeters.
 
 ```{python}
 #| warning: false
@@ -322,11 +299,11 @@ pd.set_option('display.max_colwidth', 120) # Sets max column width to 120
 eji_dictionary.loc[eji_dictionary['MODULE'] == 'SVM', ['2024 VARIABLE NAME', '2024 VARIABLE DESCRIPTION', 'DOMAIN']]
 
 # Printing census CRS
-print (f"Census CRS: {census.crs.to_epsg()}")
+print(f"Census CRS: {census.crs.name}")
 ```
 
 ```{python}
-census =census.to_crs(perimeters.crs)
+census = census.to_crs(perimeters.crs)
 
 if census.crs == perimeters.crs:
     print("Census CRS converted to match perimeter CRS") 
@@ -346,8 +323,8 @@ eaton_census = gpd.sjoin(census, eaton,
                       how='inner',
                       predicate='intersects')
 
-print (f"Census tracts intersecting Palisades fire:{len(palisades_census)}")
-print (f"Census tracts intersecting Eaton fire:{len(eaton_census)}")
+print(f"Census tracts intersecting Palisades fire: {len(palisades_census)}")
+print(f"Census tracts intersecting Eaton fire: {len(eaton_census)}")
 ```
 
 
@@ -399,24 +376,18 @@ ax2.legend(loc = 'upper left')
 plt.show()
 ```
 
-The census tracts were clipped to the extent of each fire perimeter, so only census tracts within the fire perimeter is kept.
+The census tracts were clipped to the extent of each fire perimeter, so only the portions of census tracts within each fire perimeter are kept.
 
 ```{python}
 # Clip census tracts to the Palisades fire perimeter
-palisades_clip = gpd.clip(census, palisades)
+palisades_tracts = gpd.clip(census, palisades)
 
 # Clip census tracts to the Eaton fire perimeter
-eaton_clip = gpd.clip(census, eaton)
+eaton_tracts = gpd.clip(census, eaton)
 
-print (f"Census tracts intersecting Palisades fire:{len(palisades_clip)}")
-print (f"Census tracts intersecting Eaton fire:{len(eaton_clip)}")
+print(f"Census tracts after clipping - Palisades: {len(palisades_tracts)}")
+print(f"Census tracts after clipping - Eaton: {len(eaton_tracts)}")
 
-```
-
-```{python}
-palisades_tracts = palisades_clip
-
-eaton_tracts = eaton_clip
 ```
 
 # Environmental Impacts and Community Response
@@ -424,7 +395,7 @@ eaton_tracts = eaton_clip
 ![Figure 2. Eaton home engulfed in flames. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2025_Southern_California_fires_and_the_United_States_Forest_Service_(USFS)_-_Eaton_Fire_Initial_Attack_(54263456529).jpg)](eaton_fire.jpg){width=95%}
 
 ## False Color Imagery: Palisades and Eaton Fire Burn Scars 
-Palisades and Eaton fire scars, outlined in blue, are shown using false-color Landsat 8 imagery. Shortwave infrared (SWIR), near-infrared (NIR), and red bands are displayed in the red, green and blue channels to highlight differences in land cover. SWIR is strongly absorbed by water and moisture in leaves. When vegetation is burned or removed, exposed soil and burned areas reflect more SWIR and less NIR. Healthy vegetation strongly reflects NIR and due to chlorophyll strongly absorbs red light. These differences in how land cover absorbs or reflects light cause burn scars to appear red or rust colored, healthy vegetation to appear bright green, and water to appear black or dark blue [3].
+Palisades and Eaton fire scars, outlined in blue, are shown using false-color Landsat 8 imagery. Shortwave infrared (SWIR), near-infrared (NIR), and red bands are displayed in the red, green and blue channels to highlight differences in land cover. SWIR is strongly absorbed by water and moisture in leaves. When vegetation is burned or removed, exposed soil and burned areas reflect more SWIR and less NIR. Healthy vegetation strongly reflects NIR and due to chlorophyll strongly absorbs red light. These differences in how land cover absorbs or reflects light cause burn scars to appear red or rust colored, healthy vegetation to appear bright green, and water to appear black or dark blue [@riebeek2014].
 
 ```{python}
 #| fig-align: center
@@ -480,6 +451,7 @@ Within the Palisades fire area, there are more census tracts where 20% or less o
 ```{python}
 #| fig-align: center
 #| message: false
+# Map housing cost burden for both fire areas on a shared color scale
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
 
@@ -524,12 +496,14 @@ plt.show()
 
 #### Housing Cost Burden Summary
 
-Census tracts within the Eaton Fire perimeter have a higher mean housing cost burden than those within the Palisades Fire perimeter, 20.6% and 16.5% respectively. The Eaton Fire area also has a higher standard deviation and a wider range of values, indicating there is indicating greater variation in housing cost burden among census tracts. This suggests that financial recovery needs may vary more among communities affected by the Eaton fire.
+Census tracts within the Eaton Fire perimeter have a higher mean housing cost burden than those within the Palisades Fire perimeter, 20.6% and 16.5% respectively. The Eaton Fire area also has a higher standard deviation and a wider range of values, indicating greater variation in housing cost burden among census tracts. This suggests that financial recovery needs may vary more among communities affected by the Eaton fire.
 
 ```{python}
+# Summary statistics of housing cost burden for each fire area
 pal_summ = palisades_tracts['E_HOUBDN'].describe()
 eat_summ = eaton_tracts['E_HOUBDN'].describe()
 
+# Combine into one side-by-side table
 housing_summ = pd.DataFrame({'Palisades': pal_summ,
                              'Eaton': eat_summ}).round(1)
 
@@ -539,6 +513,11 @@ housing_summ = housing_summ.rename(index={'count': 'Census tracts',
                                           'min': 'Min (%)',
                                           '50%': 'Median (%)',
                                           'max': 'Max (%)'})
+
+# Display tract counts as whole numbers
+housing_summ = housing_summ.astype(object)
+housing_summ.loc['Census tracts'] = housing_summ.loc['Census tracts'].astype(int)
+
 housing_summ
 
 ```
@@ -547,7 +526,7 @@ housing_summ
 # Conclusion
 
 ## Key Findings
-False-color imagery is an effective way to visualize the spatial extent of wildfires by distinguishing burned foliage and barren ground from healthy vegetation. These images can also be used to monitor how vegetation recovers in the years after a fire. Census tracts that were affected by the Eaton Fire generally had higher housing cost burdens than those in the Palisades fire perimeter. Households already spending a large share of their income on housing may have fewer resources to evacuate, recover and rebuild. Wildfire impacts may place higher burdens on communities affected by the Eaton Fire.
+False-color imagery is an effective way to visualize the spatial extent of wildfires by distinguishing burned foliage and barren ground from healthy vegetation. These images can also be used to monitor how vegetation recovers in the years after a fire. Census tracts that were affected by the Eaton Fire generally had higher housing cost burdens than those in the Palisades fire perimeter. Households already spending a large share of their income on housing may have fewer resources to recover and rebuild. Wildfire impacts may place higher burdens on communities affected by the Eaton Fire.
 
 
 ## Limitations
@@ -556,7 +535,7 @@ The fire perimeters used in this analysis are from January 12, 2025, before the 
 This analysis works at the census tract level, so these results cannot be applied to all households within a tract. Census tracts differ in size, population, and number of households, and this analysis does not adjust for these differences. Because housing cost burden is reported as a percentage, it also does not show how many households are actually affected. These differences could skew comparisons between the Palisades and Eaton fire areas.
 
 ## Future Direction
-To analyze the burn severity of the Palisades and Eaton Fires, satellite imagery can be used to calculate the differenced Normalized Burn Ratio (dNBR). The Normalized Burn Ratio (NBR) compares near-infrared (NIR) and shortwave infrared (SWIR) reflectance. By subtracting post-fire NBR from pre-fire NBR, dNBR shows how much the land changed as a result of the fire [9]. High dNBR, indicating higher burn severity, outside the fire perimeters could be evidence that some census tracts, or parts of tracts, affected by the fires were not included in this analysis. 
+To analyze the burn severity of the Palisades and Eaton Fires, satellite imagery can be used to calculate the differenced Normalized Burn Ratio (dNBR). The Normalized Burn Ratio (NBR) compares near-infrared (NIR) and shortwave infrared (SWIR) reflectance. By subtracting post-fire NBR from pre-fire NBR, dNBR shows how much the land changed as a result of the fire [@unspider_nbr]. High dNBR, indicating higher burn severity, outside the fire perimeters could be evidence that some census tracts, or parts of tracts, affected by the fires were not included in this analysis. 
 
 Additional social vulnerability variables, such as unemployment, disability status, age, and access to transportation, should be considered to better understand community vulnerability and wildfire impacts. Understanding differences in social vulnerability could help identify communities that may need additional assistance following a wildfire. These analyses could help inform wildfire response and recovery efforts based on the needs of individual communities.
 
@@ -565,36 +544,22 @@ Additional social vulnerability variables, such as unemployment, disability stat
 
 ![Figure 3. Eaton fire wreckage. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eaton_Fire_-_4283820946.jpg)](eaton_home.jpg){width=95%}
 
+### Data Sources
 
-## References
+**Landsat 8 imagery:** Collection 2 Level-2 surface reflectance data, February 23, 2025, retrieved from the [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2){target="_blank"}.
 
-[1] Earth Resources Observation and Science (EROS) Center. (2020). Landsat 8–9 Operational Land Imager / Thermal Infrared Sensor Level-2, Collection 2. U.S. Geological Survey. https://doi.org/10.5066/P9OGBGM6. Imagery collected February 23, 2025, and accessed through the Microsoft Planetary Computer.
+**Fire perimeters:** Palisades and Eaton fire perimeters, January 12, 2025, retrieved from the [NASA/JPL AVIRIS Data Portal](https://popo.jpl.nasa.gov/mmgis-aviris/?mission=LA_Fires){target="_blank"}. Accessed November 15, 2026.
 
-[2] NASA Jet Propulsion Laboratory. (2025). AVIRIS Data Portal: Los Angeles fires. Retrieved November 15, 2026, from https://popo.jpl.nasa.gov/mmgis-aviris/?mission=LA_Fires
+**Environmental Justice Index (EJI):** 2024 California dataset developed by the CDC and ATSDR, retrieved from the [Environmental Justice Index data portal](https://atsdr.cdc.gov/place-health/php/eji/eji-data-download.html){target="_blank"}.
 
-[3] Riebeek, H. (2014, March 14). Why is that forest red and that cloud blue? How to interpret a false-color satellite image. NASA Earth Observatory. https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/
+### References
 
-[4] Galaz García, C. (2026). EDS 220: Working with environmental datasets. Bren School of Environmental Science & Management, University of California, Santa Barbara. https://meds-eds-220.github.io/MEDS-eds-220-course/
-
-[5] Centers for Disease Control and Prevention & Agency for Toxic Substances and Disease Registry. (2024). 2024 Environmental Justice Index: California. https://atsdr.cdc.gov/place-health/php/eji/eji-data-download.html
-
-[6] Centers for Disease Control and Prevention & Agency for Toxic Substances and Disease Registry. (2024). 2024 Environmental Justice Index data dictionary. https://eji.cdc.gov/eji_data_download.html
-
-[7] Centers for Disease Control and Prevention & Agency for Toxic Substances and Disease Registry. (2024). Technical documentation for the 2024 Environmental Justice Index. https://atsdr.cdc.gov/place-health/media/pdfs/2024/10/EJI_2024_Technical_Documentation.pdf
-
-[8] Esri. (n.d.). World Imagery [Satellite imagery basemap]. https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer
-
-[9] United Nations Office for Outer Space Affairs. (n.d.). Normalized burn ratio (NBR). UN-SPIDER Knowledge Portal. https://un-spider.org/advisory-support/recommended-practices/recommended-practice-burn-severity/in-detail/normalized-burn-ratio
-
-[10] County of Los Angeles. Key facts about the Eaton and Palisades fires [Fact sheet]. https://file.lacounty.gov/SDSInter/lac/1199046_Eaton_Palisades_Fires_Anniversary_Fact_Sheet.pdf
-
-[11] Masri, S., Scaduto, E., Jin, Y., & Wu, J. (2021). Disproportionate impacts of wildfires among elderly and low-income communities in California from 2000–2020. International Journal of Environmental Research and Public Health, 18(8), 3921. https://doi.org/10.3390/ijerph18083921
-
-[12] Busch, L. (2022, August 4). Study finds wildfires disproportionately impact lower-income families. Los Angeles Magazine. https://lamag.com/news/study-finds-wildfires-disproportionately-impact-lower-income-families/
+::: {#refs}
+:::
 
 
 
-# Image Attributions
+### Image Attributions
 
 Figure 1. Palisades Fire: FireEditorHomiee (2025). Palisades Fire from Playa Vista. Wikimedia Commons, CC0 1.0.
 

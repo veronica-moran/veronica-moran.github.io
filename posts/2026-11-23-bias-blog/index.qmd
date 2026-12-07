@@ -1,6 +1,6 @@
 ---
 title: "Same Stream, Conflicting Results: Measurement Bias in Restoration Monitoring"
-description: "How sampling timing and frequency can introduce measurement bias and influence conclusions about stream restoration effectiveness."
+description: "How sampling timing and frequency can bias restoration evaluations"
 date: 11-23-2026
 categories: [Water Quality, Measurement Bias, Sampling Methods]
 bibliography: references.bib

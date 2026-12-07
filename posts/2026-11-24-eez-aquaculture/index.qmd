@@ -2,7 +2,7 @@
 title: "Ocean Cultivation: Farming of the Future?"
 description: "Mapping Bivalve Aquaculture Suitability Along the U.S. West Coast"
 date: 11-24-2026
-categories: [Geospatial, Aquaculture, R]
+categories: [Geospatial Analysis, Aquaculture, R]
 bibliography: references.bib
 citation:
     url: https://veronica-moran.github.io/posts/2026-11-24-eez-aquaculture/

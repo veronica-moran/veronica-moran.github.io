@@ -1,7 +1,8 @@
 ---
 title: "Same Stream, Conflicting Results: Measurement Bias in Restoration Monitoring"
-description: "Final Project for EDS 242: Ethics and Bias in Environmental Data Science"
+description: "How sampling timing and frequency can introduce measurement bias and influence conclusions about stream restoration effectiveness."
 date: 11-23-2026
+categories: [Water Quality, Measurement Bias, Sampling Methods]
 bibliography: references.bib
 citation:
     url: https://veronica-moran.github.io/posts/2026-11-23-bias-blog/
@@ -37,7 +38,10 @@ These biases are best addressed where they are introduced, during research desig
 
 Some monitoring programs, including monitoring in Maryland, increase sampling during storm events to measure high-flow conditions (Thompson et al., 2021). Increased sampling during storm events can overrepresent periods of high sediment export and overestimate annual sediment loads. Evaluating whether sampling methods capture true stream conditions is especially important for organizations with limited resources.
 
+
 ## Sampling With Limited Resources
+
+![Ventura River](../../images/stream.jpg){width=95%}
 
 In my experience at an environmental nonprofit, water quality monitoring was funded through grants and conducted by college interns. Limited funding influenced the sampling methods used, including equipment quality and sampling frequency. Sampling timing also depended on intern availability. Although this monitoring tracked general water quality parameters, including turbidity, rather than evaluating restoration projects, this study made me question whether the sampling schedule adequately captured changes over time. Because sampling was based on staffing rather than stream conditions, some conditions may have been underrepresented, potentially introducing temporal bias. Reducing temporal bias may require not just better methods, but the resources to use them.
 

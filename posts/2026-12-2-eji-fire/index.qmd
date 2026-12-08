@@ -453,7 +453,7 @@ Within the Palisades fire area, there are more census tracts where 20% or less o
 #| message: false
 # Map housing cost burden for both fire areas on a shared color scale
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
+fig, ax = plt.subplots(1, 2, figsize=(10, 4))
 
 eji_variable = 'E_HOUBDN'
 
@@ -461,25 +461,12 @@ eji_variable = 'E_HOUBDN'
 vmin = min(palisades_tracts[eji_variable].min(), eaton_tracts[eji_variable].min())
 vmax = max(palisades_tracts[eji_variable].max(), eaton_tracts[eji_variable].max())
 
-# Plot Palisades census tracts
-palisades_tracts.plot(
-    column=eji_variable,
-    vmin=vmin, vmax=vmax,
-    legend=False,
-    ax=ax1,
-)
-ax1.set_title('Census Tracts in Palisades Fire Perimeter')
-ax1.axis('off')
-
-# Plot Eaton census tracts
-eaton_tracts.plot(
-    column=eji_variable,
-    vmin=vmin, vmax=vmax,
-    legend=False,
-    ax=ax2,
-)
-ax2.set_title('Census Tracts in Eaton Fire Perimeter')
-ax2.axis('off')
+for axis, tracts, name in zip(ax,
+                            [palisades_tracts, eaton_tracts],
+                            ['Palisades', 'Eaton']):
+    tracts.plot(column=eji_variable, vmin=vmin, vmax=vmax, legend=False, ax=axis)
+    axis.set_title(f'Census Tracts in {name} Fire Perimeter')
+    axis.axis('off')
 
 
 # Title

@@ -79,7 +79,7 @@ pd.set_option('display.max_columns', None)
 
 Simplified collection of bands (red, green, blue, near-infrared and shortwave infrared) from the Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data, collected by the Landsat 8 satellite. Retrieved from the [Microsoft Planetary Computer data catalog](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2){target="_blank"} and clipped to an area surrounding the fire perimeters, the data was accessed as landsat8-2025-02-23-palisades-eaton.nc in the course shared data [Google Drive](https://drive.google.com/drive/u/1/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP){target="_blank"}.
 
-The second dataset contains fire perimeters for the Eaton and Palisades fires. The data was retrieved from the [AVIRIS Data Portal](https://popo.jpl.nasa.gov/mmgis-aviris/?mission=LA_Fires){target="_blank"}. The most recent fire perimeter was from January 12, 2025. The data was accessed November 15, 2026.
+The fire perimeters dataset contains dissolved perimeters for the Palisades and Eaton fires as of January 21, 2025, retrieved from County of Los Angeles Enterprise GIS. The data was accessed November.
 
 The [Environmental Justice Index (EJI)](https://www.atsdr.cdc.gov/place-health/php/eji/index.html){target="_blank"} is a census tract-level dataset for California (2024), developed by the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR) which measures demographic and environmental indicators that can impact health and equity [@eji2024_california].
 
@@ -95,11 +95,9 @@ Health and Equity Indicators:
 ```{python}
 
 # Read fire perimeters
-fp = os.path.join('data', 'palisades_perimeter_20250121.geojson')
-palisades = gpd.read_file(fp)
+palisades = gpd.read_file('data/palisades_perimeter_20250121.geojson')
 
-fp = os.path.join('data', 'eaton_perimeter_20250121.geojson')
-eaton = gpd.read_file(fp)
+eaton = gpd.read_file('data/eaton_perimeter_20250121.geojson')
 
 # Read Landsat imagery
 fp = os.path.join('data', 'landsat8-2025-02-23-palisades-eaton.nc')
@@ -120,7 +118,9 @@ census = gpd.read_file(fp)
 
 ### Fire Perimeter Data Exploration and Cleaning
 
-The fire perimeter datasets both contain 24 columns and 1 row. The data include fire names, acreage, cause, and fire perimeter geometries. There are three missing values in each dataset. The CRS is WGS 84 (EPSG:4326), a geographic reference system. Graphs were produced to visualize perimeters. 
+The fire perimeter datasets both contain 24 columns and 1 row. The data include fire names, acreage, cause, and fire perimeter geometries. There are four missing values in each dataset. The CRS is WGS 84 (EPSG:4326), a geographic reference system. Graphs were produced to visualize perimeters. 
+
+
 
 
 ```{python}
@@ -436,7 +436,7 @@ for x, y, name in zip(perimeters_fc.geometry.centroid.x,
 # Adding data sources
 ax.text(0, -0.04,
         'Imagery: Landsat 8, Microsoft Planetary Computer (February 23, 2025)\n'
-        'Fire perimeters: NASA/JPL AVIRIS Data Portal (January 12, 2025, pre-containment)',
+        'Fire perimeters: County of Los Angeles Enterprise GIS (January 21, 2025, pre-containment)',
         transform=ax.transAxes,
         fontsize=8,
         va='top')
@@ -530,7 +530,7 @@ False-color imagery is an effective way to visualize the spatial extent of wildf
 
 
 ## Limitations
-The fire perimeters used in this analysis are from January 12, 2025, before the fires were contained, so they may not show the full extent of the areas burned. Some census tracts within the final burn area may not be included in this analysis. Exposed soil and other land cover can appear similar to burned areas in false-color imagery. The red areas west of the Palisades Fire perimeter may not be burn scars, or they could also be areas that burned after the perimeter was mapped.
+The fire perimeters used in this analysis are from January 21, 2025, before the fires were contained, so they may not show the full extent of the areas burned. Some census tracts within the final burn area may not be included in this analysis. Exposed soil and other land cover can appear similar to burned areas in false-color imagery. The red areas west of the Palisades Fire perimeter may not be burn scars, or they could also be areas that burned after the perimeter was mapped.
 
 This analysis works at the census tract level, so these results cannot be applied to all households within a tract. Census tracts differ in size, population, and number of households, and this analysis does not adjust for these differences. Because housing cost burden is reported as a percentage, it also does not show how many households are actually affected. These differences could skew comparisons between the Palisades and Eaton fire areas.
 

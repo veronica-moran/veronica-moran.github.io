@@ -50,3 +50,12 @@ h1, h2 {
   text-decoration: none;
 }
 
+@media print {
+  img, table, .cell-output-display {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+  .sidebar, #TOC {
+    display: none;
+  }
+}

@@ -22,9 +22,9 @@ format:
 
 # Background
 
-On January 7, 2025, the Palisades and Eaton fires broke out in Los Angeles County. Together, the fires burned over 37,000 acres and destroyed more than 16,000 structures before being fully contained on January 31, 2025 [@lacounty_factsheet].
+On January 7, 2025, the Palisades and Eaton fires broke out in Los Angeles County. Together, the fires burned over 37,000 acres and destroyed more than 16,000 structures before being fully contained on January 31, 2025[@lacounty_factsheet].
 
-Wildfires can disproportionately affect lower-income households. A study of California wildfires from 2000 to 2020 found that census tracts highly impacted by wildfires had, on average, a 26% higher proportion of low-income residents and a 23% lower median household income compared to other census tracts [@masri2021]. Lower-income households may face greater financial challenges associated with home improvements and rising insurance premiums [@busch2022]. Households already burdened by housing costs may face additional challenges when recovering from a wildfire. Understanding the socioeconomic conditions of affected communities could help inform wildfire relief and recovery efforts.
+Wildfires can disproportionately affect lower-income households. A study of California wildfires from 2000 to 2020 found that census tracts highly impacted by wildfires had, on average, a 26% higher proportion of low-income residents and a 23% lower median household income compared to other census tracts[@masri2021]. Lower-income households may face greater financial challenges associated with home improvements and rising insurance premiums[@busch2022]. Households already burdened by housing costs may face additional challenges when recovering from a wildfire. Understanding the socioeconomic conditions of affected communities could help inform wildfire relief and recovery efforts.
 
 # Purpose
 
@@ -395,7 +395,7 @@ print(f"Census tracts after clipping - Eaton: {len(eaton_tracts)}")
 ![Figure 2. Eaton home engulfed in flames. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2025_Southern_California_fires_and_the_United_States_Forest_Service_(USFS)_-_Eaton_Fire_Initial_Attack_(54263456529).jpg)](eaton_fire.jpg){width=95%}
 
 ## False Color Imagery: Palisades and Eaton Fire Burn Scars 
-Palisades and Eaton fire scars, outlined in blue, are shown using false-color Landsat 8 imagery. Shortwave infrared (SWIR), near-infrared (NIR), and red bands are displayed in the red, green and blue channels to highlight differences in land cover. SWIR is strongly absorbed by water and moisture in leaves. When vegetation is burned or removed, exposed soil and burned areas reflect more SWIR and less NIR. Healthy vegetation strongly reflects NIR and due to chlorophyll strongly absorbs red light. These differences in how land cover absorbs or reflects light cause burn scars to appear red or rust colored, healthy vegetation to appear bright green, and water to appear black or dark blue [@riebeek2014].
+Palisades and Eaton fire scars, outlined in blue, are shown using false-color Landsat 8 imagery. Shortwave infrared (SWIR), near-infrared (NIR), and red bands are displayed in the red, green and blue channels to highlight differences in land cover. SWIR is strongly absorbed by water and moisture in leaves. When vegetation is burned or removed, exposed soil and burned areas reflect more SWIR and less NIR. Healthy vegetation strongly reflects NIR and due to chlorophyll strongly absorbs red light. These differences in how land cover absorbs or reflects light cause burn scars to appear red or rust colored, healthy vegetation to appear bright green, and water to appear black or dark blue[@riebeek2014].
 
 ```{python}
 #| fig-align: center
@@ -461,6 +461,7 @@ eji_variable = 'E_HOUBDN'
 vmin = min(palisades_tracts[eji_variable].min(), eaton_tracts[eji_variable].min())
 vmax = max(palisades_tracts[eji_variable].max(), eaton_tracts[eji_variable].max())
 
+# Plotting maps on shared color scale
 for axis, tracts, name in zip(ax,
                             [palisades_tracts, eaton_tracts],
                             ['Palisades', 'Eaton']):
@@ -522,7 +523,7 @@ The fire perimeters used in this analysis are from January 21, 2025, before the 
 This analysis works at the census tract level, so these results cannot be applied to all households within a tract. Census tracts differ in size, population, and number of households, and this analysis does not adjust for these differences. Because housing cost burden is reported as a percentage, it also does not show how many households are actually affected. These differences could skew comparisons between the Palisades and Eaton fire areas.
 
 ## Future Direction
-To analyze the burn severity of the Palisades and Eaton Fires, satellite imagery can be used to calculate the differenced Normalized Burn Ratio (dNBR). The Normalized Burn Ratio (NBR) compares near-infrared (NIR) and shortwave infrared (SWIR) reflectance. By subtracting post-fire NBR from pre-fire NBR, dNBR shows how much the land changed as a result of the fire [@unspider_nbr]. High dNBR, indicating higher burn severity, outside the fire perimeters could be evidence that some census tracts, or parts of tracts, affected by the fires were not included in this analysis. 
+To analyze the burn severity of the Palisades and Eaton Fires, satellite imagery can be used to calculate the differenced Normalized Burn Ratio (dNBR). The Normalized Burn Ratio (NBR) compares near-infrared (NIR) and shortwave infrared (SWIR) reflectance. By subtracting post-fire NBR from pre-fire NBR, dNBR shows how much the land changed as a result of the fire[@unspider_nbr]. High dNBR, indicating higher burn severity, outside the fire perimeters could be evidence that some census tracts, or parts of tracts, affected by the fires were not included in this analysis. 
 
 Additional social vulnerability variables, such as unemployment, disability status, age, and access to transportation, should be considered to better understand community vulnerability and wildfire impacts. Understanding differences in social vulnerability could help identify communities that may need additional assistance following a wildfire. These analyses could help inform wildfire response and recovery efforts based on the needs of individual communities.
 

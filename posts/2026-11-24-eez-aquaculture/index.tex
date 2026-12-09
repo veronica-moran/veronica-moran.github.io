@@ -1,0 +1,1077 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{anyfontsize}
+\usepackage{multirow}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Ocean Cultivation: Farming of the Future?},
+  pdfauthor={Veronica Moran},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Ocean Cultivation: Farming of the Future?}
+\author{Veronica Moran}
+\date{2026-11-24}
+\begin{document}
+\maketitle
+
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{oyster_farm.jpeg}}
+
+}
+
+\caption{Researcher surveys an intertidal oyster farm in Washington.
+Photo: NOAA Fisheries.}
+
+\end{figure}%
+
+\section{Background}\label{background}
+
+As global seafood demand continues to increase, marine aquaculture
+expansion is being assessed as an economically and resource-efficient
+way to meet those needs\textsuperscript{1}. Marine aquaculture consists
+of breeding, rearing, and harvesting marine animals and
+plants\textsuperscript{2}. Constraints for potential marine aquaculture
+include depth, temperature, dissolved oxygen, phytoplankton
+availability, shipping traffic, oil rigs, and marine protected
+areas\textsuperscript{3}. The U.S. Exclusive Economic Zone (EEZ) extends
+no more than 200 nautical miles from the U.S. territorial sea baseline,
+and the U.S. has sovereign rights to explore, exploit, conserve, and
+manage natural resources within that boundary\textsuperscript{4}. Within
+these federal waters, NOAA is identifying Aquaculture Opportunity Areas,
+regions evaluated as suitable for sustainable commercial
+aquaculture\textsuperscript{1}.
+
+Responsibly managed commercial aquaculture has been identified as an
+environmentally sustainable method for producing
+protein\textsuperscript{2}. However, sustainability and affordability
+depend on cultivating species with low resource requirements,
+regulations that protect natural resources and communities, and limiting
+impacts on water quality, wild fish populations, and local
+fisheries\textsuperscript{5}.
+
+The environmental impacts of aquaculture vary widely depending on the
+species farmed and the
+\href{https://oceana.org/wp-content/uploads/sites/18/994812/Aquaculutre_InfographicFinal.jpg}{methods
+used}. Finfish cultivation affects the local environment through excess
+waste and nutrients, the spread of parasites and disease to wild fish,
+and escaped fish that compete and interbreed with wild
+populations\textsuperscript{5}. Offshore farms can also affect marine
+wildlife through entanglement and marine debris\textsuperscript{6}.
+
+Bivalves are filter feeders that require fewer resources to grow. They
+remove phytoplankton, organic matter, and excess nutrients from the
+water, improving water clarity and quality\textsuperscript{7}. Bivalve
+aquaculture farms can function as reefs, creating habitat for fish and
+invertebrates .
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{oyster_bottom.jpg}
+
+}
+
+\caption{Cluster of bottom-culture oysters in eelgrass. Photo: NOAA
+Fisheries.}
+
+\end{figure}%
+
+Bivalve cultivation can also have some negative environmental
+impacts\textsuperscript{8}. These farms can impact eelgrass beds, which
+provide important habitat for many marine species . Different growing
+methods can have varying effects on eelgrass . Off-bottom aquaculture
+can reduce light reaching the seafloor, decreasing eelgrass
+reproduction, density, and percent cover, but it can also stabilize
+sediment . On-bottom aquaculture can compete with eelgrass for space,
+decreasing its density and biomass, but it may also increase eelgrass
+growth .
+
+When evaluating regions of the EEZ for potential Aquaculture Opportunity
+Areas, it is important to consider not only species suitability but also
+other environmental constraints, placement, and scale of aquaculture
+operations to minimize impacts on surrounding marine ecosystems.
+
+\section{Purpose}\label{purpose}
+
+\emph{This analysis uses raster reclassification, map algebra, and zonal
+statistics to identify and compare suitable habitat for oyster and
+Pacific calico scallop aquaculture within West Coast EEZ regions. A
+function was created to calculate and map suitable habitat based on
+species-specific temperature and depth requirements, allowing the
+workflow to be applied to other species. The limitations and potential
+environmental impacts of expanding ocean cultivation are also
+considered.}
+
+\section{Data and Methods}\label{data-and-methods}
+
+\subsection{Libraries}\label{libraries}
+
+R libraries used in this analysis:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{sf}
+\item
+  \texttt{terra}
+\item
+  \texttt{tidyverse}
+\item
+  \texttt{tmap}
+\item
+  \texttt{here}
+\item
+  \texttt{gt}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(sf)}
+\FunctionTok{library}\NormalTok{(terra)}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(tmap)}
+\FunctionTok{library}\NormalTok{(here)}
+\FunctionTok{library}\NormalTok{(gt)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Data Sources}\label{data-sources}
+
+\subsubsection{Species Suitability: Depth and Sea Surface
+Temperature}\label{species-suitability-depth-and-sea-surface-temperature}
+
+This analysis compares a well-established aquaculture species, oysters
+(\emph{Crassostrea} spp.), with a potential new one, the Pacific calico
+scallop (\emph{Argopecten ventricosus}).
+
+Oysters can tolerate a wide range of environmental conditions and have
+relatively fast growth rates, making them suitable for
+aquaculture\textsuperscript{7}. A single oyster can filter up to 50
+gallons of water per day .
+
+The Pacific calico scallop was selected from SeaLifeBase's list of
+species with potential for U.S. aquaculture, which identifies it as
+native to the U.S. and farmed commercially elsewhere but rarely or never
+cultivated locally\textsuperscript{9}.
+
+Temperature and depth suitable ranges for oysters and Pacific calico
+scallop were obtained from the
+\href{https://www.sealifebase.ca/search.php?__cf_chl_tk=dcPyoh_45Iaw0CJFNn99f7C3VRL3d8fprSGSM7dbyY4-1794201298-1.0.1.1-X51KmLlZhcEOIGMnNls7ti8ydyLM.wHWBIRZtwkrn3U}{SeaLifeBase
+website}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{oysters\_sr }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+  \AttributeTok{species\_name =} \StringTok{"Oysters"}\NormalTok{,}
+  \AttributeTok{min\_sst =} \DecValTok{11}\NormalTok{,}
+  \AttributeTok{max\_sst =} \DecValTok{30}\NormalTok{,}
+  \AttributeTok{min\_depth =} \SpecialCharTok{{-}}\DecValTok{70}\NormalTok{,}
+  \AttributeTok{max\_depth =} \DecValTok{0}
+\NormalTok{)}
+
+\NormalTok{scallop\_sr }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+  \AttributeTok{species\_name =} \StringTok{"Pacific calico scallop"}\NormalTok{,}
+  \AttributeTok{min\_sst =} \DecValTok{11}\NormalTok{,}
+  \AttributeTok{max\_sst =} \FloatTok{28.5}\NormalTok{,}
+  \AttributeTok{min\_depth =} \SpecialCharTok{{-}}\DecValTok{180}\NormalTok{,}
+  \AttributeTok{max\_depth =} \DecValTok{0}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}
+\caption*{
+{\fontsize{20}{25}\selectfont  Species Suitability Ranges\fontsize{12}{15}\selectfont }
+} 
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{0.8\linewidth}{@{\extracolsep{\fill}}ccccc}
+\toprule
+ & \multicolumn{2}{c}{{Sea Surface Temperature (°C)}} & \multicolumn{2}{c}{{Depth (m)}} \\ 
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+{\bfseries Species} & {\bfseries Minimum} & {\bfseries Maximum} & {\bfseries Minimum} & {\bfseries Maximum} \\ 
+\midrule\addlinespace[2.5pt]
+Oysters & 11 & 30 & -70 & 0 \\ 
+Pacific calico scallop & 11 & 28.5 & -180 & 0 \\ 
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsubsection{Exclusive Economic Zones}\label{exclusive-economic-zones}
+
+Exclusive Economic Zone boundaries, which mark the waters where the U.S.
+manages marine resources, were obtained from
+\href{https://www.marineregions.org/eez.php}{Marineregions.org}. The
+West Coast EEZ is divided into five regions of interest: Washington,
+Oregon, Northern California, Central California, and Southern
+California.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{regions }\OtherTok{\textless{}{-}} \FunctionTok{st\_read}\NormalTok{(}\FunctionTok{here}\NormalTok{(}\StringTok{"posts/2026{-}11{-}24{-}eez{-}aquaculture/data/wc\_regions\_clean.shp"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Bathymetry}\label{bathymetry}
+
+\href{https://www.gebco.net/data-products/gridded-bathymetry-data\#area}{General
+Bathymetric Chart of the Oceans (GEBCO)} bathymetry data were used to
+identify waters within each species' suitable depth range.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{depth }\OtherTok{\textless{}{-}} \FunctionTok{rast}\NormalTok{(}\FunctionTok{here}\NormalTok{(}\StringTok{"posts/2026{-}11{-}24{-}eez{-}aquaculture/data/depth.tif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Sea Surface Temperature}\label{sea-surface-temperature}
+
+Annual average sea surface temperature (SST) rasters for 2008--2012 from
+\href{https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php}{NOAA's
+5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1} were
+used to identify waters within each species' suitable temperature range.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Reading in rasters and shapefile}
+
+\NormalTok{annual\_temp\_08 }\OtherTok{\textless{}{-}} \FunctionTok{rast}\NormalTok{(}\FunctionTok{here}\NormalTok{(}\StringTok{"posts/2026{-}11{-}24{-}eez{-}aquaculture/data/average\_annual\_sst\_2008.tif"}\NormalTok{))}
+
+\NormalTok{annual\_temp\_09 }\OtherTok{\textless{}{-}} \FunctionTok{rast}\NormalTok{(}\FunctionTok{here}\NormalTok{(}\StringTok{"posts/2026{-}11{-}24{-}eez{-}aquaculture/data/average\_annual\_sst\_2009.tif"}\NormalTok{))}
+
+\NormalTok{annual\_temp\_10 }\OtherTok{\textless{}{-}} \FunctionTok{rast}\NormalTok{(}\FunctionTok{here}\NormalTok{(}\StringTok{"posts/2026{-}11{-}24{-}eez{-}aquaculture/data/average\_annual\_sst\_2010.tif"}\NormalTok{))}
+
+\NormalTok{annual\_temp\_11 }\OtherTok{\textless{}{-}} \FunctionTok{rast}\NormalTok{(}\FunctionTok{here}\NormalTok{(}\StringTok{"posts/2026{-}11{-}24{-}eez{-}aquaculture/data/average\_annual\_sst\_2011.tif"}\NormalTok{))}
+
+\NormalTok{annual\_temp\_12 }\OtherTok{\textless{}{-}} \FunctionTok{rast}\NormalTok{(}\FunctionTok{here}\NormalTok{(}\StringTok{"posts/2026{-}11{-}24{-}eez{-}aquaculture/data/average\_annual\_sst\_2012.tif"}\NormalTok{))}
+
+\CommentTok{\# Stacking temperature rasters}
+\NormalTok{temp\_stack }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(annual\_temp\_08, annual\_temp\_09, annual\_temp\_10, annual\_temp\_11, annual\_temp\_12)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Analysis Workflow}\label{analysis-workflow}
+
+\subsubsection{Aligning the Rasters}\label{aligning-the-rasters}
+
+To find suitable areas that meet each species' temperature and depth
+requirements, both datasets needed to use the same map projection and
+align on the same grid.
+
+Sea surface temperature rasters were reprojected to match the bathymetry
+CRS, averaged across 2008--2012, and converted from Kelvin to degrees
+Celsius. The bathymetry raster was then cropped and resampled to match
+the SST raster's extent, resolution, and alignment, so the two layers
+could be combined cell by cell using map algebra. Checks confirmed that
+both rasters share the same resolution, extent, and CRS.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Checking if coordinate reference systems match}
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{st\_crs}\NormalTok{(regions) }\SpecialCharTok{==} \FunctionTok{st\_crs}\NormalTok{(depth)) \{}
+  \FunctionTok{print}\NormalTok{(}\StringTok{"Coordinate reference systems match"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+  \FunctionTok{warning}\NormalTok{(}\StringTok{"Updating regions CRS to match bathymetry CRS"}\NormalTok{)}
+
+   \CommentTok{\# Transform EEZ regions (vector) to match depth CRS,}
+\NormalTok{  regions }\OtherTok{\textless{}{-}} \FunctionTok{st\_transform}\NormalTok{(}
+\NormalTok{    regions,}
+    \FunctionTok{crs}\NormalTok{(depth)}
+\NormalTok{  )}
+\NormalTok{\}}
+
+
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{crs}\NormalTok{(temp\_stack) }\SpecialCharTok{==} \FunctionTok{crs}\NormalTok{(depth)) \{}
+  \FunctionTok{print}\NormalTok{(}\StringTok{"Coordinate reference systems match"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+  \FunctionTok{warning}\NormalTok{(}\StringTok{"Updating coordinate reference system to match"}\NormalTok{)}
+  
+  \CommentTok{\# Transform raster to match depth CRS}
+\NormalTok{  temp\_stack }\OtherTok{\textless{}{-}} \FunctionTok{project}\NormalTok{(}
+\NormalTok{    temp\_stack,}
+    \FunctionTok{crs}\NormalTok{(depth)}
+\NormalTok{  )}
+\NormalTok{\}}
+
+
+
+
+\CommentTok{\# Mean SST from 2008{-}2012}
+\NormalTok{mean\_sst }\OtherTok{\textless{}{-}} \FunctionTok{app}\NormalTok{(temp\_stack, mean, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+
+\CommentTok{\# Convert mean SST from Kelvin to Celsius}
+\NormalTok{mean\_sst }\OtherTok{\textless{}{-}}\NormalTok{ mean\_sst }\SpecialCharTok{{-}} \FloatTok{273.15}
+
+\CommentTok{\# Crop depth to SST extent}
+\NormalTok{depth\_crop }\OtherTok{\textless{}{-}} \FunctionTok{crop}\NormalTok{(depth, mean\_sst)}
+
+\CommentTok{\# Resample cropped depth to match SST resolution and alignment}
+\NormalTok{depth\_resampled }\OtherTok{\textless{}{-}} \FunctionTok{resample}\NormalTok{(}
+\NormalTok{  depth\_crop,}
+\NormalTok{  mean\_sst,}
+  \AttributeTok{method =} \StringTok{"bilinear"}
+\NormalTok{)}
+
+
+
+
+\CommentTok{\# Checking resolution, extent, and crs}
+
+\CommentTok{\# Check Resolution}
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{all}\NormalTok{(}\FunctionTok{res}\NormalTok{(depth\_resampled) }\SpecialCharTok{==} \FunctionTok{res}\NormalTok{(mean\_sst))) \{}
+  \FunctionTok{print}\NormalTok{(}\StringTok{"Resolutions match"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+  \FunctionTok{warning}\NormalTok{(}\StringTok{"Resolutions don\textquotesingle{}t match"}\NormalTok{)}
+\NormalTok{\}}
+
+\CommentTok{\# Check Resolution}
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{all}\NormalTok{(}\FunctionTok{res}\NormalTok{(depth\_resampled) }\SpecialCharTok{==} \FunctionTok{res}\NormalTok{(mean\_sst))) \{}
+  \FunctionTok{print}\NormalTok{(}\StringTok{"Extents match"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+  \FunctionTok{warning}\NormalTok{(}\StringTok{"Extents don\textquotesingle{}t match"}\NormalTok{)}
+\NormalTok{\}}
+
+\CommentTok{\# Check crs}
+
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{crs}\NormalTok{(depth) }\SpecialCharTok{==} \FunctionTok{crs}\NormalTok{(mean\_sst)) \{}
+  \FunctionTok{print}\NormalTok{(}\StringTok{"Coordinate reference systems match"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+  \FunctionTok{warning}\NormalTok{(}\StringTok{"Coordinate reference systems to don\textquotesingle{}t match"}\NormalTok{)\}}
+
+\CommentTok{\# Check if depth and SST can be stacked}
+\NormalTok{depth\_sst }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(depth\_resampled, mean\_sst)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Measuring Area Within Each
+Region}\label{measuring-area-within-each-region}
+
+To identify the total suitable area within each region, each grid cell
+within the EEZ needed to be labeled by region and given an area.
+
+EEZ region polygons were rasterized using region ID to match the SST
+raster. Cell area was calculated in square kilometers and masked to EEZ
+boundaries.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Rasterizing EEZ regions using region IDs}
+\NormalTok{region\_rast }\OtherTok{\textless{}{-}}\NormalTok{ terra}\SpecialCharTok{::}\FunctionTok{rasterize}\NormalTok{(regions, mean\_sst, }\AttributeTok{field =} \StringTok{"rgn\_id"}\NormalTok{)}
+
+\CommentTok{\# Calculating cell area as km\^{}2}
+\NormalTok{cell\_area }\OtherTok{\textless{}{-}} \FunctionTok{cellSize}\NormalTok{(mean\_sst) }\SpecialCharTok{/} \FloatTok{1e6}
+
+\CommentTok{\# Masking cell sizes to EEZ regions}
+\NormalTok{eez\_cell\_area}\OtherTok{\textless{}{-}} \FunctionTok{mask}\NormalTok{(cell\_area, regions)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Creating a Function}\label{creating-a-function}
+
+A function was created to make the analysis reproducible using the known
+suitable temperature and depth ranges of any species. The function finds
+locations where both temperature and depth fall within a species'
+suitable range, then totals that area for each region.
+
+This function calculated and mapped suitable EEZ habitat for oysters and
+the Pacific calico scallop, using the following arguments:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{min\_sst} - minimum suitable sea surface temperature (°C)
+\item
+  \texttt{max\_sst} - maximum suitable sea surface temperature (°C)
+\item
+  \texttt{min\_depth} - minimum suitable depth (m, negative below sea
+  level)
+\item
+  \texttt{max\_depth} - maximum suitable depth (m)
+\item
+  \texttt{species\_name} - species name used to label the map and table
+\end{itemize}
+
+The SST and depth rasters were reclassified, assigning suitable cells a
+value of 1 and unsuitable cells 0. The two suitability rasters were then
+multiplied together, and only cells that met both SST and depth
+suitability remained assigned as 1. Unsuitable cells were converted to
+NA, and suitable cells were multiplied by the cell area. Suitable
+habitat area was then summed within each EEZ region using zonal
+statistics, joined with the EEZ shapefile, and returned as a map and
+summary table.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Function for creating mapping suitable Exclusive Economic Zones for Aquaculture}
+\NormalTok{suitable\_eez }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(species) \{}
+
+\NormalTok{  min\_sst }\OtherTok{\textless{}{-}}\NormalTok{ species}\SpecialCharTok{$}\NormalTok{min\_sst}
+\NormalTok{  max\_sst }\OtherTok{\textless{}{-}}\NormalTok{ species}\SpecialCharTok{$}\NormalTok{max\_sst}
+\NormalTok{  min\_depth }\OtherTok{\textless{}{-}}\NormalTok{ species}\SpecialCharTok{$}\NormalTok{min\_depth}
+\NormalTok{  max\_depth }\OtherTok{\textless{}{-}}\NormalTok{ species}\SpecialCharTok{$}\NormalTok{max\_depth}
+\NormalTok{  species\_name }\OtherTok{\textless{}{-}}\NormalTok{ species}\SpecialCharTok{$}\NormalTok{species\_name}
+
+\CommentTok{\# Reclassifying SST for species suitability}
+\NormalTok{sst\_rcl }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}
+  \FunctionTok{c}\NormalTok{(}
+    \SpecialCharTok{{-}}\ConstantTok{Inf}\NormalTok{, min\_sst, }\DecValTok{0}\NormalTok{,}
+\NormalTok{    min\_sst, max\_sst, }\DecValTok{1}\NormalTok{,}
+\NormalTok{    max\_sst, }\ConstantTok{Inf}\NormalTok{, }\DecValTok{0}
+\NormalTok{  ),}
+  \AttributeTok{ncol =} \DecValTok{3}\NormalTok{,}
+  \AttributeTok{byrow =} \ConstantTok{TRUE}
+\NormalTok{)}
+
+\CommentTok{\# Reclassify sst based on species sst suitability range}
+\NormalTok{sst\_stbl }\OtherTok{\textless{}{-}} \FunctionTok{classify}\NormalTok{(mean\_sst, }\AttributeTok{rcl =}\NormalTok{ sst\_rcl)}
+
+
+\CommentTok{\# Reclassifying depth for species suitability}
+\NormalTok{depth\_rcl }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}
+  \FunctionTok{c}\NormalTok{(}
+    \SpecialCharTok{{-}}\ConstantTok{Inf}\NormalTok{, min\_depth, }\DecValTok{0}\NormalTok{,}
+\NormalTok{    min\_depth, max\_depth, }\DecValTok{1}\NormalTok{,}
+\NormalTok{    max\_depth, }\ConstantTok{Inf}\NormalTok{, }\DecValTok{0}
+\NormalTok{  ),}
+  \AttributeTok{ncol =} \DecValTok{3}\NormalTok{,}
+  \AttributeTok{byrow =} \ConstantTok{TRUE}
+\NormalTok{)}
+
+\CommentTok{\# Reclassify depth based on species depth suitability range}
+\NormalTok{depth\_stbl}\OtherTok{\textless{}{-}} \FunctionTok{classify}\NormalTok{(depth\_resampled, }\AttributeTok{rcl =}\NormalTok{ depth\_rcl)}
+
+\CommentTok{\# Combining suitability rasters}
+\NormalTok{habitat\_stbl }\OtherTok{\textless{}{-}} \FunctionTok{lapp}\NormalTok{(}\FunctionTok{c}\NormalTok{(sst\_stbl, depth\_stbl), }\AttributeTok{fun=}\ControlFlowTok{function}\NormalTok{(sst, depth)sst }\SpecialCharTok{*}\NormalTok{ depth)}
+
+\FunctionTok{names}\NormalTok{(habitat\_stbl) }\OtherTok{\textless{}{-}} \StringTok{"suitability"}
+
+\CommentTok{\# Changing cells less than 1 to NA}
+\NormalTok{habitat\_stbl[habitat\_stbl }\SpecialCharTok{\textless{}} \DecValTok{1}\NormalTok{] }\OtherTok{\textless{}{-}} \ConstantTok{NA}
+
+\CommentTok{\# Calculating area for each suitable habitat cell}
+\NormalTok{area\_stbl }\OtherTok{\textless{}{-}}\NormalTok{ habitat\_stbl }\SpecialCharTok{*}\NormalTok{ eez\_cell\_area}
+
+\CommentTok{\# Summing suitable habitat area for each EEZ region}
+\NormalTok{total\_suitable\_area }\OtherTok{\textless{}{-}} \FunctionTok{zonal}\NormalTok{(}
+\NormalTok{  area\_stbl,}
+\NormalTok{  region\_rast,}
+  \AttributeTok{fun =} \StringTok{"sum"}\NormalTok{,}
+  \AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{suitable\_area\_km2 =}\NormalTok{ suitability)}
+
+\CommentTok{\# Joining total suitable habitat to EEZ regions}
+\NormalTok{regions\_area }\OtherTok{\textless{}{-}}\NormalTok{ regions }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{left\_join}\NormalTok{(}
+\NormalTok{    total\_suitable\_area,}
+    \AttributeTok{by =} \StringTok{"rgn\_id"}
+\NormalTok{  )}
+
+\CommentTok{\# Creating summary table of suitable area}
+\NormalTok{area\_table }\OtherTok{\textless{}{-}}\NormalTok{ regions\_area }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{st\_drop\_geometry}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(rgn, suitable\_area\_km2) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(suitable\_area\_km2)) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{percent =}\NormalTok{ suitable\_area\_km2 }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(suitable\_area\_km2) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{gt}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{tab\_header}\NormalTok{(}
+  \AttributeTok{title =} \StringTok{"Suitable Aquaculture Habitat by EEZ Region"}\NormalTok{,}
+  \AttributeTok{subtitle =}\NormalTok{ species\_name}
+\NormalTok{)}\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{cols\_label}\NormalTok{(}
+    \AttributeTok{rgn =} \StringTok{"Region"}\NormalTok{,}
+    \AttributeTok{suitable\_area\_km2 =} \StringTok{"Suitable Area (km²)"}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{cols\_align}\NormalTok{(}\AttributeTok{align =} \StringTok{"center"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{fmt\_number}\NormalTok{(}
+    \AttributeTok{columns =}\NormalTok{ suitable\_area\_km2,}
+    \AttributeTok{decimals =} \DecValTok{0}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} \FunctionTok{fmt\_number}\NormalTok{(}\AttributeTok{columns =}\NormalTok{ percent,     }\AttributeTok{decimals =} \DecValTok{1}\NormalTok{,}
+    \AttributeTok{pattern =} \StringTok{"\{x\}\%"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{cols\_label}\NormalTok{(}\AttributeTok{percent =} \StringTok{"Percent of Total Suitable Area"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{tab\_options}\NormalTok{(}
+    \AttributeTok{table.width =} \FunctionTok{pct}\NormalTok{(}\DecValTok{80}\NormalTok{),}
+    \AttributeTok{table.background.color =}\NormalTok{ mist,}
+    \AttributeTok{heading.background.color =}\NormalTok{ mist,}
+    \AttributeTok{column\_labels.background.color =}\NormalTok{ mist,}
+    \AttributeTok{row.striping.include\_table\_body =} \ConstantTok{FALSE}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+    \FunctionTok{tab\_style}\NormalTok{(}
+      \AttributeTok{style =} \FunctionTok{cell\_text}\NormalTok{(}\AttributeTok{weight =} \StringTok{"bold"}\NormalTok{),}
+      \AttributeTok{locations =} \FunctionTok{list}\NormalTok{(}
+        \FunctionTok{cells\_title}\NormalTok{(),}
+        \FunctionTok{cells\_column\_labels}\NormalTok{())}
+\NormalTok{        )}
+
+\CommentTok{\# Creating map of suitable area by EEZ region}
+\NormalTok{habitat\_map }\OtherTok{\textless{}{-}} 
+  \FunctionTok{tm\_basemap}\NormalTok{(}\StringTok{"Esri.NatGeoWorldMap"}\NormalTok{, }\AttributeTok{zoom =} \DecValTok{5}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.55}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{tm\_shape}\NormalTok{(regions\_area) }\SpecialCharTok{+}
+  \FunctionTok{tm\_polygons}\NormalTok{(}
+    \AttributeTok{fill =} \StringTok{"suitable\_area\_km2"}\NormalTok{,}
+    \AttributeTok{fill\_alpha =} \FloatTok{0.8}\NormalTok{,}
+    \AttributeTok{fill.scale =} \FunctionTok{tm\_scale\_continuous}\NormalTok{(}
+      \AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#f0f9e8"}\NormalTok{, }\StringTok{"\#a1dab4"}\NormalTok{, }\StringTok{"\#41b6c4"}\NormalTok{, }\StringTok{"\#1c9099"}\NormalTok{, }\StringTok{"\#016c59"}\NormalTok{)}
+\NormalTok{    ),}
+    \AttributeTok{fill.legend =} \FunctionTok{tm\_legend}\NormalTok{(}
+      \AttributeTok{title =} \StringTok{"Total Suitable Area}\SpecialCharTok{\textbackslash{}n}\StringTok{Within Region (km²)"}\NormalTok{,}
+      \AttributeTok{position =} \FunctionTok{tm\_pos\_out}\NormalTok{(}\StringTok{"right"}\NormalTok{, }\StringTok{"center"}\NormalTok{)}
+\NormalTok{    ),}
+    \AttributeTok{col =} \StringTok{"black"}\NormalTok{,}
+    \AttributeTok{lwd =} \DecValTok{1}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{tm\_shape}\NormalTok{(habitat\_stbl) }\SpecialCharTok{+}
+  \FunctionTok{tm\_raster}\NormalTok{(}
+    \AttributeTok{col =} \StringTok{"suitability"}\NormalTok{,}
+    \AttributeTok{col.scale =} \FunctionTok{tm\_scale\_categorical}\NormalTok{(}
+      \AttributeTok{values =} \StringTok{"\#e25822"}\NormalTok{,}
+      \AttributeTok{labels =} \StringTok{"Suitable Habitat"}\NormalTok{,}
+      \AttributeTok{value.na =} \StringTok{"transparent"}
+\NormalTok{    ),}
+    \AttributeTok{col.legend =} \FunctionTok{tm\_legend}\NormalTok{(}
+      \AttributeTok{title =} \StringTok{""}\NormalTok{,}
+      \AttributeTok{na.show =} \ConstantTok{FALSE}\NormalTok{,}
+      \AttributeTok{position =} \FunctionTok{tm\_pos\_out}\NormalTok{(}\StringTok{"right"}\NormalTok{, }\StringTok{"center"}\NormalTok{)}
+\NormalTok{    )}
+\NormalTok{  ) }\SpecialCharTok{+}
+    \FunctionTok{tm\_shape}\NormalTok{(regions\_area) }\SpecialCharTok{+}
+  \FunctionTok{tm\_text}\NormalTok{(}\StringTok{"rgn"}\NormalTok{, }\AttributeTok{size =} \FloatTok{0.62}\NormalTok{, }\AttributeTok{fontface =} \StringTok{"bold"}\NormalTok{,}
+        \AttributeTok{bgcol =} \StringTok{"white"}\NormalTok{, }\AttributeTok{bgcol\_alpha =} \FloatTok{0.4}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{tm\_compass}\NormalTok{(}\AttributeTok{position =} \FunctionTok{c}\NormalTok{(}\StringTok{"left"}\NormalTok{, }\StringTok{"top"}\NormalTok{), }\AttributeTok{size =} \FloatTok{1.5}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{tm\_scalebar}\NormalTok{(}\AttributeTok{position =} \FunctionTok{c}\NormalTok{(}\StringTok{"left"}\NormalTok{, }\StringTok{"bottom"}\NormalTok{), }\AttributeTok{width =} \DecValTok{9}\NormalTok{) }\SpecialCharTok{+}
+\FunctionTok{tm\_title}\NormalTok{(}\StringTok{"Suitable Habitat Area by EEZ Region"}\NormalTok{,}
+         \AttributeTok{size =} \DecValTok{1}\NormalTok{,}
+         \AttributeTok{fontface =} \StringTok{"bold"}\NormalTok{,}
+         \AttributeTok{position =} \FunctionTok{tm\_pos\_out}\NormalTok{(}\StringTok{"center"}\NormalTok{, }\StringTok{"top"}\NormalTok{, }\AttributeTok{pos.h =} \StringTok{"center"}\NormalTok{)) }\SpecialCharTok{+}
+\FunctionTok{tm\_title}\NormalTok{(species\_name,}
+         \AttributeTok{size =} \FloatTok{0.9}\NormalTok{,}
+         \AttributeTok{position =} \FunctionTok{tm\_pos\_out}\NormalTok{(}\StringTok{"center"}\NormalTok{, }\StringTok{"top"}\NormalTok{, }\AttributeTok{pos.h =} \StringTok{"center"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{tm\_layout}\NormalTok{(}
+    \AttributeTok{inner.margins =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.08}\NormalTok{, }\FloatTok{0.10}\NormalTok{, }\FloatTok{0.02}\NormalTok{, }\FloatTok{0.02}\NormalTok{),}
+    \AttributeTok{component.autoscale =} \ConstantTok{FALSE}\NormalTok{,}
+    \AttributeTok{bg.color =}\NormalTok{ mist,}
+    \AttributeTok{outer.bg.color =}\NormalTok{ mist}
+\NormalTok{  )}
+
+\FunctionTok{return}\NormalTok{(}\FunctionTok{list}\NormalTok{(}
+  \AttributeTok{table =}\NormalTok{ area\_table,}
+  \AttributeTok{map =}\NormalTok{ habitat\_map}
+\NormalTok{))}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\section{EEZ Suitability Results}\label{eez-suitability-results}
+
+\subsection{\texorpdfstring{Oysters (\emph{Crassostrea} spp.)
+Suitability}{Oysters (Crassostrea spp.) Suitability}}\label{oysters-crassostrea-spp.-suitability}
+
+Oysters are an important food source for coastal communities worldwide.
+Global production has grown dramatically since 1950, reaching 7 million
+tons in 2022 and making oysters the world's leading aquaculture species
+by weight\textsuperscript{10}. Oyster aquaculture in Asia accounts for
+95\% of the world's oyster production . In 2022, the U.S. produced 29.7
+million pounds of oysters, valued at \$199 million\textsuperscript{7}.
+Bivalve cultivation is a growing segment of the U.S. seafood
+industry\textsuperscript{11}.
+
+\begin{center}
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/unnamed-chunk-10-1.pdf}}
+\end{center}
+
+\begin{table}
+\caption*{
+{\fontsize{20}{25}\selectfont  Suitable Aquaculture Habitat by EEZ Region\fontsize{12}{15}\selectfont } \\ 
+{\fontsize{14}{17}\selectfont  Oysters\fontsize{12}{15}\selectfont }
+} 
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{0.8\linewidth}{@{\extracolsep{\fill}}ccc}
+\toprule
+{\bfseries Region} & {\bfseries Suitable Area (km²)} & {\bfseries Percent of Total Suitable Area} \\ 
+\midrule\addlinespace[2.5pt]
+Central California & 4,390 & 35.1% \\ 
+Southern California & 3,348 & 26.7% \\ 
+Washington & 3,063 & 24.5% \\ 
+Oregon & 1,381 & 11.0% \\ 
+Northern California & 340 & 2.7% \\ 
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The Central California EEZ region had the highest amount of total
+suitable habitat at approximately 4,390 km², followed by Southern
+California at 3,348 km² and Washington at 3,063 km². The regions with
+the lowest total suitable habitat were Oregon and Northern California,
+which contained 1,381 km² and 340 km², respectively.
+
+Central and Southern California EEZ regions contained more than 60\% of
+all suitable oyster habitat on the West Coast. Suitable oyster habitat
+was limited to a narrow band of shallow nearshore waters, with the
+largest areas occurring near San Francisco, Monterey Bay, the Columbia
+River mouth, and the Channel Islands.
+
+\subsection{\texorpdfstring{Pacific Calico Scallop (\emph{Argopecten
+ventricosus})
+Suitability}{Pacific Calico Scallop (Argopecten ventricosus) Suitability}}\label{pacific-calico-scallop-argopecten-ventricosus-suitability}
+
+The Pacific calico scallop (\emph{Argopecten ventricosus}) was
+historically harvested in southern California, but overexploitation
+beginning in the early 1900s led to the fishery's decline by the
+1950s\textsuperscript{9}. In 1954, the California Fish and Game
+Commission set protections for this species . Commercial fisheries and
+aquaculture of these scallops have operated in Mexico since the 1980s,
+and it is now one of the most commercially important scallop species in
+the country\textsuperscript{12}. Because the species tolerates a wide
+range of temperatures, depths, and salinities and has high commercial
+value, it has strong potential for aquaculture development in
+California\textsuperscript{9,12}.
+
+\begin{center}
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/unnamed-chunk-11-1.pdf}}
+\end{center}
+
+\begin{table}
+\caption*{
+{\fontsize{20}{25}\selectfont  Suitable Aquaculture Habitat by EEZ Region\fontsize{12}{15}\selectfont } \\ 
+{\fontsize{14}{17}\selectfont  Pacific calico scallop\fontsize{12}{15}\selectfont }
+} 
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{0.8\linewidth}{@{\extracolsep{\fill}}ccc}
+\toprule
+{\bfseries Region} & {\bfseries Suitable Area (km²)} & {\bfseries Percent of Total Suitable Area} \\ 
+\midrule\addlinespace[2.5pt]
+Oregon & 10,799 & 29.1% \\ 
+Central California & 9,113 & 24.6% \\ 
+Southern California & 7,986 & 21.5% \\ 
+Washington & 7,815 & 21.1% \\ 
+Northern California & 1,367 & 3.7% \\ 
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Oregon had the highest suitable area at approximately 10,799 km²,
+followed by Central California at 9,113 km². Southern California and
+Washington had similar amounts of suitable habitat, with 7,986 km² and
+7,815 km², respectively. Four of the five EEZ regions each contained
+20--30\% of the total suitable area. Suitable scallop habitat formed a
+nearly continuous band along the coast, interrupted mainly in Northern
+California, which had the lowest total suitable habitat at 1,367 km².
+
+\section{Conclusion}\label{conclusion}
+
+\subsection{Key Findings}\label{key-findings}
+
+Suitable aquaculture habitat varied among EEZ regions and between
+oysters and Pacific calico scallops. Central California had the highest
+total suitable area for oysters, and Oregon had the highest total
+suitable area for Pacific calico scallops. Northern California had the
+lowest total suitable area for both species. Central and Southern
+California accounted for more than 60\% of the \textasciitilde12,500 km²
+total suitable oyster habitat, whereas the \textasciitilde37,000 km²
+total suitable scallop habitat was more evenly distributed along the
+West Coast. The wider suitable depth range for scallops (0--180 m)
+compared to oysters (0--70 m) likely contributed to this difference in
+total suitable area, as the suitable temperature ranges were relatively
+similar. This analysis shows how species-specific habitat requirements
+can limit or expand the areas within EEZ regions that may have potential
+for aquaculture.
+
+\subsection{Limitations}\label{limitations}
+
+This analysis only considered sea surface temperature and depth when
+identifying suitable aquaculture habitat. Other environmental variables
+that can affect species suitability, such as dissolved oxygen, salinity,
+and phytoplankton availability, were not considered. Additionally, areas
+identified as suitable may overlap with marine protected areas, shipping
+routes, oil rigs, and other infrastructure in EEZ regions.
+
+Sea surface temperature data used in this analysis were averaged across
+2008--2012 and may not be representative of current ocean conditions.
+Using annual averages also does not account for seasonal temperature
+variations or extreme temperature events that may affect species growth
+and survival.
+
+\subsection{Future Directions}\label{future-directions}
+
+Future analyses could incorporate additional environmental variables and
+spatial constraints to better assess the potential for aquaculture
+development within the West Coast EEZ. Incorporating more recent sea
+surface temperature data and climate projections could help identify
+changes in suitable aquaculture habitat over time. Suitability mapping
+could be used to identify sites for bivalve restoration, not just
+commercial farming.
+
+When identifying potential locations for offshore aquaculture, it is
+also important to consider the distribution of marine wildlife and
+ecologically important habitats. Potential threats to marine wildlife
+from offshore aquaculture include changes in behavior, habitat
+exclusion, and entanglement in nets and mooring
+lines\textsuperscript{6}. Marine mammals have been documented becoming
+entangled in bivalve farm gear . Pinnipeds and cetaceans are the marine
+mammals most often involved in direct interactions with aquaculture
+farms, since they are widely distributed and must surface to breathe.
+Large, less agile baleen whales are considered more vulnerable to
+entanglement, and animals that roll when caught may become wrapped .
+Aquaculture farms can contribute to marine debris through the loss of
+gear, including ropes, nets, buoys, and plastics . Marine debris can
+degrade marine habitats, entangle wildlife, be ingested by wildlife, and
+bioaccumulate in the food web .
+
+This analysis provides an initial understanding of where suitable
+temperature and depth conditions exist for oyster and Pacific calico
+scallop aquaculture. However, additional environmental, ecological,
+social, and economic factors need to be considered when identifying
+potential areas for aquaculture development.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{farm.jpg}
+
+}
+
+\caption{An oyster farm in Washington. Photo: NOAA Fisheries.}
+
+\end{figure}%
+
+\subsubsection{Data Sources}\label{data-sources-1}
+
+\textbf{Species Suitability:} Palomares, M. L. D., \& Pauly, D. (2024).
+\emph{SeaLifeBase}. https://www.sealifebase.org/
+
+\textbf{Exclusive Economic Zones:} Flanders Marine Institute (VLIZ).
+\emph{Maritime Boundaries and Exclusive Economic Zones}. Marine Regions.
+https://www.marineregions.org/eez.php
+
+\textbf{Bathymetry:} General Bathymetric Chart of the Oceans (GEBCO).
+\emph{Gridded Bathymetric Data}.
+https://www.gebco.net/data-products/gridded-bathymetry-data
+
+\textbf{Sea Surface Temperature:} NOAA Coral Reef Watch. \emph{Daily
+Global 5km Satellite Sea Surface Temperature Anomaly, Version 3.1}.
+National Oceanic and Atmospheric Administration.
+https://coralreefwatch.noaa.gov/product/5km/index\_5km\_ssta.php
+
+\subsubsection{References}\label{references}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{0}{0}
+\bibitem[\citeproctext]{ref-nccos2021}
+\CSLLeftMargin{1. }%
+\CSLRightInline{National Centers for Coastal Ocean Science. Aquaculture
+opportunity areas for federal waters of the {United States} {Exclusive
+Economic Zone}.
+\url{https://coastalscience.noaa.gov/project/aquaculture-opportunity-areas-for-federal-waters-of-the-united-states-exclusive-economic-zone/}
+(2021).}
+
+\bibitem[\citeproctext]{ref-noaa_aquaculture}
+\CSLLeftMargin{2. }%
+\CSLRightInline{NOAA Fisheries. Aquaculture.
+\url{https://www.fisheries.noaa.gov/topic/aquaculture}.}
+
+\bibitem[\citeproctext]{ref-gentry2017}
+\CSLLeftMargin{3. }%
+\CSLRightInline{Gentry, R. R. \emph{et al.}
+\href{https://doi.org/10.1038/s41559-017-0257-9}{Mapping the global
+potential for marine aquaculture}. \emph{Nature Ecology \& Evolution} 1,
+1317--1324 (2017).}
+
+\bibitem[\citeproctext]{ref-noaa_eez}
+\CSLLeftMargin{4. }%
+\CSLRightInline{National Oceanic and Atmospheric Administration. What is
+the {EEZ}? \url{https://oceanservice.noaa.gov/facts/eez.html} (2026).}
+
+\bibitem[\citeproctext]{ref-nebeker2020}
+\CSLLeftMargin{5. }%
+\CSLRightInline{Nebeker, R. The {FoodPrint} of farmed seafood.
+\url{https://foodprint.org/reports/the-foodprint-of-farmed-seafood/}
+(2020).}
+
+\bibitem[\citeproctext]{ref-bath2023}
+\CSLLeftMargin{6. }%
+\CSLRightInline{Bath, G. E., Price, C. A., Riley, K. L. \& Morris, J.
+A., Jr. \href{https://doi.org/10.1111/raq.12811}{A global review of
+protected species interactions with marine aquaculture}. \emph{Reviews
+in Aquaculture} 15, 1686--1719 (2023).}
+
+\bibitem[\citeproctext]{ref-noaa_oyster}
+\CSLLeftMargin{7. }%
+\CSLRightInline{NOAA Fisheries. Pacific oyster.
+\url{https://www.fisheries.noaa.gov/species/pacific-oyster} (2026).}
+
+\bibitem[\citeproctext]{ref-ferriss2019}
+\CSLLeftMargin{8. }%
+\CSLRightInline{Ferriss, B. E., Conway-Cranos, L. L., Sanderson, B. L.
+\& Hoberecht, L.
+\href{https://doi.org/10.1016/j.aquaculture.2018.08.046}{Bivalve
+aquaculture and eelgrass: A global meta-analysis}. \emph{Aquaculture}
+498, 254--262 (2019).}
+
+\bibitem[\citeproctext]{ref-sealifebase2024}
+\CSLLeftMargin{9. }%
+\CSLRightInline{Palomares, M. L. D. \& Pauly, D. {SeaLifeBase}.
+\url{https://www.sealifebase.org} (2024).}
+
+\bibitem[\citeproctext]{ref-li2026}
+\CSLLeftMargin{10. }%
+\CSLRightInline{Li, Q., Jiang, G., Guo, X. \& Thiyagarajan, V. Oyster
+aquaculture. in \emph{Genetic breeding and aquaculture of shellfish}
+303--324 (Academic Press, 2026).
+doi:\href{https://doi.org/10.1016/B978-0-443-33606-5.00023-0}{10.1016/B978-0-443-33606-5.00023-0}.}
+
+\bibitem[\citeproctext]{ref-noaa_shellfish}
+\CSLLeftMargin{11. }%
+\CSLRightInline{NOAA Fisheries. Understanding shellfish aquaculture.
+\url{https://www.fisheries.noaa.gov/insight/understanding-shellfish-aquaculture}.}
+
+\bibitem[\citeproctext]{ref-huo2026}
+\CSLLeftMargin{12. }%
+\CSLRightInline{Huo, Y., Pritzl, J. \& Drawbridge, M.
+\href{https://doi.org/10.3390/fishes11070428}{Effect of stocking rate on
+growth of {Pacific} calico scallop (\emph{{Argopecten} {ventricosus}})
+spat in land-based downweller and upweller nursery systems}.
+\emph{Fishes} 11, 428 (2026).}
+
+\end{CSLReferences}
+
+
+
+
+\end{document}

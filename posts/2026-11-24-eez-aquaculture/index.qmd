@@ -19,17 +19,17 @@ format:
 
 # Background
 
-As global seafood demand continues to increase, marine aquaculture expansion is being assessed as an economically and resource-efficient way to meet those needs [@nccos2021]. Marine aquaculture consists of breeding, rearing, and harvesting marine animals and plants [@noaa_aquaculture]. Constraints for potential marine aquaculture include depth, temperature, dissolved oxygen, phytoplankton availability, shipping traffic, oil rigs, and marine protected areas [@gentry2017]. The U.S. Exclusive Economic Zone (EEZ) extends no more than 200 nautical miles from the U.S. territorial sea baseline, and the U.S. has sovereign rights to explore, exploit, conserve, and manage natural resources within that boundary [@noaa_eez]. Within these federal waters, NOAA is identifying Aquaculture Opportunity Areas, regions evaluated as suitable for sustainable commercial aquaculture [@nccos2021].
+As global seafood demand continues to increase, marine aquaculture expansion is being assessed as an economically and resource-efficient way to meet those needs[@nccos2021]. Marine aquaculture consists of breeding, rearing, and harvesting marine animals and plants[@noaa_aquaculture]. Constraints for potential marine aquaculture include depth, temperature, dissolved oxygen, phytoplankton availability, shipping traffic, oil rigs, and marine protected areas[@gentry2017]. The U.S. Exclusive Economic Zone (EEZ) extends no more than 200 nautical miles from the U.S. territorial sea baseline, and the U.S. has sovereign rights to explore, exploit, conserve, and manage natural resources within that boundary[@noaa_eez]. Within these federal waters, NOAA is identifying Aquaculture Opportunity Areas, regions evaluated as suitable for sustainable commercial aquaculture[@nccos2021].
 
-Responsibly managed commercial aquaculture has been identified as an environmentally sustainable method for producing protein [@noaa_aquaculture]. However, sustainability and affordability depend on cultivating species with low resource requirements, regulations that protect natural resources and communities, and limiting impacts on water quality, wild fish populations, and local fisheries [@nebeker2020].
+Responsibly managed commercial aquaculture has been identified as an environmentally sustainable method for producing protein[@noaa_aquaculture]. However, sustainability and affordability depend on cultivating species with low resource requirements, regulations that protect natural resources and communities, and limiting impacts on water quality, wild fish populations, and local fisheries[@nebeker2020].
 
-The environmental impacts of aquaculture vary widely depending on the species farmed and the [methods used](https://oceana.org/wp-content/uploads/sites/18/994812/Aquaculutre_InfographicFinal.jpg){target="_blank"}. Finfish cultivation affects the local environment through excess waste and nutrients, the spread of parasites and disease to wild fish, and escaped fish that compete and interbreed with wild populations [@nebeker2020]. Offshore farms can also affect marine wildlife through entanglement and marine debris [@bath2023].
+The environmental impacts of aquaculture vary widely depending on the species farmed and the [methods used](https://oceana.org/wp-content/uploads/sites/18/994812/Aquaculutre_InfographicFinal.jpg){target="_blank"}. Finfish cultivation affects the local environment through excess waste and nutrients, the spread of parasites and disease to wild fish, and escaped fish that compete and interbreed with wild populations[@nebeker2020]. Offshore farms can also affect marine wildlife through entanglement and marine debris[@bath2023].
 
-Bivalves are filter feeders that require fewer resources to grow. They remove phytoplankton, organic matter, and excess nutrients from the water, improving water clarity and quality [@noaa_oyster]. Bivalve aquaculture farms can function as reefs, creating habitat for fish and invertebrates <!--[@noaa_oyster]-->.
+Bivalves are filter feeders that require fewer resources to grow. They remove phytoplankton, organic matter, and excess nutrients from the water, improving water clarity and quality[@noaa_oyster]. Bivalve aquaculture farms can function as reefs, creating habitat for fish and invertebrates<!--[@noaa_oyster]-->.
 
 ![Cluster of bottom-culture oysters in eelgrass. Photo: NOAA Fisheries.](oyster_bottom.jpg){width=70%}
 
-Bivalve cultivation can also have some negative environmental impacts [@ferriss2019]. These farms can impact eelgrass beds, which provide important habitat for many marine species <!--[@ferriss2019]-->. Different growing methods can have varying effects on eelgrass <!--[@ferriss2019]-->. Off-bottom aquaculture can reduce light reaching the seafloor, decreasing eelgrass reproduction, density, and percent cover, but it can also stabilize sediment <!--[@ferriss2019]-->. On-bottom aquaculture can compete with eelgrass for space, decreasing its density and biomass, but it may also increase eelgrass growth <!--[@ferriss2019]-->.
+Bivalve cultivation can also have some negative environmental impacts[@ferriss2019]. These farms can impact eelgrass beds, which provide important habitat for many marine species<!--[@ferriss2019]-->. Different growing methods can have varying effects on eelgrass<!--[@ferriss2019]-->. Off-bottom aquaculture can reduce light reaching the seafloor, decreasing eelgrass reproduction, density, and percent cover, but it can also stabilize sediment<!--[@ferriss2019]-->. On-bottom aquaculture can compete with eelgrass for space, decreasing its density and biomass, but it may also increase eelgrass growth<!--[@ferriss2019]-->.
 
 When evaluating regions of the EEZ for potential Aquaculture Opportunity Areas, it is important to consider not only species suitability but also other environmental constraints, placement, and scale of aquaculture operations to minimize impacts on surrounding marine ecosystems.
 
@@ -66,9 +66,9 @@ library(gt)
 
 This analysis compares a well-established aquaculture species, oysters (*Crassostrea* spp.), with a potential new one, the Pacific calico scallop (*Argopecten ventricosus*).
 
-Oysters can tolerate a wide range of environmental conditions and have relatively fast growth rates, making them suitable for aquaculture [@noaa_oyster]. A single oyster can filter up to 50 gallons of water per day <!--[@noaa_oyster]-->.
+Oysters can tolerate a wide range of environmental conditions and have relatively fast growth rates, making them suitable for aquaculture[@noaa_oyster]. A single oyster can filter up to 50 gallons of water per day<!--[@noaa_oyster]-->.
 
-The Pacific calico scallop was selected from SeaLifeBase's list of species with potential for U.S. aquaculture, which identifies it as native to the U.S. and farmed commercially elsewhere but rarely or never cultivated locally [@sealifebase2024].
+The Pacific calico scallop was selected from SeaLifeBase's list of species with potential for U.S. aquaculture, which identifies it as native to the U.S. and farmed commercially elsewhere but rarely or never cultivated locally[@sealifebase2024].
 
 Temperature and depth suitable ranges for oysters and Pacific calico scallop were obtained from the [SeaLifeBase website](https://www.sealifebase.ca/search.php?__cf_chl_tk=dcPyoh_45Iaw0CJFNn99f7C3VRL3d8fprSGSM7dbyY4-1794201298-1.0.1.1-X51KmLlZhcEOIGMnNls7ti8ydyLM.wHWBIRZtwkrn3U).
 
@@ -371,8 +371,8 @@ area_table <- regions_area |>
   mutate(percent = suitable_area_km2 / sum(suitable_area_km2) * 100) |> 
   gt() |>
   tab_header(
-  title = species_name,
-  subtitle = "Aquaculture Suitability Area"
+  title = "Suitable Aquaculture Habitat by EEZ Region",
+  subtitle = species_name
 )|>
   cols_label(
     rgn = "Region",
@@ -405,11 +405,12 @@ habitat_map <-
   tm_shape(regions_area) +
   tm_polygons(
     fill = "suitable_area_km2",
+    fill_alpha = 0.8,
     fill.scale = tm_scale_continuous(
       values = c("#f0f9e8", "#a1dab4", "#41b6c4", "#1c9099", "#016c59")
     ),
     fill.legend = tm_legend(
-      title = "Suitable Area (km²)",
+      title = "Total Suitable Area\nWithin Region (km²)",
       position = tm_pos_out("right", "center")
     ),
     col = "black",
@@ -434,14 +435,13 @@ habitat_map <-
         bgcol = "white", bgcol_alpha = 0.4)+
   tm_compass(position = c("left", "top"), size = 1.5) +
   tm_scalebar(position = c("left", "bottom"), width = 9) +
-  tm_title(
-    paste0(species_name, ": Suitable Area by EEZ Region"),
-    position = tm_pos_out(
-      "center",
-      "top",
-      pos.h = "center"
-    ), size = 1
-  ) +
+tm_title("Suitable Habitat Area by EEZ Region",
+         size = 1,
+         fontface = "bold",
+         position = tm_pos_out("center", "top", pos.h = "center")) +
+tm_title(species_name,
+         size = 0.9,
+         position = tm_pos_out("center", "top", pos.h = "center")) +
   tm_layout(
     inner.margins = c(0.08, 0.10, 0.02, 0.02),
     component.autoscale = FALSE,
@@ -460,9 +460,8 @@ return(list(
 
 ## Oysters (*Crassostrea* spp.) Suitability
 
-Oysters are an important food source for coastal communities worldwide. Global production has grown dramatically since 1950, reaching 7 million tons in 2022 and making oysters the world's leading aquaculture species by weight [@li2026]. Oyster aquaculture in Asia accounts for 95% of the world's oyster production <!--[@li2026]-->. In 2022, the U.S. produced 29.7 million pounds of oysters, valued at $199 million [@noaa_oyster]. Bivalve cultivation is a growing segment of the U.S. seafood industry [@noaa_shellfish].
+Oysters are an important food source for coastal communities worldwide. Global production has grown dramatically since 1950, reaching 7 million tons in 2022 and making oysters the world's leading aquaculture species by weight[@li2026]. Oyster aquaculture in Asia accounts for 95% of the world's oyster production<!--[@li2026]-->. In 2022, the U.S. produced 29.7 million pounds of oysters, valued at $199 million[@noaa_oyster]. Bivalve cultivation is a growing segment of the U.S. seafood industry[@noaa_shellfish].
 
-The Central California EEZ region had the highest amount of total suitable habitat at approximately 4,390 km², followed by Southern California at 3,348 km² and Washington at 3,063 km². The regions with the lowest total suitable habitat were Oregon and Northern California, which contained 1,381 km² and 340 km², respectively.
 
 ```{r}
 #| fig-height: 7
@@ -477,13 +476,15 @@ oysters_results$map
 oysters_results$table
 ```
 
-Central and Southern California EEZ regions contain more than 60% of all suitable oyster habitat on the West Coast.
+The Central California EEZ region had the highest amount of total suitable habitat at approximately 4,390 km², followed by Southern California at 3,348 km² and Washington at 3,063 km². The regions with the lowest total suitable habitat were Oregon and Northern California, which contained 1,381 km² and 340 km², respectively. 
+
+Central and Southern California EEZ regions contained more than 60% of all suitable oyster habitat on the West Coast. Suitable oyster habitat was limited to a narrow band of shallow nearshore waters, with the largest areas occurring near San Francisco, Monterey Bay, the Columbia River mouth, and the Channel Islands.
+
 
 ## Pacific Calico Scallop (*Argopecten ventricosus*) Suitability
 
-The Pacific calico scallop (*Argopecten ventricosus*) was historically harvested in southern California, but overexploitation beginning in the early 1900s led to the fishery's decline by the 1950s [@sealifebase2024]. In 1954, the California Fish and Game Commission set protections for this species <!--[@sealifebase2024]-->. Commercial fisheries and aquaculture of these scallops have operated in Mexico since the 1980s, and it is now one of the most commercially important scallop species in the country [@huo2026]. Because the species tolerates a wide range of temperatures, depths, and salinities and has high commercial value, it has strong potential for aquaculture development in California [@sealifebase2024;@huo2026].
+The Pacific calico scallop (*Argopecten ventricosus*) was historically harvested in southern California, but overexploitation beginning in the early 1900s led to the fishery's decline by the 1950s[@sealifebase2024]. In 1954, the California Fish and Game Commission set protections for this species<!--[@sealifebase2024]-->. Commercial fisheries and aquaculture of these scallops have operated in Mexico since the 1980s, and it is now one of the most commercially important scallop species in the country[@huo2026]. Because the species tolerates a wide range of temperatures, depths, and salinities and has high commercial value, it has strong potential for aquaculture development in California[@sealifebase2024;@huo2026].
 
-Oregon had the highest suitable area at approximately 10,799 km², followed by Central California at 9,113 km². Southern California and Washington had similar amounts of suitable habitat, with 7,986 km² and 7,815 km², respectively. Northern California had the lowest total suitable habitat at 1,367 km².
 
 ```{r}
 #| fig-height: 7
@@ -498,13 +499,15 @@ scallop_results$map
 scallop_results$table
 ```
 
-Suitable scallop habitat is spread more evenly along the coast compared to oysters. Four of the five regions each contain 20–30% of the total suitable area.
+Oregon had the highest suitable area at approximately 10,799 km², followed by Central California at 9,113 km². Southern California and Washington had similar amounts of suitable habitat, with 7,986 km² and 7,815 km², respectively. Four of the five EEZ regions each contained 20–30% of the total suitable area. Suitable scallop habitat formed a nearly continuous band along the coast, interrupted mainly in Northern California, which had the lowest total suitable habitat at 1,367 km².
+
 
 # Conclusion
 
 ## Key Findings
 
-Suitable aquaculture habitat varied among EEZ regions and between oysters and Pacific calico scallops. Central California had the highest total suitable area for oysters, and Oregon had the highest total suitable area for Pacific calico scallops. Pacific calico scallops had more total suitable habitat across all regions compared to oysters. Northern California had the lowest total suitable area for both oysters and Pacific calico scallops. The wider suitable depth range for scallops (0–180 m) compared to oysters (0–70 m) likely contributed to this difference, as the suitable temperature ranges were relatively similar. Central and Southern California accounted for more than 60% of the total suitable oyster habitat, whereas suitable scallop habitat was more evenly distributed along the West Coast. This analysis shows how species-specific habitat requirements can limit or expand the areas within EEZ regions that may have potential for aquaculture.
+Suitable aquaculture habitat varied among EEZ regions and between oysters and Pacific calico scallops. Central California had the highest total suitable area for oysters, and Oregon had the highest total suitable area for Pacific calico scallops. Northern California had the lowest total suitable area for both species. Central and Southern California accounted for more than 60% of the ~12,500 km² total suitable oyster habitat, whereas the ~37,000 km² total suitable scallop habitat was more evenly distributed along the West Coast. The wider suitable depth range for scallops (0–180 m) compared to oysters (0–70 m) likely contributed to this difference in total suitable area, as the suitable temperature ranges were relatively similar. This analysis shows how species-specific habitat requirements can limit or expand the areas within EEZ regions that may have potential for aquaculture.
+
 
 ## Limitations
 
@@ -517,7 +520,7 @@ Sea surface temperature data used in this analysis were averaged across 2008–2
 
 Future analyses could incorporate additional environmental variables and spatial constraints to better assess the potential for aquaculture development within the West Coast EEZ. Incorporating more recent sea surface temperature data and climate projections could help identify changes in suitable aquaculture habitat over time. Suitability mapping could be used to identify sites for bivalve restoration, not just commercial farming.
 
-When identifying potential locations for offshore aquaculture, it is also important to consider the distribution of marine wildlife and ecologically important habitats. Potential threats to marine wildlife from offshore aquaculture include changes in behavior, habitat exclusion, and entanglement in nets and mooring lines [@bath2023]. Marine mammals have been documented becoming entangled in bivalve farm gear <!--[@bath2023]-->. Pinnipeds and cetaceans are the marine mammals most often involved in direct interactions with aquaculture farms, since they are widely distributed and must surface to breathe. Large, less agile baleen whales are considered more vulnerable to entanglement, and animals that roll when caught may become wrapped <!--[@bath2023]-->. Aquaculture farms can contribute to marine debris through the loss of gear, including ropes, nets, buoys, and plastics <!--[@bath2023]-->. Marine debris can degrade marine habitats, entangle wildlife, be ingested by wildlife, and bioaccumulate in the food web <!--[@bath2023]-->.
+When identifying potential locations for offshore aquaculture, it is also important to consider the distribution of marine wildlife and ecologically important habitats. Potential threats to marine wildlife from offshore aquaculture include changes in behavior, habitat exclusion, and entanglement in nets and mooring lines[@bath2023]. Marine mammals have been documented becoming entangled in bivalve farm gear<!--[@bath2023]-->. Pinnipeds and cetaceans are the marine mammals most often involved in direct interactions with aquaculture farms, since they are widely distributed and must surface to breathe. Large, less agile baleen whales are considered more vulnerable to entanglement, and animals that roll when caught may become wrapped<!--[@bath2023]-->. Aquaculture farms can contribute to marine debris through the loss of gear, including ropes, nets, buoys, and plastics<!--[@bath2023]-->. Marine debris can degrade marine habitats, entangle wildlife, be ingested by wildlife, and bioaccumulate in the food web<!--[@bath2023]-->.
 
 This analysis provides an initial understanding of where suitable temperature and depth conditions exist for oyster and Pacific calico scallop aquaculture. However, additional environmental, ecological, social, and economic factors need to be considered when identifying potential areas for aquaculture development.
 

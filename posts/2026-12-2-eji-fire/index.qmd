@@ -6,7 +6,7 @@ categories: [Remote Sensing, Geospatial Analysis, Python]
 bibliography: references.bib
 citation:
   url: https://veronica-moran.github.io/posts/2026-12-2-eji-fire/
-image: 2026-12-2-eji-fire/palisades_mt.jpg
+image: palisades_mt.jpg
 draft: false # false = posts to website, true = saves as a draft
 format:
   html:
@@ -17,7 +17,7 @@ format:
 ---
 
 
-![Figure 1. Palisades Fire. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palisades_Playa_Vista.jpg)](2026-12-2-eji-fire/palisades_mt.jpg){width=90%}
+![Figure 1. Palisades Fire. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palisades_Playa_Vista.jpg)](palisades_mt.jpg){width=90%}
 
 
 # Background
@@ -246,7 +246,7 @@ census.crs.name
 
 <div style="height: 30px;"></div>
 
-![Figure 2. Eaton Fire Burn Scar. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eaton_Fire_on_2025-1-8_(cropped).jpg)](2026-12-2-eji-fire/scar.jpg){width=95%}
+![Figure 2. Eaton Fire Burn Scar. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eaton_Fire_on_2025-1-8_(cropped).jpg)](scar.jpg){width=95%}
 
 ### Perimeter and Landsat Data Cleaning
 The perimeter datasets were concatenated to map perimeters with Landsat data to produce a false color burn scar map. Column names were transformed to all lowercase for consistency.
@@ -385,7 +385,7 @@ To analyze the burn severity of the Palisades and Eaton Fires, satellite imagery
 
 <div style="height: 30px;"></div>
 
-![Figure 3. Eaton home engulfed in flames. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2025_Southern_California_fires_and_the_United_States_Forest_Service_(USFS)_-_Eaton_Fire_Initial_Attack_(54263456529).jpg)](2026-12-2-eji-fire/eaton_fire.jpg){width=90%}
+![Figure 3. Eaton home engulfed in flames. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2025_Southern_California_fires_and_the_United_States_Forest_Service_(USFS)_-_Eaton_Fire_Initial_Attack_(54263456529).jpg)](eaton_fire.jpg){width=90%}
 
 ### Census Tract Data Cleaning
 
@@ -556,7 +556,7 @@ Additional social vulnerability variables, such as unemployment, disability stat
 
 ## Conclusion
 
-![Figure 4. Eaton fire wreckage. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eaton_Fire_-_4283820946.jpg)](2026-12-2-eji-fire/eaton_home.jpg){width=90%}
+![Figure 4. Eaton fire wreckage. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eaton_Fire_-_4283820946.jpg)](eaton_home.jpg){width=90%}
 
 
 To directly compare the burn scars with the census tract data, the false-color imagery was clipped to each fire perimeter, and the census tract data was reprojected to match the imagery. The burn scars and housing cost burden maps were plotted side by side using a shared housing cost burden color scale to compare the environmental and social impacts of both fires.

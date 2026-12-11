@@ -133,7 +133,7 @@ summary_df
 fig, ax = plt.subplots(figsize=(9, 8))
 
 
-# Plot fire perimeters with transparent fill
+# Plot fire perimeters
 palisades.plot(ax=ax,
                color='red', 
                alpha=0.5)
@@ -142,7 +142,7 @@ edgecolor='red',
 linewidth=1.5,
 label='Palisades Fire')
 
-# Plot fire perimeters with transparent fill
+# Plot fire perimeters
 eaton.plot(ax=ax,
            color='orange',
            alpha = 0.5)
@@ -335,14 +335,13 @@ perimeters_fc.boundary.plot(ax=ax,
                 linewidth=1,
                 label = 'Fire Perimeter')
 
-# Adding title
+
 ax.set_title('Palisades and Eaton Fire Scars\nLos Angeles County 2025')
 
-# Adding legend
+
 ax.legend(loc='lower left')
 
 
-# Adding fire names as text annotations
 for x, y, name in zip(perimeters_fc.geometry.centroid.x,
                       perimeters_fc.geometry.centroid.y,
                       perimeters_fc['name']):
@@ -457,13 +456,13 @@ eaton.boundary.plot(ax=ax2,
                         edgecolor='black',
                         label='Fire Perimeter')
 
-# Add basemap using contextily
+
 ctx.add_basemap(ax2,
                 crs=palisades_census.crs,
                 source=ctx.providers.Esri.WorldImagery,
                 zoom=12,
                 attribution=False)
-
+# Source
 fig.text(0.5,0.08,
          ctx.providers.Esri.WorldImagery.attribution,
          ha='center', fontsize=7, color='gray', wrap=True)
@@ -529,10 +528,10 @@ for axis, tracts, name in zip(ax,
     axis.axis('off')
 
 
-# Title
+
 fig.suptitle('Housing Cost Burden - Fire Areas Comparison')
 
-# Add shared colorbar at the bottom
+# Add shared colorbar
 sm = plt.cm.ScalarMappable(norm=plt.Normalize(vmin=vmin, vmax=vmax))
 cbar_ax = fig.add_axes([0.25, 0.12, 0.5, 0.02]) 
 cbar = fig.colorbar(sm, cax=cbar_ax, orientation='horizontal')
@@ -555,6 +554,8 @@ Census tracts within the Eaton Fire perimeter have a higher mean housing cost bu
 
 ```{python}
 #| fig-align: center
+# Boxplot of housing burden summary
+
 fig, ax = plt.subplots(figsize=(9, 4))
 data = {'Palisades': palisades_tracts['E_HOUBDN'],
         'Eaton': eaton_tracts['E_HOUBDN']}
@@ -564,7 +565,6 @@ colors = ['red', 'orange']
 sns.boxplot(data=data, orient='h', ax=ax, width=0.4,
             color='#f2f2f2', linewidth=0)
 
-# Colored outlines on top
 sns.boxplot(data=data, orient='h', ax=ax, width=0.4,
             fill=False, palette=colors)
 
@@ -578,11 +578,10 @@ plt.show()
 ::: {.callout-note collapse="true"}
 ## Housing Cost Burden Summary Table
 ```{python}
-# Summary statistics of housing cost burden for each fire area
+# Summary statistics table of housing cost burden for each fire area
 pal_summ = palisades_tracts['E_HOUBDN'].describe()
 eat_summ = eaton_tracts['E_HOUBDN'].describe()
 
-# Combine into one side-by-side table
 housing_summ = pd.DataFrame({'Palisades': pal_summ,
                              'Eaton': eat_summ}).round(1)
 
@@ -658,7 +657,7 @@ fires = [(pal_clip, pal_hb, palisades_fc, 'Palisades'),
 for raster, tracts, perimeter, name in fires:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 5))
 
-    # False color imagery with perimeter
+    # False color imagery
     raster.plot.imshow(ax=ax1, robust=True)
     perimeter.boundary.plot(ax=ax1, color='black', linewidth=1.8)
     perimeter.boundary.plot(ax=ax1, color='white', linewidth=0.4)
@@ -666,7 +665,7 @@ for raster, tracts, perimeter, name in fires:
     ax1.legend(handles=legend_entries, loc='upper center',
                bbox_to_anchor=(0.5, -0.02), ncol=2, fontsize=8, frameon=False)
 
-    # Housing cost burden with perimeter and basemap
+    # Housing cost burden
     tracts.plot(ax=ax2, column=eji_variable, vmin=vmin, vmax=vmax, legend=False)
     perimeter.boundary.plot(ax=ax2, color='black', linewidth=1.8)
     perimeter.boundary.plot(ax=ax2, color='white', linewidth=0.4)
@@ -674,13 +673,13 @@ for raster, tracts, perimeter, name in fires:
                     source=ctx.providers.Esri.WorldImagery,
                     zoom=12, attribution=False)
 
-    # Colorbar, titles and credit
+    # Colorbar
     cax = ax2.inset_axes([0.15, -0.12, 0.7, 0.04])
     cbar = fig.colorbar(ax2.collections[0], cax=cax, orientation='horizontal')
     cbar.set_label('Households Burdened by Housing Cost (%)', fontsize=8)
     cbar.ax.tick_params(labelsize=7)
     cbar.set_ticks([10, 15, 20, 25, 30, 35])
-
+    # Title and source
     fig.suptitle('Eaton Fire: Burn Scar and Housing Cost Burden', y=0.87)
     fig.subplots_adjust(left=0.02, right=0.98, wspace=0.05)
     fig.text(0.5,0.08,

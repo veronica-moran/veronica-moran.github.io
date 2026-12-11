@@ -319,7 +319,7 @@ div.csl-indent {
 <li><p><code>matplotlib.patheffects</code></p></li>
 <li><p><code>contextily</code></p></li>
 </ul>
-<div id="6754106b" class="cell" data-execution_count="1">
+<div id="5d0aed18" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
@@ -347,7 +347,7 @@ div.csl-indent {
 <h3 class="anchored" data-anchor-id="palisades-and-eaton-fire-perimeters">Palisades and Eaton Fire Perimeters</h3>
 <p>The fire perimeters dataset contains dissolved perimeters for the Palisades and Eaton fires as of January 21, 2025, retrieved from <a href="https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about">County of Los Angeles Enterprise GIS</a><span class="citation" data-cites="lacounty_perimeters"><sup><a href="#ref-lacounty_perimeters" role="doc-biblioref">7</a></sup></span>.</p>
 <p>The fire perimeter datasets both contain 24 columns and 1 row. The data include fire names, acreage, cause, and fire perimeter geometries. There are four missing values in each dataset. The CRS is WGS 84 (EPSG:4326), a geographic reference system. Graphs were produced to visualize perimeters.</p>
-<div id="bbf086f3" class="cell" data-execution_count="2">
+<div id="2021c368" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read fire perimeters</span></span>
@@ -414,14 +414,14 @@ div.csl-indent {
 </div>
 </div>
 </div>
-<div id="f5b52f03" class="cell" data-execution_count="3">
+<div id="ebc78c07" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the fire perimeters</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">8</span>))</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot fire perimeters with transparent fill</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot fire perimeters</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>palisades.plot(ax<span class="op">=</span>ax,</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>               color<span class="op">=</span><span class="st">'red'</span>, </span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>               alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
@@ -430,7 +430,7 @@ div.csl-indent {
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>linewidth<span class="op">=</span><span class="fl">1.5</span>,</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>label<span class="op">=</span><span class="st">'Palisades Fire'</span>)</span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot fire perimeters with transparent fill</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot fire perimeters</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>eaton.plot(ax<span class="op">=</span>ax,</span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>           color<span class="op">=</span><span class="st">'orange'</span>,</span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>           alpha <span class="op">=</span> <span class="fl">0.5</span>)</span>
@@ -473,7 +473,7 @@ div.csl-indent {
 <p>Simplified collection of bands (red, green, blue, near-infrared and shortwave infrared) from the Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data, collected by the Landsat 8 satellite<span class="citation" data-cites="landsat_c2l2"><sup><a href="#ref-landsat_c2l2" role="doc-biblioref">8</a></sup></span>.</p>
 <p>Retrieved from the <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2" target="_blank">Microsoft Planetary Computer data catalog</a> and clipped to an area surrounding the fire perimeters, the data was accessed as landsat8-2025-02-23-palisades-eaton.nc in the course shared data <a href="https://drive.google.com/drive/u/1/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP" target="_blank">Google Drive</a>.</p>
 <p>The Landsat dataset contains five spectral bands: red, green, blue, near-infrared (nir08), and shortwave infrared (swir22). Each band contains 3,888,156 values stored as float32. Spatial dimensions are y (1,418 rows) and x (2,742 columns). The x and y coordinate units are meters, with a spatial resolution of 30 meters. The CRS is WGS 84 / UTM zone 11N (EPSG:32611), which is a projected coordinate reference system. The Landsat data is geospatial but the CRS was not defined.</p>
-<div id="661cceb8" class="cell" data-execution_count="4">
+<div id="6680fab2" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read Landsat imagery</span></span>
@@ -484,7 +484,7 @@ div.csl-indent {
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>bands</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="f63194d2" class="cell" data-execution_count="5">
+<div id="691075ed" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking bands CRS</span></span>
@@ -503,7 +503,7 @@ div.csl-indent {
 </ul>
 <p>The EJI dictionary contains variable names and descriptions of the EJI dataset. The dataset was explored to select the variable of interest for this analysis. The variable <code>E_HOUBDN</code> represents the percentage of households with an annual income below $75,000 that spend more than 30% of their monthly income on housing expenses<span class="citation" data-cites="eji2024_dictionary"><sup><a href="#ref-eji2024_dictionary" role="doc-biblioref">10</a></sup></span>.</p>
 <p>The CRS of the dataset is USA Contiguous Albers Equal Area Conic which will need to be reprojected to match perimeter data.</p>
-<div id="a447cc04" class="cell" data-execution_count="6">
+<div id="5b75dfd5" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read EJI dictionary</span></span>
@@ -550,7 +550,7 @@ div.csl-indent {
 <section id="perimeter-and-landsat-data-cleaning" class="level3">
 <h3 class="anchored" data-anchor-id="perimeter-and-landsat-data-cleaning">Perimeter and Landsat Data Cleaning</h3>
 <p>The perimeter datasets were concatenated to map perimeters with Landsat data to produce a false color burn scar map. Column names were transformed to all lowercase for consistency.</p>
-<div id="447db827" class="cell" data-execution_count="7">
+<div id="c179b628" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stacking perimeters datasets</span></span>
@@ -566,7 +566,7 @@ div.csl-indent {
 </div>
 <p>The bands dataset geospatial information was retrieved and written into the metadata. NaN values were converted to 0, which removes the missing values warning. The true color and false color bands were converted into a DataArray so that they can be combined and plotted. The perimeters dataset was reprojected to match the DataArray CRS for plotting.</p>
 <p>RGB values were outside of the range that is accepted by <code>imshow()</code> so the argument <code>robust=True</code> was used to adjust the color scaling.</p>
-<div id="e1439178" class="cell" data-execution_count="8">
+<div id="89bb3a1c" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Landsat data is geospatial, but the CRS was not defined.</span></span>
@@ -590,7 +590,7 @@ div.csl-indent {
 <span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> perimeters_fc.crs <span class="op">==</span> bands.rio.crs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="14ae0eae" class="cell" data-message="false" data-execution_count="9">
+<div id="739378be" class="cell" data-message="false" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the fire perimeters</span></span>
@@ -622,7 +622,7 @@ div.csl-indent {
 <section id="false-color-imagery-analysis-of-palisades-and-eaton-fire-burn-scars" class="level3">
 <h3 class="anchored" data-anchor-id="false-color-imagery-analysis-of-palisades-and-eaton-fire-burn-scars">False Color Imagery Analysis of Palisades and Eaton Fire Burn Scars</h3>
 <p>False-color imagery is an effective way to visualize the spatial extent of wildfires by distinguishing burned foliage and barren ground from healthy vegetation. These images can also be used to monitor how vegetation recovers in the years after a fire.</p>
-<div id="b0ceaeb7" class="cell" data-execution_count="10">
+<div id="80150f0a" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting raster and perimeters</span></span>
@@ -638,36 +638,35 @@ div.csl-indent {
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>                linewidth<span class="op">=</span><span class="dv">1</span>,</span>
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>                label <span class="op">=</span> <span class="st">'Fire Perimeter'</span>)</span>
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding title</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Palisades and Eaton Fire Scars</span><span class="ch">\n</span><span class="st">Los Angeles County 2025'</span>)</span>
 <span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding legend</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">'lower left'</span>)</span>
 <span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding fire names as text annotations</span></span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x, y, name <span class="kw">in</span> <span class="bu">zip</span>(perimeters_fc.geometry.centroid.x,</span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>                      perimeters_fc.geometry.centroid.y,</span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>                      perimeters_fc[<span class="st">'name'</span>]):</span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    ax.text(x, y <span class="op">+</span> <span class="dv">4500</span>, name.title() <span class="op">+</span> <span class="st">' Fire'</span>,</span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>            fontsize<span class="op">=</span><span class="dv">10</span>,</span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">'white'</span>,</span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>            fontweight<span class="op">=</span><span class="st">'bold'</span>,</span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>            ha<span class="op">=</span><span class="st">'right'</span>,</span>
-<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>           path_effects<span class="op">=</span>[</span>
-<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>               pe.withStroke(linewidth<span class="op">=</span><span class="dv">2</span>,</span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>                             foreground<span class="op">=</span><span class="st">'black'</span>)</span>
-<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>            ])</span>
-<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding data sources</span></span>
-<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="dv">0</span>, <span class="op">-</span><span class="fl">0.04</span>,</span>
-<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Imagery: Landsat 8, Microsoft Planetary Computer (February 23, 2025)</span><span class="ch">\n</span><span class="st">'</span></span>
-<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Fire perimeters: County of Los Angeles Enterprise GIS (January 21, 2025, pre-containment)'</span>,</span>
-<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>        transform<span class="op">=</span>ax.transAxes,</span>
-<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>        fontsize<span class="op">=</span><span class="dv">8</span>,</span>
-<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>        va<span class="op">=</span><span class="st">'top'</span>)</span>
-<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x, y, name <span class="kw">in</span> <span class="bu">zip</span>(perimeters_fc.geometry.centroid.x,</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>                      perimeters_fc.geometry.centroid.y,</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>                      perimeters_fc[<span class="st">'name'</span>]):</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    ax.text(x, y <span class="op">+</span> <span class="dv">4500</span>, name.title() <span class="op">+</span> <span class="st">' Fire'</span>,</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>            fontsize<span class="op">=</span><span class="dv">10</span>,</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">'white'</span>,</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>            fontweight<span class="op">=</span><span class="st">'bold'</span>,</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>            ha<span class="op">=</span><span class="st">'right'</span>,</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>           path_effects<span class="op">=</span>[</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>               pe.withStroke(linewidth<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>                             foreground<span class="op">=</span><span class="st">'black'</span>)</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>            ])</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding data sources</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="dv">0</span>, <span class="op">-</span><span class="fl">0.04</span>,</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Imagery: Landsat 8, Microsoft Planetary Computer (February 23, 2025)</span><span class="ch">\n</span><span class="st">'</span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Fire perimeters: County of Los Angeles Enterprise GIS (January 21, 2025, pre-containment)'</span>,</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>        transform<span class="op">=</span>ax.transAxes,</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>        fontsize<span class="op">=</span><span class="dv">8</span>,</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>        va<span class="op">=</span><span class="st">'top'</span>)</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -705,7 +704,7 @@ div.csl-indent {
 <section id="census-tract-data-cleaning" class="level3">
 <h3 class="anchored" data-anchor-id="census-tract-data-cleaning">Census Tract Data Cleaning</h3>
 <p>The census CRS was reprojected to match the CRS of the perimeters (EPSG: 4326). The census data was joined to both the Palisades Fire perimeter dataset and the Eaton perimeter dataset, so that census tract data can be plotted with perimeters. An inner spatial join was used to keep only census tracts with geometries that intersect the fire perimeters. These census tract values will be used to analyze community housing cost burden.</p>
-<div id="4834854f" class="cell" data-execution_count="11">
+<div id="578f95ea" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>census <span class="op">=</span> census.to_crs(perimeters.crs)</span>
@@ -733,7 +732,7 @@ div.csl-indent {
 <pre><code>Census CRS converted to match perimeter CRS</code></pre>
 </div>
 </div>
-<div id="ec9235f1" class="cell" data-execution_count="12">
+<div id="488e4446" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the fire perimeters</span></span>
@@ -776,13 +775,13 @@ div.csl-indent {
 <span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>                        edgecolor<span class="op">=</span><span class="st">'black'</span>,</span>
 <span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>                        label<span class="op">=</span><span class="st">'Fire Perimeter'</span>)</span>
 <span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Add basemap using contextily</span></span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a>ctx.add_basemap(ax2,</span>
 <span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a>                crs<span class="op">=</span>palisades_census.crs,</span>
 <span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>                source<span class="op">=</span>ctx.providers.Esri.WorldImagery,</span>
 <span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a>                zoom<span class="op">=</span><span class="dv">12</span>,</span>
 <span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a>                attribution<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a><span class="co"># Source</span></span>
 <span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>fig.text(<span class="fl">0.5</span>,<span class="fl">0.08</span>,</span>
 <span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a>         ctx.providers.Esri.WorldImagery.attribution,</span>
 <span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a>         ha<span class="op">=</span><span class="st">'center'</span>, fontsize<span class="op">=</span><span class="dv">7</span>, color<span class="op">=</span><span class="st">'gray'</span>, wrap<span class="op">=</span><span class="va">True</span>)</span>
@@ -807,7 +806,7 @@ div.csl-indent {
 </div>
 </div>
 <p>The census tracts were clipped to the extent of each fire perimeter. Only the portions of census tracts within each fire perimeter are plotted, so that differences in housing cost burden between tracts can be more easily distinguished. Clipping changes only the tract boundaries, not their values, so each clipped tract still carries data for the entire tract.</p>
-<div id="79b8eaea" class="cell" data-execution_count="13">
+<div id="8e08e93e" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clip census tracts to the Palisades fire perimeter</span></span>
@@ -828,7 +827,7 @@ Census tracts after clipping - Eaton: 18</code></pre>
 <section id="housing-cost-burden-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="housing-cost-burden-analysis">Housing Cost Burden Analysis</h3>
 <p>Census tracts that were affected by the Eaton Fire generally had higher housing cost burdens than those in the Palisades fire perimeter. Households already spending a large share of their income on housing may have fewer resources to recover and rebuild. Wildfire impacts may place higher burdens on communities affected by the Eaton Fire.</p>
-<div id="7f8f643f" class="cell" data-message="false" data-execution_count="14">
+<div id="f1c300dd" class="cell" data-message="false" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Map housing cost burden for both fire areas on a shared color scale</span></span>
@@ -859,10 +858,10 @@ Census tracts after clipping - Eaton: 18</code></pre>
 <span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>    axis.axis(<span class="st">'off'</span>)</span>
 <span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Title</span></span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">'Housing Cost Burden - Fire Areas Comparison'</span>)</span>
 <span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Add shared colorbar at the bottom</span></span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Add shared colorbar</span></span>
 <span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>sm <span class="op">=</span> plt.cm.ScalarMappable(norm<span class="op">=</span>plt.Normalize(vmin<span class="op">=</span>vmin, vmax<span class="op">=</span>vmax))</span>
 <span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a>cbar_ax <span class="op">=</span> fig.add_axes([<span class="fl">0.25</span>, <span class="fl">0.12</span>, <span class="fl">0.5</span>, <span class="fl">0.02</span>]) </span>
 <span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>cbar <span class="op">=</span> fig.colorbar(sm, cax<span class="op">=</span>cbar_ax, orientation<span class="op">=</span><span class="st">'horizontal'</span>)</span>
@@ -887,27 +886,28 @@ Census tracts after clipping - Eaton: 18</code></pre>
 <section id="summary" class="level4">
 <h4 class="anchored" data-anchor-id="summary">Summary</h4>
 <p>Census tracts within the Eaton Fire perimeter have a higher mean housing cost burden than those within the Palisades Fire perimeter, 20.6% and 16.5% respectively. The Eaton Fire area also has a higher standard deviation and a wider range of values, indicating greater variation in housing cost burden among census tracts. This suggests that financial recovery needs may vary more among communities affected by the Eaton fire.</p>
-<div id="6acee4ed" class="cell" data-execution_count="15">
+<div id="0d469af1" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">4</span>))</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {<span class="st">'Palisades'</span>: palisades_tracts[<span class="st">'E_HOUBDN'</span>],</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Eaton'</span>: eaton_tracts[<span class="st">'E_HOUBDN'</span>]}</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">'red'</span>, <span class="st">'orange'</span>]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Boxplot of housing burden summary</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">4</span>))</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {<span class="st">'Palisades'</span>: palisades_tracts[<span class="st">'E_HOUBDN'</span>],</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Eaton'</span>: eaton_tracts[<span class="st">'E_HOUBDN'</span>]}</span>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>data, orient<span class="op">=</span><span class="st">'h'</span>, ax<span class="op">=</span>ax, width<span class="op">=</span><span class="fl">0.4</span>,</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">'#f2f2f2'</span>, linewidth<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Colored outlines on top</span></span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>data, orient<span class="op">=</span><span class="st">'h'</span>, ax<span class="op">=</span>ax, width<span class="op">=</span><span class="fl">0.4</span>,</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>            fill<span class="op">=</span><span class="va">False</span>, palette<span class="op">=</span>colors)</span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>sns.swarmplot(data<span class="op">=</span>data, orient<span class="op">=</span><span class="st">'h'</span>, ax<span class="op">=</span>ax, palette<span class="op">=</span>colors)</span>
-<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'Households Burdened by Housing Cost (%)'</span>)</span>
-<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Housing Cost Burden by Fire Area'</span>)</span>
-<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">'red'</span>, <span class="st">'orange'</span>]</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>data, orient<span class="op">=</span><span class="st">'h'</span>, ax<span class="op">=</span>ax, width<span class="op">=</span><span class="fl">0.4</span>,</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">'#f2f2f2'</span>, linewidth<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>data, orient<span class="op">=</span><span class="st">'h'</span>, ax<span class="op">=</span>ax, width<span class="op">=</span><span class="fl">0.4</span>,</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>            fill<span class="op">=</span><span class="va">False</span>, palette<span class="op">=</span>colors)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>sns.swarmplot(data<span class="op">=</span>data, orient<span class="op">=</span><span class="st">'h'</span>, ax<span class="op">=</span>ax, palette<span class="op">=</span>colors)</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'Households Burdened by Housing Cost (%)'</span>)</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Housing Cost Burden by Fire Area'</span>)</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -929,29 +929,28 @@ Census tracts after clipping - Eaton: 18</code></pre>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="e5719c2b" class="cell" data-execution_count="16">
+<div id="01d54b00" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics of housing cost burden for each fire area</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics table of housing cost burden for each fire area</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>pal_summ <span class="op">=</span> palisades_tracts[<span class="st">'E_HOUBDN'</span>].describe()</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>eat_summ <span class="op">=</span> eaton_tracts[<span class="st">'E_HOUBDN'</span>].describe()</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine into one side-by-side table</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>housing_summ <span class="op">=</span> pd.DataFrame({<span class="st">'Palisades'</span>: pal_summ,</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>                             <span class="st">'Eaton'</span>: eat_summ}).<span class="bu">round</span>(<span class="dv">1</span>)</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>housing_summ <span class="op">=</span> housing_summ.rename(index<span class="op">=</span>{<span class="st">'count'</span>: <span class="st">'Census tracts'</span>,</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">'mean'</span>: <span class="st">'Mean (%)'</span>,</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">'std'</span>: <span class="st">'Std. dev.'</span>,</span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">'min'</span>: <span class="st">'Min (%)'</span>,</span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">'50%'</span>: <span class="st">'Median (%)'</span>,</span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">'max'</span>: <span class="st">'Max (%)'</span>})</span>
-<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Display tract counts as whole numbers</span></span>
-<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>housing_summ <span class="op">=</span> housing_summ.astype(<span class="bu">object</span>)</span>
-<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>housing_summ.loc[<span class="st">'Census tracts'</span>] <span class="op">=</span> housing_summ.loc[<span class="st">'Census tracts'</span>].astype(<span class="bu">int</span>)</span>
-<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>housing_summ</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>housing_summ <span class="op">=</span> pd.DataFrame({<span class="st">'Palisades'</span>: pal_summ,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>                             <span class="st">'Eaton'</span>: eat_summ}).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>housing_summ <span class="op">=</span> housing_summ.rename(index<span class="op">=</span>{<span class="st">'count'</span>: <span class="st">'Census tracts'</span>,</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">'mean'</span>: <span class="st">'Mean (%)'</span>,</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">'std'</span>: <span class="st">'Std. dev.'</span>,</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">'min'</span>: <span class="st">'Min (%)'</span>,</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">'50%'</span>: <span class="st">'Median (%)'</span>,</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">'max'</span>: <span class="st">'Max (%)'</span>})</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Display tract counts as whole numbers</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>housing_summ <span class="op">=</span> housing_summ.astype(<span class="bu">object</span>)</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>housing_summ.loc[<span class="st">'Census tracts'</span>] <span class="op">=</span> housing_summ.loc[<span class="st">'Census tracts'</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>housing_summ</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="16">
 <div>
@@ -1033,7 +1032,7 @@ Census tracts after clipping - Eaton: 18</code></pre>
 </figure>
 </div>
 <p>To directly compare the burn scars with the census tract data, the false-color imagery was cropped to a 500-meter buffer around each fire perimeter, and the census tract data was reprojected to match the imagery. The false-color legend distinguishes burned areas, healthy vegetation, and urban development, and the housing cost burden maps share one color scale across both fires. The burn scars and housing cost burden maps were plotted side by side to compare the environmental and social impacts of both fires.</p>
-<div id="eb469e61" class="cell" data-execution_count="17">
+<div id="bd1e5474" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select only the Palisades perimeter</span></span>
@@ -1055,7 +1054,7 @@ Census tracts after clipping - Eaton: 18</code></pre>
 <span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>eat_hb <span class="op">=</span> eaton_tracts.to_crs(eat_clip.rio.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="0c6f4fd9" class="cell" data-execution_count="18">
+<div id="e9b1d2d1" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Legend entries for false color imagery</span></span>
@@ -1072,7 +1071,7 @@ Census tracts after clipping - Eaton: 18</code></pre>
 <span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> raster, tracts, perimeter, name <span class="kw">in</span> fires:</span>
 <span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
 <span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># False color imagery with perimeter</span></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># False color imagery</span></span>
 <span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>    raster.plot.imshow(ax<span class="op">=</span>ax1, robust<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    perimeter.boundary.plot(ax<span class="op">=</span>ax1, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">1.8</span>)</span>
 <span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>    perimeter.boundary.plot(ax<span class="op">=</span>ax1, color<span class="op">=</span><span class="st">'white'</span>, linewidth<span class="op">=</span><span class="fl">0.4</span>)</span>
@@ -1080,7 +1079,7 @@ Census tracts after clipping - Eaton: 18</code></pre>
 <span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>    ax1.legend(handles<span class="op">=</span>legend_entries, loc<span class="op">=</span><span class="st">'upper center'</span>,</span>
 <span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>               bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.02</span>), ncol<span class="op">=</span><span class="dv">2</span>, fontsize<span class="op">=</span><span class="dv">8</span>, frameon<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Housing cost burden with perimeter and basemap</span></span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Housing cost burden</span></span>
 <span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>    tracts.plot(ax<span class="op">=</span>ax2, column<span class="op">=</span>eji_variable, vmin<span class="op">=</span>vmin, vmax<span class="op">=</span>vmax, legend<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a>    perimeter.boundary.plot(ax<span class="op">=</span>ax2, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">1.8</span>)</span>
 <span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a>    perimeter.boundary.plot(ax<span class="op">=</span>ax2, color<span class="op">=</span><span class="st">'white'</span>, linewidth<span class="op">=</span><span class="fl">0.4</span>)</span>
@@ -1088,13 +1087,13 @@ Census tracts after clipping - Eaton: 18</code></pre>
 <span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a>                    source<span class="op">=</span>ctx.providers.Esri.WorldImagery,</span>
 <span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a>                    zoom<span class="op">=</span><span class="dv">12</span>, attribution<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Colorbar, titles and credit</span></span>
+<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Colorbar</span></span>
 <span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a>    cax <span class="op">=</span> ax2.inset_axes([<span class="fl">0.15</span>, <span class="op">-</span><span class="fl">0.12</span>, <span class="fl">0.7</span>, <span class="fl">0.04</span>])</span>
 <span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a>    cbar <span class="op">=</span> fig.colorbar(ax2.collections[<span class="dv">0</span>], cax<span class="op">=</span>cax, orientation<span class="op">=</span><span class="st">'horizontal'</span>)</span>
 <span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a>    cbar.set_label(<span class="st">'Households Burdened by Housing Cost (%)'</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
 <span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a>    cbar.ax.tick_params(labelsize<span class="op">=</span><span class="dv">7</span>)</span>
 <span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a>    cbar.set_ticks([<span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">35</span>])</span>
-<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Title and source</span></span>
 <span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a>    fig.suptitle(<span class="st">'Eaton Fire: Burn Scar and Housing Cost Burden'</span>, y<span class="op">=</span><span class="fl">0.87</span>)</span>
 <span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a>    fig.subplots_adjust(left<span class="op">=</span><span class="fl">0.02</span>, right<span class="op">=</span><span class="fl">0.98</span>, wspace<span class="op">=</span><span class="fl">0.05</span>)</span>
 <span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a>    fig.text(<span class="fl">0.5</span>,<span class="fl">0.08</span>,</span>

@@ -3,10 +3,10 @@ title: "Palisades and Eaton Fires: Fire Burn Scars and Housing Cost Burden"
 description: "Mapping burn scars and housing cost burden in the Palisades and Eaton fire areas."
 date: 12-02-2026
 categories: [Remote Sensing, Geospatial Analysis, Python]
-bibliography: references.bib
+#bibliography: references.bib
 citation:
   url: https://veronica-moran.github.io/posts/2026-12-2-eji-fire/
-image: palisades_mt.jpg
+image: images/palisades_mt.jpg
 draft: false # false = posts to website, true = saves as a draft
 format:
   html:
@@ -24,21 +24,23 @@ format:
 
 On January 7, 2025, the Palisades and Eaton fires broke out in Los Angeles County. The fires burned through the chaparral in the Santa Monica and San Gabriel Mountains, as well as urban areas [@rinehart2025].
 
-Although many Southern California plant communities are adapted to wildfires, the loss of vegetation can reduce habitat availability, increase soil erosion, and degrade water and air quality [@usgs2025]. False-color satellite imagery can distinguish potentially burned areas from remaining vegetation, providing an initial assessment of the spatial extent of wildfire impacts [@riebeek2014]. In total, the fires burned over 37,000 acres and destroyed more than 16,000 structures before being fully contained on January 31, 2025[@lacounty_factsheet].
+Although many Southern California plant communities are adapted to wildfires, the loss of vegetation can reduce habitat availability, increase soil erosion, and degrade water and air quality [@usgs2025]. False-color satellite imagery can distinguish potentially burned areas from remaining vegetation, providing an initial assessment of the spatial extent of wildfire impacts [@riebeek2014]. In total, the Palisades and Eaton fires burned over 37,000 acres and destroyed more than 16,000 structures before being fully contained on January 31, 2025[@lacounty_factsheet].
 
 Wildfires can disproportionately affect lower-income households. A study of California wildfires from 2000 to 2020 found that census tracts highly impacted by wildfires had, on average, a 26% higher proportion of low-income residents and a 23% lower median household income compared to other census tracts[@masri2021]. Lower-income households may face greater financial challenges associated with home improvements and rising insurance premiums[@busch2022]. Households already burdened by housing costs may face additional challenges when recovering from a wildfire. Understanding the socioeconomic conditions of affected communities could help inform wildfire relief and recovery efforts.
 
 # Purpose
 
-*Post-wildfire assessments are critical not only for understanding the extent of a fire but also for informing post-fire recovery. This includes both environmental restoration and community rebuilding. This analysis examines where the Palisades and Eaton fires burned and community vulnerability in those areas, to better understand potential differences in recovery impacts and needs.*
+Post-wildfire assessments are critical not only for understanding the extent of a fire but also for informing post-fire recovery. This includes both environmental restoration and community rebuilding.
 
-*Environmental Impact: Satellite imagery and fire perimeters were used to visualize burn scars from the Palisades and Eaton fires* 
+This analysis examines where the Palisades and Eaton fires burned and community vulnerability in those areas, to better understand potential differences in recovery impacts and needs.
 
-*Social Impact: Environmental Justice Index (EJI) and fire perimeter data were used to compare housing cost burden across affected census tracts.*
+- *Environmental Impact: Satellite imagery and fire perimeters were used to visualize burn scars from the Palisades and Eaton fires* 
 
-Repository: Full analysis and code are available in the [GitHub repository](https://github.com/veronica-moran/palisades-eaton-eji).
+- *Social Impact: Environmental Justice Index (EJI) and fire perimeter data were used to compare housing cost burden across affected census tracts.*
 
-## Highlights
+Repository: Full analysis and code are available in this [GitHub repository](https://github.com/veronica-moran/palisades-eaton-eji).
+
+# Highlights
 
 - Clean fire perimeter and Landsat data, restore spatial information, and align CRS using `geopandas`, `xarray`, and `rioxarray`.
 
@@ -47,7 +49,7 @@ Repository: Full analysis and code are available in the [GitHub repository](http
 
 - Explore EJI variables and compare housing cost burden across both fire areas using `pandas`, `geopandas`, and `matplotlib`.
 
-# Data and Methods
+# Data
 
 ## Libraries
 
@@ -57,57 +59,46 @@ Python Libraries used in this analysis
 
 - `pandas`
 
-- `matplotlib.pyplot`
-
 - `geopandas`
 
 - `xarray`
 
 - `rioxarray`
 
-- `matplotlib.patheffects`
+- `seaborn as sns`
+
+- `matplotlib.pyplot`
 
 - `matplotlib.patches`
+
+- `matplotlib.patheffects`
 
 - `contextily`
 
 ```{python}
 import os
+
 import pandas as pd
-import matplotlib.pyplot as plt
 import geopandas as gpd
+
 import xarray as xr
 import rioxarray
-import matplotlib.patheffects as pe
+
+import seaborn as sns
+import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
+import matplotlib.patheffects as pe
+
 import contextily as ctx
 
 pd.set_option('display.max_columns', None)
 ```
 
-## Data Sources
+## Data Sources and Exploration
 
-#### Palisades and Eaton Fire Perimeters
-The fire perimeters dataset contains dissolved perimeters for the Palisades and Eaton fires as of January 21, 2025, retrieved from County of Los Angeles Enterprise GIS.
+### Palisades and Eaton Fire Perimeters
 
-#### Landsat Imagery
-Simplified collection of bands (red, green, blue, near-infrared and shortwave infrared) from the Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data, collected by the Landsat 8 satellite. Retrieved from the [Microsoft Planetary Computer data catalog](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2){target="_blank"} and clipped to an area surrounding the fire perimeters, the data was accessed as landsat8-2025-02-23-palisades-eaton.nc in the course shared data [Google Drive](https://drive.google.com/drive/u/1/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP){target="_blank"}.
-
-#### Environmental Justice Index
-The [Environmental Justice Index (EJI)](https://www.atsdr.cdc.gov/place-health/php/eji/index.html){target="_blank"} is a census tract-level dataset for California (2024), developed by the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR) which measures demographic and environmental indicators that can impact health and equity[@eji2024_california].
-
-Health and Equity Indicators:
-
-- Social vulnerability: racial/ethnic minority status, socioeconomic status, household characteristics and housing type.
-
-- Environmental burden: air pollution, potentially hazardous and toxic sites, built environment, transportation infrastructure and water pollution.
-
-- Health vulnerability: pre-existing chronic disease burden.
-
-
-## Data Exploration
-
-### Fire Perimeters
+The fire perimeters dataset contains dissolved perimeters for the Palisades and Eaton fires as of January 21, 2025, retrieved from [County of Los Angeles Enterprise GIS](https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about)[@lacounty_perimeters].
 
 The fire perimeter datasets both contain 24 columns and 1 row. The data include fire names, acreage, cause, and fire perimeter geometries. There are four missing values in each dataset. The CRS is WGS 84 (EPSG:4326), a geographic reference system. Graphs were produced to visualize perimeters. 
 
@@ -145,7 +136,7 @@ fig, ax = plt.subplots(figsize=(9, 8))
 # Plot fire perimeters with transparent fill
 palisades.plot(ax=ax,
                color='red', 
-               alpha=0.8)
+               alpha=0.5)
 palisades.boundary.plot(ax=ax,
 edgecolor='red',
 linewidth=1.5,
@@ -154,7 +145,7 @@ label='Palisades Fire')
 # Plot fire perimeters with transparent fill
 eaton.plot(ax=ax,
            color='orange',
-           alpha = 0.8)
+           alpha = 0.5)
 
 eaton.boundary.plot(ax=ax,
 edgecolor='orange',
@@ -165,9 +156,6 @@ label='Eaton Fire')
 ax.legend(loc='upper left')
 
 ax.set_title('Palisades and Eaton Fire Perimeters')
-
-
-
 
 # Add basemap using contextily
 ctx.add_basemap(ax,
@@ -185,7 +173,11 @@ plt.show()
 
 ```
 
-### Landsat Data
+### Landsat Imagery
+
+Simplified collection of bands (red, green, blue, near-infrared and shortwave infrared) from the Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data, collected by the Landsat 8 satellite[@landsat_c2l2].
+
+Retrieved from the [Microsoft Planetary Computer data catalog](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2){target="_blank"} and clipped to an area surrounding the fire perimeters, the data was accessed as landsat8-2025-02-23-palisades-eaton.nc in the course shared data [Google Drive](https://drive.google.com/drive/u/1/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP){target="_blank"}.
 
 The Landsat dataset contains five spectral bands: red, green, blue, near-infrared (nir08), and shortwave infrared (swir22). Each band contains 3,888,156 values stored as float32. Spatial dimensions are y (1,418 rows) and x (2,742 columns). The x and y coordinate units are meters, with a spatial resolution of 30 meters. The CRS is WGS 84 / UTM zone 11N (EPSG:32611), which is a projected coordinate reference system. The Landsat data is geospatial but the CRS was not defined.
 
@@ -205,8 +197,17 @@ bands
 print(bands.rio.crs)
 ```
 
+### Environmental Justice Index
 
-### EJI Data
+The [Environmental Justice Index (EJI)](https://www.atsdr.cdc.gov/place-health/php/eji/index.html){target="_blank"} is a census tract-level dataset for California (2024), developed by the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR) which measures demographic and environmental indicators that can impact health and equity[@eji2024_california].
+
+Health and Equity Indicators:
+
+- Social vulnerability: racial/ethnic minority status, socioeconomic status, household characteristics and housing type.
+
+- Environmental burden: air pollution, potentially hazardous and toxic sites, built environment, transportation infrastructure and water pollution.
+
+- Health vulnerability: pre-existing chronic disease burden.
 
 The EJI dictionary contains variable names and descriptions of the EJI dataset. The dataset was explored to select the variable of interest for this analysis. The variable `E_HOUBDN` represents the percentage of households with an annual income below $75,000 that spend more than 30% of their monthly income on housing expenses [@eji2024_dictionary].
 
@@ -218,8 +219,8 @@ The CRS of the dataset is USA Contiguous Albers Equal Area Conic which will need
 # Read EJI dictionary
 fp = os.path.join('data', 'EJI_2024_California', 'EJI_DATADICTIONARY_2024.csv')
 eji_dictionary = pd.read_csv(fp,
-                             skiprows=1,          # First row is a note, not column headers
-                             encoding='cp1252')   # File uses Windows encoding, not UTF-8
+                             skiprows=1, # First row is a note, not column headers
+                             encoding='cp1252') # Uses Windows encoding, not UTF-8
 
 # Read census data
 fp = os.path.join('data', 'EJI_2024_California', 'EJI_2024_California.gdb')
@@ -434,6 +435,13 @@ palisades.boundary.plot(ax=ax1,
                         edgecolor='black',
                         label='Fire Perimeter')
 
+# Add basemap using contextily
+ctx.add_basemap(ax1,
+                crs=palisades_census.crs,
+                source=ctx.providers.Esri.WorldImagery,
+                zoom=12,
+                attribution=False)
+
 
 # Plot intersecting census tracts
 eaton_census.plot(ax=ax2,
@@ -449,6 +457,16 @@ eaton.boundary.plot(ax=ax2,
                         edgecolor='black',
                         label='Fire Perimeter')
 
+# Add basemap using contextily
+ctx.add_basemap(ax2,
+                crs=palisades_census.crs,
+                source=ctx.providers.Esri.WorldImagery,
+                zoom=12,
+                attribution=False)
+
+fig.text(0.5,0.08,
+         ctx.providers.Esri.WorldImagery.attribution,
+         ha='center', fontsize=7, color='gray', wrap=True)
 
 ax1.set_title('Census Tracts Intersecting the Palisades Fire Perimeter')
 ax2.set_title('Census Tracts Intersecting the Eaton Fire Perimeter')
@@ -498,6 +516,15 @@ for axis, tracts, name in zip(ax,
                             [palisades_tracts, eaton_tracts],
                             ['Palisades', 'Eaton']):
     tracts.plot(column=eji_variable, vmin=vmin, vmax=vmax, legend=False, ax=axis)
+    
+    tracts.boundary.plot(ax=axis, color='black', linewidth=0.6)
+    tracts.boundary.plot(ax=axis, color='black', linewidth=0.6)
+
+    ctx.add_basemap(axis, # Add basemap using contextily
+                crs=tracts.crs,
+                source=ctx.providers.Esri.WorldImagery,
+                zoom=12,
+                attribution=False)
     axis.set_title(f'Census Tracts in {name} Fire Perimeter')
     axis.axis('off')
 
@@ -507,10 +534,14 @@ fig.suptitle('Housing Cost Burden - Fire Areas Comparison')
 
 # Add shared colorbar at the bottom
 sm = plt.cm.ScalarMappable(norm=plt.Normalize(vmin=vmin, vmax=vmax))
-cbar_ax = fig.add_axes([0.25, 0.08, 0.5, 0.02])  # [left, bottom, width, height]
+cbar_ax = fig.add_axes([0.25, 0.12, 0.5, 0.02]) 
 cbar = fig.colorbar(sm, cax=cbar_ax, orientation='horizontal')
 cbar.set_label('Percentage of Households Burdened by Housing Cost')
 
+# Basemap source
+fig.text(0.5, -0.07,
+         ctx.providers.Esri.WorldImagery.attribution,
+         ha='center', fontsize=7, color='gray', wrap=True)
 
 plt.show()
 ```
@@ -521,6 +552,31 @@ Within the Palisades fire area, there are more census tracts where 20% or less o
 
 Census tracts within the Eaton Fire perimeter have a higher mean housing cost burden than those within the Palisades Fire perimeter, 20.6% and 16.5% respectively. The Eaton Fire area also has a higher standard deviation and a wider range of values, indicating greater variation in housing cost burden among census tracts. This suggests that financial recovery needs may vary more among communities affected by the Eaton fire.
 
+
+```{python}
+#| fig-align: center
+fig, ax = plt.subplots(figsize=(9, 4))
+data = {'Palisades': palisades_tracts['E_HOUBDN'],
+        'Eaton': eaton_tracts['E_HOUBDN']}
+
+colors = ['red', 'orange']
+
+sns.boxplot(data=data, orient='h', ax=ax, width=0.4,
+            color='#f2f2f2', linewidth=0)
+
+# Colored outlines on top
+sns.boxplot(data=data, orient='h', ax=ax, width=0.4,
+            fill=False, palette=colors)
+
+sns.swarmplot(data=data, orient='h', ax=ax, palette=colors)
+
+ax.set_xlabel('Households Burdened by Housing Cost (%)')
+ax.set_title('Housing Cost Burden by Fire Area')
+plt.show()
+```
+
+::: {.callout-note collapse="true"}
+## Housing Cost Burden Summary Table
 ```{python}
 # Summary statistics of housing cost burden for each fire area
 pal_summ = palisades_tracts['E_HOUBDN'].describe()
@@ -544,7 +600,7 @@ housing_summ.loc['Census tracts'] = housing_summ.loc['Census tracts'].astype(int
 housing_summ
 
 ```
-
+:::
 
 #### Limitations
 
@@ -559,14 +615,14 @@ Additional social vulnerability variables, such as unemployment, disability stat
 ![Figure 4. Eaton fire wreckage. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eaton_Fire_-_4283820946.jpg)](eaton_home.jpg){width=90%}
 
 
-To directly compare the burn scars with the census tract data, the false-color imagery was clipped to each fire perimeter, and the census tract data was reprojected to match the imagery. The burn scars and housing cost burden maps were plotted side by side using a shared housing cost burden color scale to compare the environmental and social impacts of both fires.
+To directly compare the burn scars with the census tract data, the false-color imagery was cropped to a 500-meter buffer around each fire perimeter, and the census tract data was reprojected to match the imagery. The false-color legend distinguishes burned areas, healthy vegetation, and urban development, and the housing cost burden maps share one color scale across both fires. The burn scars and housing cost burden maps were plotted side by side to compare the environmental and social impacts of both fires.
 
 ```{python}
 # Select only the Palisades perimeter
 palisades_fc = perimeters_fc[perimeters_fc['fire_name'] == 'PALISADES']
 
 # Clip the raster to the bounding box and geometry of the Palisades perimeter
-pal_clip = false_color.rio.clip_box(*palisades_fc.total_bounds).rio.clip(palisades_fc.geometry)
+pal_clip = false_color.rio.clip_box(*palisades_fc.buffer(500).total_bounds)
 
 # Reproject census data to false color imagery
 pal_hb = palisades_tracts.to_crs(pal_clip.rio.crs)
@@ -575,111 +631,76 @@ pal_hb = palisades_tracts.to_crs(pal_clip.rio.crs)
 eaton_fc = perimeters_fc[perimeters_fc['fire_name'] == 'EATON']
 
 # Clip the raster to the bounding box and geometry of Eaton perimeter
-eat_clip = false_color.rio.clip_box(*eaton_fc.total_bounds).rio.clip(eaton_fc.geometry)
+eat_clip = false_color.rio.clip_box(*eaton_fc.buffer(500).total_bounds)
 
 # Reproject census data to false color imagery
 eat_hb = eaton_tracts.to_crs(eat_clip.rio.crs)
+
 ```
+
+
 
 ```{python}
 #| warning: false
 #| fig-align: center
-# Plot Palisades Landsat and housing burden maps together
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 5))
 
 # Legend entries for false color imagery
 legend_entries = [
     mpatches.Patch(color='#C2643E', label='Burned Area'),
     mpatches.Patch(color='#1B8009', label='Healthy Vegetation'),
-    mpatches.Patch(color='#726E52', label='Urban')
+    mpatches.Patch(color='#726E52', label='Urban'),
+    mpatches.Patch(facecolor='none', edgecolor='black', label='Fire Perimeter')
 ]
 
-# Plot Palisades false color imagery
-pal_clip.plot.imshow(ax=ax1, robust=True)
-ax1.set_aspect('equal')
-ax1.legend(handles=legend_entries, loc='upper center',
-           bbox_to_anchor=(0.5, -0.02), ncol=3, fontsize=8, frameon=False)
+fires = [(pal_clip, pal_hb, palisades_fc, 'Palisades'),
+         (eat_clip, eat_hb, eaton_fc, 'Eaton')]
 
+for raster, tracts, perimeter, name in fires:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 5))
 
-eji_variable = 'E_HOUBDN'
+    # False color imagery with perimeter
+    raster.plot.imshow(ax=ax1, robust=True)
+    perimeter.boundary.plot(ax=ax1, color='black', linewidth=1.8)
+    perimeter.boundary.plot(ax=ax1, color='white', linewidth=0.4)
+    ax1.set_aspect('equal')
+    ax1.legend(handles=legend_entries, loc='upper center',
+               bbox_to_anchor=(0.5, -0.02), ncol=2, fontsize=8, frameon=False)
 
-# Housing burden shared color scale
-pal_hb.plot(ax=ax2, column=eji_variable, vmin=vmin, vmax=vmax, legend=False)
+    # Housing cost burden with perimeter and basemap
+    tracts.plot(ax=ax2, column=eji_variable, vmin=vmin, vmax=vmax, legend=False)
+    perimeter.boundary.plot(ax=ax2, color='black', linewidth=1.8)
+    perimeter.boundary.plot(ax=ax2, color='white', linewidth=0.4)
+    ctx.add_basemap(ax2, crs=tracts.crs,
+                    source=ctx.providers.Esri.WorldImagery,
+                    zoom=12, attribution=False)
 
-# Colorbar below the map
-cax = ax2.inset_axes([0.15, -0.12, 0.7, 0.04])   # [left, bottom, width, height]
-cbar = fig.colorbar(ax2.collections[0], cax=cax, orientation='horizontal',
-             label='Households Burdened by Housing Cost (%)')
+    # Colorbar, titles and credit
+    cax = ax2.inset_axes([0.15, -0.12, 0.7, 0.04])
+    cbar = fig.colorbar(ax2.collections[0], cax=cax, orientation='horizontal')
+    cbar.set_label('Households Burdened by Housing Cost (%)', fontsize=8)
+    cbar.ax.tick_params(labelsize=7)
+    cbar.set_ticks([10, 15, 20, 25, 30, 35])
 
-cbar.set_ticks([10, 15, 20, 25, 30, 35])
-
-fig.suptitle('Palisades Fire: Burn Scar and Housing Cost Burden', y=0.9)
-
-ax1.set_title('False Color Imagery')
-ax1.axis('off')
-
-ax2.set_title('Census Tracts in Fire Perimeter')
-ax2.axis('off')
-
-plt.show()
-
-```
-
-```{python}
-#|warning: false
-#| fig-align: center
-# Plot Eaton Landsat and housing burden maps together
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 5))
-
-# Legend entries for false color imagery
-legend_entries = [
-    mpatches.Patch(color='#C2643E', label='Burned Area'),
-    mpatches.Patch(color='#1B8009', label='Healthy Vegetation'),
-    mpatches.Patch(color='#726E52', label='Urban')
-]
-
-# Plot Eaton false color imagery
-eat_clip.plot.imshow(ax=ax1, robust=True)
-ax1.set_aspect('equal')
-ax1.legend(handles=legend_entries, loc='upper center',
-           bbox_to_anchor=(0.5, -0.02), ncol=3, fontsize=8, frameon=False)
-
-eji_variable = 'E_HOUBDN'
-
-
-# Housing burden shared color scale
-eat_hb.plot(ax=ax2, column=eji_variable, vmin=vmin, vmax=vmax, legend=False)
-
-# Colorbar below the map
-cax = ax2.inset_axes([0.15, -0.12, 0.7, 0.04])   # [left, bottom, width, height]
-cbar = fig.colorbar(ax2.collections[0], cax=cax, orientation='horizontal',
-             label='Households Burdened by Housing Cost (%)')
-
-cbar.set_ticks([10, 15, 20, 25, 30, 35])
-
-fig.suptitle('Eaton Fire: Burn Scar and Housing Cost Burden', y=0.87)
-
-ax1.set_title('False Color Imagery')
-ax1.axis('off')
-
-ax2.set_title('Census Tracts in Fire Perimeter')
-ax2.axis('off')
+    fig.suptitle('Eaton Fire: Burn Scar and Housing Cost Burden', y=0.87)
+    fig.subplots_adjust(left=0.02, right=0.98, wspace=0.05)
+    fig.text(0.5,0.08,
+         ctx.providers.Esri.WorldImagery.attribution,
+         ha='center', fontsize=7, color='gray', wrap=True)
+    ax1.set_title('False Color Imagery')
+    ax1.axis('off')
+    ax2.set_title('Census Tracts in Fire Perimeter')
+    ax2.axis('off')
 
 plt.show()
 ```
-
 
 While both fires burned through areas of native vegetation and residential communities, differences in existing socioeconomic conditions may influence how communities recover. Comparing the burn scars with housing cost burden shows how the communities affected by each fire differ. In the Palisades Fire, the census tract with the highest housing cost burden (25.4%) was in a non-urban area, while the largest area of urban development within the perimeter had housing cost burdens around 20%. Within the Eaton Fire perimeter, the largest area of urban development also contained the census tract with the highest housing cost burden (37.5%). Assessing the spatial extent of burned vegetation alongside existing financial vulnerabilities provides a better understanding of wildfire impacts and the potential need for environmental restoration and community assistance.
 
-::: {style="margin-top: 3em;"}
-:::
----
 
-::: {style="margin-top: 3em;"}
-:::
-#### Data Sources
+
+
+
+##### Data Sources
 
 **Landsat 8 imagery:** Collection 2 Level-2 surface reflectance data, February 23, 2025, retrieved from the [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2){target="_blank"}.
 
@@ -687,14 +708,14 @@ While both fires burned through areas of native vegetation and residential commu
 
 **Environmental Justice Index (EJI):** 2024 California dataset developed by the CDC and ATSDR, retrieved from the [Environmental Justice Index data portal](https://atsdr.cdc.gov/place-health/php/eji/eji-data-download.html){target="_blank"}.
 
-#### References
+##### References
 
 ::: {#refs}
 :::
 
 
 
-#### Image Attributions
+##### Image Attributions
 
 Figure 1. Palisades Fire: FireEditorHomiee (2025). Palisades Fire from Playa Vista. Wikimedia Commons, CC0 1.0.
 

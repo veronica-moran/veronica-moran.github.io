@@ -3,7 +3,7 @@ title: "Palisades and Eaton Fires: Fire Burn Scars and Housing Cost Burden"
 description: "Mapping burn scars and housing cost burden in the Palisades and Eaton fire areas."
 date: 12-02-2026
 categories: [Remote Sensing, Geospatial Analysis, Python]
-#bibliography: references.bib
+bibliography: references.bib
 citation:
   url: https://veronica-moran.github.io/posts/2026-12-2-eji-fire/
 image: palisades_mt.jpg

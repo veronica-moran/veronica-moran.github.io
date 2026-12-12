@@ -503,6 +503,7 @@ area_rich <- estuary_richness |>
 The species accumulation curves show that the number of observed species increases rapidly with initial sampling effort before beginning to level off, indicating that each additional seine haul generally detects fewer new species. At equal sampling effort, perennially open estuaries had higher cumulative species richness than temporarily closed estuaries. However, this comparison does not account for differences in region, estuary class, or area.
 
 ```{r}
+#| fig-align: center
 # Unique ID for each haul
 species_data <- seines_clean |>
   group_by(site_id, date, station_no, haul) |>
@@ -691,6 +692,7 @@ For every 2.7-fold increase in estuary area, expected fish species richness was 
 
 
 ```{r}
+#| fig-align: center
 #| output: false
 #| fig-width: 8
 
@@ -736,6 +738,7 @@ dc_grid <- dc_grid |>
 
 
 ```{r}
+#| fig-align: center
 
 # Model results 
 model_results <- tidy(fish_glm) |>

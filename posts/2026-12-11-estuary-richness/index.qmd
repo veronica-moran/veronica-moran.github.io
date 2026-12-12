@@ -5,9 +5,9 @@ date: 12-11-2026
 categories: [Estuaries, Fish Ecology, Statistical Analysis, R]
 bibliography: references.bib
 citation:
-    url: https://veronica-moran.github.io/2026-12-11-estuary-richness/
+  url: https://veronica-moran.github.io/posts/2026-12-11-estuary-richness/
 image: slough.jpeg
-draft: true # false = posts to website, true = saves as a draft
+draft: false # false = posts to website, true = saves as a draft
 format:
   html:
     code-fold: true

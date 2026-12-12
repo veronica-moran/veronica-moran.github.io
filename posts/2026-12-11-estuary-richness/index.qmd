@@ -1,0 +1,891 @@
+---
+title: "Plenty of Fish in the Sea… But What About Estuaries?"
+description: "Comparing fish richness in perennially open and temporarily closed estuaries along the California coast."
+date: 12-11-2026
+categories: [Estuaries, Fish Ecology, Statistical Analysis, R]
+bibliography: references.bib
+citation:
+    url: https://veronica-moran.github.io/2026-12-11-estuary-richness/
+image: slough.jpeg
+draft: true # false = posts to website, true = saves as a draft
+format:
+  html:
+    code-fold: true
+    code-overflow: wrap
+    #toc: true
+    html-table-processing: none
+---
+
+![Goleta Slough. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Goleta_Slough_and_Beach.jpg)](slough.jpg)
+
+# Background
+
+Estuaries are biologically productive habitats that are found in areas where freshwater from rivers and streams meet the ocean. They support diverse communities and provide various ecological services including fish nursery habitats, nutrient cycling, coastal protection, carbon storage, refuge, and migration stopovers[@maciel2024habitats]. Fish assemblages in estuaries can serve as indicators of ecosystem health [@maciel2024habitats]. Differences in environmental conditions can influence the number and variety of fish species supported[@james2026seagrass]. Reduced habitat connectivity limits species movement and trophic interactions[@james2026seagrass]. Perennially open estuaries have been found to have higher species richness, resulting from their connection to the ocean, which allows continuous movement of marine species[@vasconcelos2015estuaries]. Other factors associated with fish species richness include geographic location, sea surface temperature, terrestrial primary productivity, estuary area, continental shelf width, and sampling effort[@vasconcelos2015estuaries].
+
+California estuaries vary in how consistently they remain connected to the ocean. Perennially open estuaries maintain a continuous connection, while temporarily closed estuaries can become separated from the ocean when sandbars form across their mouths[@clark2019estuaries]. These differences in connectivity may affect fish movement between marine and estuarine habitats, potentially influencing fish species richness.
+
+Fish biodiversity can be measured using species richness, which is the number of different species in an area. This analysis explores whether estuary mouth connectivity is associated with fish species richness in California estuaries. 
+
+Data for this analysis was collected by the California Estuary Marine Protected Area (EMPA) Monitoring Program [@sccwrpEMPA]. The program combines existing datasets with field surveys to assess environmental conditions, habitats, and ecological stressors. Standardized monitoring methods are used to evaluate the health and condition of estuaries statewide. The data was obtained from the Southern California Coastal Water Research Project's (SCCWRP) data portal [@sccwrpDataPortal]. A Poisson generalized linear model was used to analyze the relationship between estuary mouth connectivity and fish species richness.
+
+
+# Research Question
+
+*Is estuary mouth connectivity associated with fish richness across California estuaries?*
+
+# The Flow to Richness
+
+Hypothesized causal relationships between estuary mouth connectivity and fish species richness.
+
+```{mermaid}
+
+flowchart LR
+
+  Type{Estuary Type}
+  Rich{Fish Species Richness}
+  Region[Region]
+  Class[Estuary Class]
+  Depth(Depth)
+  Sub(Substrate)
+  Veg(Vegetation)
+  Area[Estuary Area]
+  Effort[Effort]
+  MPA[MPA Status]
+
+
+  Area --> Type
+  Area --> Rich
+  Type --> Rich
+  Type --> Veg
+  Region --> Class
+  Region --> Type
+  Region --> Veg
+  Region --> Sub
+  Region --> Rich
+  Region --> Effort
+  Class --> Type
+  Class --> Depth
+  Depth --> Sub
+  Depth --> Veg
+  Sub --> Veg
+  Veg --> Rich
+  Effort --> Rich
+  MPA --> Rich
+  Class --> Area
+
+    classDef conf fill:#FAECE7,stroke:#993C1D,color:#712B13
+    classDef main fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    classDef hab fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    classDef other fill:#F1EFE8,stroke:#5F5E5A,color:#444441
+    class Region,Class,Area conf
+    class Type,Rich main
+    class Veg,Depth,Sub hab
+    style Veg stroke-width:3px
+    class Effort,MPA other
+```
+
+### Model Variables
+
+Based on the hypothesized relationships in the DAG, the variables were classified as follows:
+
+- Explanatory variable: Estuary type (`estuary_type`), Perennially Open, Temporarily Closed
+
+- Response variable: Fish Species Richness (`richness`)
+
+- Confounders: Influence both estuary type and fish species richness, so they were included in the model. 
+    - Region (`region`): Central, North, South
+    - Estuary Class (`estuary_class`): Embayment, Lagoonal, Riverine
+    - Estuary Area (`area_km2`)
+
+- Effort (`effort`): Affects how many species are detected, so it is included in the model to account for differences in sampling.
+
+Vegetation is excluded from the model because it is a mediator and the goal was to examine the total effect.
+
+MPA status affects fish richness but not estuary type so it was not included in the model.
+
+The habitat variables depth and substrate affect species richness through vegetation, and don't affect estuary type so they were not included in the model.
+
+
+# Hypotheses
+
+**Null Hypothesis ($H_0$):**
+
+There is no difference in expected fish species richness between perennially open and temporarily closed estuaries after accounting for region, sampling effort, estuary class, and estuary area.
+
+$$
+H_0: \beta_{\text{1(temporarily closed)}} = 0
+$$
+
+**Alternative Hypothesis ($H_a$):**
+
+Expected fish species richness differs between perennially open and temporarily closed estuaries after accounting for region, sampling effort, estuary class, and estuary area.
+
+$$
+H_a: \beta_{\text{1(temporarily closed)}} \neq 0
+$$
+
+# Data and Methods
+
+## Libraries
+
+R libraries used in this analysis:
+
+- `tidyverse`
+- `sf`
+- `tmap`
+- `here`
+- `gt`
+- `vegan`
+- `patchwork`
+- `broom`
+
+
+```{r}
+#| message: false
+library(tidyverse)
+library(sf)
+library(tmap)
+library(here)
+library(gt)
+library(vegan)
+library(patchwork)
+library(broom)
+
+set.seed(123)
+theme_set(theme_bw())
+mist <- "#edf2f2"
+```
+
+## Data Source
+
+The fish survey data used in this analysis were obtained from the Southern California Coastal Water Research Project's [(SCCWRP) California Estuary Marine Protected Area (EMPA) data portal](https://dataportal.sccwrp.org/). The dataset includes fish species observations and sampling information collected from estuaries along the California coast.
+
+```{r}
+#| message: false
+#| output: false
+# Import fish species and seine haul data
+fish_raw <- read_csv(here("posts/2026-12-11-estuary-richness/data/fish_abundance.csv"))
+
+seines_raw <- read_csv(here("posts/2026-12-11-estuary-richness/data/fish_seines.csv"))
+
+# Import SCCWRP spatial data
+empa_sites <- st_read(file.path("data", "spatial_empa_all_sites", "spatial_empa_all_sites.shp"))
+```
+
+## Data Processing
+
+To compare fish species richness between estuaries, the fish abundance and seine haul datasets needed to be cleaned and combined. Only beach-seine surveys were selected to keep sampling methods consistent. Sampling dates were converted to a consistent format, and fish observations with unknown, juvenile, or selected genus-level identifications were removed, along with records where abundance was zero. Records coded as -88, which is fish presence without an abundance count, were retained.
+
+Estuary polygons corresponding to the fish survey sites were selected and reprojected to California Albers (EPSG:3310). The area of each estuary was calculated in square kilometers and joined to the seine haul data using the site ID.
+
+```{r}
+# Keep beach-seine surveys and convert dates to a consistent format
+
+fish <- fish_raw |>
+  filter(surveytype == "beach seine") |>
+  mutate(samplecollectiondate = as_date(mdy_hm(samplecollectiondate))) |>
+  # Remove unknown species identifications
+  filter(
+    fish_or_invert == "fish",
+    !startsWith(scientificname, "unknown"),
+    !startsWith(scientificname, "juvenile"),
+    !scientificname %in% c(
+      "Syngnathus sp.",
+      "Sphyraena sp.",
+      "Atherinops sp.",
+      "Hyporhamphus sp."
+    ),
+    abundance != 0
+  ) |>
+  filter(abundance != 0) |> 
+  select(
+    site_id = siteid,
+    date = samplecollectiondate,
+    station_no = stationno,
+    haul = netreplicate,
+    species = scientificname)
+
+# Keep beach-seine surveys and convert dates to a consistent format
+seines_clean <- seines_raw |>
+  filter(surveytype == "beach seine") |>
+  mutate(samplecollectiondate = as_date(samplecollectiondate)
+  ) |> 
+  select(
+    site_id = siteid, 
+    date = samplecollectiondate,
+    region,
+    estuary_type = estuarytype,
+    estuary_class = estuaryclass,
+    haul = netreplicate,
+    station_no = stationno,
+    estuary_name = estuaryname)
+
+# Keep only estuaries included in fish surveys
+estuaries <- empa_sites |>
+  filter(siteid %in% seines_clean$site_id) |> 
+  st_transform(3310) |>
+  mutate(area_km2 = as.numeric(st_area(geometry)) / 1000000)
+
+# Join estuary area to cleaned seine haul data
+hauls <- seines_clean |>
+  left_join(
+    estuaries |>
+      st_drop_geometry() |>
+      select(site_id = siteid, area_km2),
+    join_by(site_id)
+  )
+
+# Verifying CRS match
+if (st_crs(estuaries) != st_crs('epsg:3310')) {
+  stop("coordinate reference systems do not match")
+} else {
+  print("Estuaries CRS: 3310")
+}
+```
+
+
+## Calculating Richness
+
+Fish species richness was calculated by counting the number of unique species recorded at each estuary on each sampling date. Sampling effort was calculated as the total number of seine hauls conducted during each sampling event.
+
+The fish richness and seine haul datasets were then joined using the site ID and sampling date. Sampling events without any identified fish species were assigned a richness of zero.
+
+The resulting dataset contained species richness and sampling effort for each sampling event, with each event representing an estuary sampled on a particular date.
+
+```{r}
+# Calculate species richness per sampling event
+richness <- fish |>
+    group_by(date, site_id) |> 
+    summarise(
+        richness = n_distinct(species),
+        .groups = "drop")
+
+# Calculate effort per sampling event
+effort <- hauls |>
+  count(
+    date, site_id, region, estuary_type,
+    estuary_class, estuary_name, area_km2,
+    name = "effort"
+  )
+
+# Join fish species and haul data
+
+estuary_richness <- effort |> 
+    left_join(richness, join_by(date, site_id)
+    ) |> 
+    mutate(richness = replace_na(richness, 0))
+
+
+```
+
+
+# Exploratory Analysis
+
+## Where Are The Estuaries?
+
+The 27 estuaries span the California coast, with temporarily closed and perennially open estuaries found in all three regions.
+
+```{r}
+#| fig-align: center
+#| fig-height: 6
+#| fig-width: 6
+#| warning: false
+est_points <- estuaries |>
+  left_join(estuary_richness |> distinct(site_id, estuary_type),
+            join_by(siteid == site_id))
+
+tm_basemap("Esri.NatGeoWorldMap", alpha = 0.55) +
+  tm_shape(est_points) +
+  tm_bubbles(fill = "estuary_type",
+  fill.scale = tm_scale_categorical(
+      values = c(
+        "Perennially Open" = "#F8766D",
+        "Temporarily Closed" = "#00BFC4"
+      )), size = 0.6,
+      fill_alpha = 0.7,
+  fill.legend = tm_legend(
+      title = "Estuary Type",
+      position = tm_pos_in("right", "top"),
+      bg.color = "white",
+    ))+
+  tm_compass(position = c("left", "bottom"), size = 1.5) +
+  tm_scalebar(position = c("left", "bottom")) +
+  tm_title("California Estuaries by Mouth Connectivity") +
+  tm_layout(
+    text.fontfamily = "sans",
+    style = "natural",
+    outer.bg = TRUE,
+    outer.bg.color = "white",
+    frame = TRUE,
+    legend.text.size = 0.65,
+    legend.title.size = 0.8,
+    inner.margins = c(0.07, 0.1, 0.07, 0.07)
+  )
+```
+
+
+## What Kinds of Estuaries?
+
+Estuary class differed by type: in the Central region, all open estuaries were embayments and all closed estuaries were lagoonal, while the North and South had more mixed classes. Because estuary class and region varied between estuary types, both were included in the model as confounders.
+
+```{r}
+#| fig-align: center
+estuary_richness |>
+  distinct(site_id, estuary_type, region, estuary_class) |>
+  ggplot(aes(x = estuary_type, fill = estuary_class)) +
+  geom_bar() +
+  scale_fill_brewer(palette = "Dark2")+
+  facet_wrap(~region) +
+  scale_x_discrete(labels = scales::label_wrap(10)) +
+  labs(x = "Estuary Type", y = "Number of Estuaries", fill = "Estuary Class",
+       title = "Estuaries by Type, Class and Region") +
+  theme(plot.title = element_text(hjust = 0.5))
+```
+
+
+## Fish Species Richness by Estuary Type
+
+Perennially open estuaries generally had higher species richness than temporarily closed estuaries in the Central and Southern regions, with mean richness of 6.2 vs. 4.0 species in the Central region and 8.9 vs. 5.5 species in the South. 
+
+The Northern region had similar species richness between perennially open and temporarily closed estuaries, with mean richness of 3.6 species in perennially open and 3.2 species in temporarily closed estuaries. 
+
+```{r}
+#| fig-align: center
+#| fig-width: 9
+# Plot joined data
+estuary_richness |> 
+    ggplot(aes(
+        x = estuary_type,
+        y = richness)
+        ) + 
+          geom_boxplot(outlier.shape = NA) +
+          geom_jitter(aes(color = estuary_class),
+          width = 0.2, height = 0,
+          alpha = 0.6,
+          size = 2) +
+          scale_color_brewer(palette = "Dark2") +
+          facet_wrap(~region) +
+          theme(plot.title = element_text(hjust = 0.5)
+          ) +
+            labs(
+              x = "Estuary Type",
+              y = "Species Richness per Sampling Event",
+              color = "Estuary Class",
+              title = "Fish Species Richness by Estuary Type and Region"
+  )
+```
+
+::: {.callout-note collapse="true"}
+## Summary table
+
+```{r}
+#| fig-align: center
+# Summary table of fish species richness
+
+estuary_richness |>
+  group_by(region, estuary_type) |>
+  summarise(
+    sampling_events = n(),
+    mean_richness = mean(richness),
+    median_richness = median(richness),
+    min_richness = min(richness),
+    max_richness = max(richness),
+    .groups = "drop"
+  ) |>
+  gt(groupname_col = "region") |>
+  tab_header(
+    title = "Fish Species Richness by Estuary Type and Region"
+  ) |>
+  cols_label(
+    estuary_type = "Estuary Type",
+    sampling_events = "Sampling Events",
+    mean_richness = "Mean",
+    median_richness = "Median",
+    min_richness = "Minimum",
+    max_richness = "Maximum"
+  ) |>
+  cols_align(align = "center") |>
+  fmt_number(
+    columns = c(mean_richness, median_richness),
+    decimals = 1,
+    drop_trailing_zeros = TRUE
+  ) |>
+  tab_options(
+    table.width = pct(80),
+    table.background.color = mist,
+    heading.background.color = mist,
+    column_labels.background.color = mist,
+    row.striping.include_table_body = FALSE
+  ) |>
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = list(
+      cells_title(),
+      cells_column_labels()
+    )
+  )
+```
+
+:::
+
+## Accounting for Area and Effort
+
+
+### Exploring the Relationships
+
+For both perennially open and temporarily closed estuaries, fish species richness per sampling event generally increased with sampling effort. Perennially open estuaries generally had higher richness at similar sampling efforts.
+
+Mean fish species richness also increased with estuary area. Temporarily closed estuaries generally had smaller areas and lower mean richness than perennially open estuaries.
+
+```{r}
+#| fig-align: center
+#| fig-width: 10
+#| message: false
+# Scatterplot richness in response to effort
+
+effort_rich <- estuary_richness |> 
+    ggplot(aes(
+        x= effort,
+        y= richness,
+        color = estuary_type)
+        ) +
+          geom_jitter(width = 0.02,
+          height = 0,
+          alpha = 0.6,
+          size = 2) +
+          geom_smooth(method = "lm", show.legend = FALSE) +
+          scale_x_log10() +
+          theme(
+            plot.title = element_text(hjust = 0.5)) +
+              labs(
+                x = "Sampling Effort (hauls per event, logscale)",
+                y = "Richness per Sampling Event",
+                color = "Estuary Type",
+                title = "Effort vs. Richness")
+       
+
+# Scatterplot richness in response to estuary area
+area_rich <- estuary_richness |>
+  group_by(site_id, estuary_type, area_km2) |>
+  summarise(
+    mean_richness = mean(richness),
+    .groups = "drop"
+  ) |>
+  ggplot(aes(
+    x = area_km2,
+    y = mean_richness)
+    ) +
+  geom_point(aes(color = estuary_type),
+  alpha = 0.6,
+  size = 2) +
+  geom_smooth(method = "lm") +
+  scale_x_log10() +
+  theme(
+    plot.title = element_text(hjust = 0.5)
+  ) +
+     labs(
+        x = "Estuary Area (km², logscale)",
+        y = "Mean Richness per Estuary",
+        color = "Estuary Type",
+        title = "Area vs. Richness")
+
+
+(effort_rich|area_rich) +
+  plot_layout(guides = "collect") &
+  theme(legend.position = "bottom",
+        legend.direction = "horizontal")
+            
+```
+
+
+### Sampling Effort and Species Detection
+
+The species accumulation curves show that the number of observed species increases rapidly with initial sampling effort before beginning to level off, indicating that each additional seine haul generally detects fewer new species. At equal sampling effort, perennially open estuaries had higher cumulative species richness than temporarily closed estuaries. However, this comparison does not account for differences in region, estuary class, or area.
+
+```{r}
+# Unique ID for each haul
+species_data <- seines_clean |>
+  group_by(site_id, date, station_no, haul) |>
+  mutate(haul_id = cur_group_id()) |>
+  ungroup()
+
+# Species caught in each haul
+hauls_richness <- species_data |>
+  left_join(
+    fish |>
+      distinct(site_id, date, station_no, haul, species),
+    join_by(site_id, date, station_no, haul)
+  ) |>
+  select(haul_id, estuary_type, species)
+
+# Presence-absence matrix
+species_pa <- hauls_richness |>
+  distinct(haul_id, estuary_type, species) |>
+  mutate(presence = 1) |>
+  pivot_wider(
+    names_from = species,
+    values_from = presence,
+    values_fill = 0
+  ) |>
+  select(-"NA")
+
+# Separate by estuary type
+open_pa <- species_pa |>
+  filter(estuary_type == "Perennially Open") |>
+  select(-haul_id, -estuary_type)
+
+closed_pa <- species_pa |>
+  filter(estuary_type == "Temporarily Closed") |>
+  select(-haul_id, -estuary_type)
+
+# Species accumulation curve
+open_curve <- specaccum(open_pa, method = "exact")
+closed_curve <- specaccum(closed_pa, method = "exact")
+
+# Compare at equal numbers of seine hauls
+common_hauls <- min(nrow(open_pa), nrow(closed_pa))
+
+# Convert accumulation results to df
+curve_df <- bind_rows(
+  tibble(
+    estuary_type = "Perennially Open",
+    hauls = open_curve$sites,
+    richness = open_curve$richness,
+    sd = open_curve$sd
+  ),
+  tibble(
+    estuary_type = "Temporarily Closed",
+    hauls = closed_curve$sites,
+    richness = closed_curve$richness,
+    sd = closed_curve$sd
+  )
+) |>
+  filter(hauls <= common_hauls)
+
+# Colors
+type_colors <- c(
+  "Perennially Open" = "#F8766D",
+  "Temporarily Closed" = "#00BFC4"
+)
+
+# Plot species accumulation curves
+curve_df |>
+  ggplot(aes(
+    x = hauls,
+    y = richness,
+    color = estuary_type,
+    fill = estuary_type
+  )) +
+  geom_ribbon(
+    aes(ymin = richness - 2 * sd, ymax = richness + 2 * sd),
+    alpha = 0.2,
+    color = NA
+  ) +
+  geom_line(linewidth = 1) +
+  scale_color_manual(values = type_colors) +
+  scale_fill_manual(values = type_colors) +
+  labs(
+    title = "Sample Based Rarefaction by Estuary Type",
+    x = "Number of Seine Hauls",
+    y = "Cumulative Fish Species Richness",
+    color = "Estuary Type",
+    fill = "Estuary Type"
+  ) +
+  theme(plot.title = element_text(hjust = 0.5))
+```
+
+
+
+### How Effort and Habitat Area Affect Fish Species Richness
+
+The Species–Area Relationship (SAR) is an ecological pattern where the observed number of species increases as habitat area increases [@azovsky2011speciesarea]. Similarly, the Species–Sampling Effort Relationship (SSER) describes how observed richness increases with sampling effort. Both relationships are commonly modeled as power functions, which become linear on a log scale [@azovsky2011speciesarea, @bastazini2024powermodels]. To account for these relationships, log-transformed sampling effort and estuary area were included in the Poisson model. Including both allows estuary types to be compared while accounting for differences in sampling effort and estuary size.
+
+
+
+# The Fish Model
+
+## Poisson Generalized Linear Model (GLM)
+
+The Poisson Model was used for this analysis because species richness, the response variable, is a non-negative count. The log link lets λ be any positive value, and allows for the log(λ) to change linearly with given predictors. This results in multiplicative effects, and the exponentiated coefficients can be interpreted as a ratio. 
+
+
+$$
+\begin{aligned}
+\log(\lambda_i) &= \beta_0 + \beta_1 \text{temporarily closed}_i + \beta_2 \text{Region}_i + \beta_3 \log(\text{Effort}_i) + \beta_4 \text{Estuary Class}_i + \beta_5 \log(\text{Area}_i)
+\end{aligned}
+$$
+$$
+\text{Richness}_i\sim \text{Poisson}(\lambda_i)
+$$
+```{r}
+# Poisson Model
+# Use log(effort) to account for the smaller increase in species richness with each additional haul
+fish_glm <- glm(
+    richness ~ estuary_type + region + log(effort) + estuary_class + log(area_km2),
+    family = poisson(link = "log"),
+    data = estuary_richness
+)
+
+```
+
+
+
+### Testing Assumptions
+
+#### Variance vs. Mean
+
+Under the Poisson assumption, the variance should be approximately equal to the mean, so groups are expected to fall near the 1:1 line. To assess this, the mean and variance of richness were compared within each combination of estuary type, class and region. Most groups fell near the 1:1 line, with slightly more above than below, which is consistent with mild overdispersion. To further test assumptions, the Pearson dispersion statistic was calculated.
+
+```{r}
+#| fig-align: center
+#| fig-width: 9
+# Summarizing variance and richness
+richness_summary <- estuary_richness |> 
+  group_by(estuary_type, estuary_class, region) |> 
+  summarise(
+    variance = var(richness),
+    mean = mean(richness),
+    n = n(), .groups = "drop"
+  )
+
+# Plot mean richness and variance
+ggplot(richness_summary,
+aes(
+    x = mean,
+    y = variance)
+    ) +
+      geom_point(aes(size = n), color = "darkcyan"
+      ) +
+      geom_abline(slope = 1,
+      intercept = 0,
+      linetype = "dashed") +
+      labs(
+        x = "Mean Richness",
+        y = "Richness Variance")
+```
+
+#### Pearson Dispersion
+
+The dispersion statistic compares the spread of the residuals, after accounting for covariates, to what is expected for a Poisson model. Values near 1 indicate the Poisson assumption holds, while values much greater than 1 indicate overdispersion. The GLM had a Pearson dispersion statistic of 1.13, indicating no substantial overdispersion.
+
+```{r}
+# Pearson dispersion
+dispersion <- sum(residuals(fish_glm, type = "pearson")^2) /
+  df.residual(fish_glm)
+dispersion
+```
+
+# Model Results
+
+All confidence intervals are 95%, and statistical significance was assessed at α = 0.05.
+
+The model estimates that temporarily closed estuaries have lower expected fish species richness than perennially open estuaries, with all other predictors held constant. Because the Poisson model uses a log link, coefficients are on the log scale. Exponentiating the estuary type coefficient (−0.17) converts it to a rate ratio of 0.85 which has a multiplicative effect on expected richness. This indicates that temporarily closed estuaries have approximately 15% lower expected species richness compared to perennially open estuaries. The confidence interval for the rate ratio is 0.69 to 1.04, so expected species richness at temporarily closed estuaries could be approximately 31% lower to 4% higher than in perennially open estuaries. With a p-value of 0.12, we fail to reject the null hypothesis. There is not enough evidence that fish species richness differs between perennially open and temporarily closed estuaries, holding all other predictors constant.
+
+The expected richness in the North was approximately 40% lower than in the Central region (CI 0.50–0.71), and in the South approximately 50% higher (CI 1.30–1.73), holding all other predictors constant. With p-values < 0.001, there is evidence that region is associated with fish species richness.
+
+Compared to embayments, riverine estuaries had approximately 34% higher expected species richness (CI 1.004–1.787), holding all other predictors constant. With a p-value = 0.047, there is some evidence of a difference between riverine and embayment estuaries. Lagoonal estuaries had 5% higher richness than embayments (CI 0.89-1.23), with a p-value of 0.553, there is not enough evidence of a difference between lagoonal and embayment estuaries.
+
+For every 2.7-fold increase in sampling effort, expected fish species richness was approximately 48% higher, holding all other predictors constant. The confidence interval for the rate ratio was 1.31 to 1.67, and with a p-value < 0.001, there is evidence that sampling effort is associated with fish species richness.
+
+For every 2.7-fold increase in estuary area, expected fish species richness was approximately 19% higher, holding all other predictors constant. With a rate ratio confidence interval of 1.12 to 1.26, and with a p-value < 0.001, there is strong evidence that estuary area is associated with fish species richness.
+
+
+```{r}
+#| output: false
+#| fig-width: 8
+
+# Prediction grid at median effort and median estuary area
+fish_pred_grid <- expand_grid(
+  estuary_type = unique(estuary_richness$estuary_type),
+  region = unique(estuary_richness$region),
+  effort = median(estuary_richness$effort),
+  estuary_class = c("Lagoonal", "Riverine", "Embayment"),
+  area_km2 = median(distinct(estuary_richness, site_id, area_km2)$area_km2)
+)
+
+# Keep combinations seen in the data
+dc_grid <- fish_pred_grid |>
+  semi_join(
+    distinct(estuary_richness, estuary_type, region, estuary_class),
+    join_by(estuary_type, region, estuary_class)
+  )
+
+# Population predictions
+dc_grid$lambda <- predict(
+  fish_glm,
+  newdata = dc_grid,
+  type = "response"
+)
+
+# Standard errors for CI
+pred_ci <- predict(
+  fish_glm,
+  newdata = dc_grid,
+  type = "link",
+  se.fit = TRUE
+)
+
+# 95% confidence intervals
+dc_grid <- dc_grid |>
+  mutate(
+    lower = exp(pred_ci$fit - 1.96 * pred_ci$se.fit),
+    upper = exp(pred_ci$fit + 1.96 * pred_ci$se.fit)
+  )
+
+```
+
+
+```{r}
+
+# Model results 
+model_results <- tidy(fish_glm) |>
+  filter(term != "(Intercept)") |>
+  mutate(
+    lower = estimate - 1.96 * std.error,
+    upper = estimate + 1.96 * std.error,
+    ratio = exp(estimate),
+    ratio_lower = exp(lower),
+    ratio_upper = exp(upper),
+    term = recode(term,
+      "estuary_typeTemporarily Closed" = "Temporarily Closed",
+      "regionNorth" = "Region: North",
+      "regionSouth" = "Region: South",
+      "log(effort)" = "log(Effort)",
+      "estuary_classLagoonal" = "Class: Lagoonal",
+      "estuary_classRiverine" = "Class: Riverine",
+      "log(area_km2)" = "log(Area)"
+    )
+  )
+
+# Table for model results
+model_results |>
+  select(term, estimate, std.error, p.value) |>
+  gt() |>
+  tab_header(title = "Poisson GLM Results") |>
+  cols_label(
+    term = "Predictor",
+    estimate = "Coefficient",
+    std.error = "SE",
+    p.value = "p-value"
+  ) |>
+  fmt_number(
+    columns = c(estimate, std.error),
+    decimals = 2
+  ) |>
+  fmt(
+    columns = p.value,
+    fns = function(x) ifelse(x < 0.001, "<0.001", sprintf("%.3f", x))
+  ) |>
+  tab_options(
+    table.width = pct(80),
+    data_row.padding = px(3),
+    table.font.size = px(14)
+  )
+
+# Rate ratio graph
+model_results |>
+  mutate(term = fct_rev(fct_inorder(term))) |>
+  ggplot(aes(x = ratio, y = term)) +
+  geom_vline(xintercept = 1, linetype = "dashed") +
+  geom_errorbar(
+    aes(xmin = ratio_lower, xmax = ratio_upper),
+    orientation = "y",
+    width = 0.2
+  ) +
+  geom_point(size = 3) +
+  labs(
+    x = "Rate Ratio (95% CI)",
+    y = NULL,
+    title = "Poisson Model Rate Ratios",
+    caption = "Reference categories: Perennially Open (estuary type), Central (region), Embayment (estuary class)"
+  ) +
+  theme(
+    plot.title = element_text(hjust = 0.5),
+    plot.caption = element_text(hjust = 0.5),
+    plot.caption.position = "plot"
+  )
+
+```
+
+
+## Visualizing the Predictions
+
+Predicted fish species richness, with 95% confidence intervals, was plotted with observed species richness by estuary type and region. Predictions were calculated for combinations of estuary type, class, and region found in the data, with sampling effort and estuary area held at their median values.
+
+Observed species richness varied around the predicted values, particularly in the Southern and Central regions. The Southern riverine group had a wide confidence interval, which could be due to its small sample size of only two sampling events from one estuary.
+
+Southern estuaries had the highest predicted mean richness, while Northern estuaries had the lowest. Within each region, there was little difference in predicted mean richness between temporarily closed and perennially open estuaries.
+
+Not all estuary classes were represented within both estuary types in each region, which limits direct comparisons between perennially open and temporarily closed estuaries of the same class.
+
+
+
+```{r}
+#| fig-align: center
+#| fig-width: 9
+# Graph with only predictions for combinations actually in data
+
+estuary_richness |>
+  ggplot(aes(
+    x = estuary_type,
+    y = richness
+  )) +
+  geom_jitter(aes(fill = estuary_class, shape = "Observed Data"),
+    width = 0.2,
+    height = 0,
+    alpha = 0.35,
+    size = 2) +
+  facet_wrap(~region) +
+  theme(
+    plot.title = element_text(hjust = 0.5)) +
+  labs(
+    x = "Estuary Type",
+    y = "Species Richness per Sampling Event",
+    title = "Fish Species Richness by Estuary Type and Region",
+    fill = "Estuary Class",
+    shape = NULL
+  ) +
+  geom_errorbar(
+    data = dc_grid,
+    aes(
+      y = lambda,
+      ymin = lower,
+      ymax = upper,
+      group = estuary_class
+    ),
+    width = 0.3,
+    position = position_dodge(width = 0.4, preserve = "single")
+  ) +
+  geom_point(
+    aes(y = lambda, fill = estuary_class, shape = "Model Prediction"),
+    data = dc_grid,
+    size = 4,
+    position = position_dodge(width = 0.4, preserve = "single")
+  ) +
+  scale_fill_brewer(
+    palette = "Dark2",
+    limits = c("Embayment", "Lagoonal", "Riverine")
+  ) +
+  scale_shape_manual(values = c("Observed Data" = 21, "Model Prediction" = 23)) +
+  guides(fill = guide_legend(override.aes = list(shape = 21, size = 3)))
+```
+
+
+# Limitations
+
+Generally, closed estuaries were smaller than open estuaries, which limited the comparisons that could be made between estuaries of similar size. Area was included in the model, but the limited overlap in estuary sizes made comparisons less certain. Only 3 riverine estuaries were included, which limited comparisons between classes, making estimates less precise.
+
+Site ID was not included in the final model, so differences between individual estuaries and repeated sampling at one site were not accounted for. This could affect the standard errors, confidence intervals, and p-values.
+
+Perennially open and temporarily closed estuaries were the estuary types being compared, but the status of the estuary mouth at the time of sampling was not noted so status could not be included. Species richness only measures the number of different species, not which ones, so differences in community composition between estuary types could not be assessed. Fish that were not identified to the species level were excluded, and beach seine surveys may miss some species, so observed species richness may be underestimated.
+
+Freshwater inflow, which was not measured, may influence both whether an estuary's mouth closes and which fish are present, so the results show associations rather than causal effects.
+
+
+# Conclusion
+
+Fish species richness in temporarily closed estuaries was expected to be approximately 15% lower than in perennially open estuaries, after accounting for region, estuary class, sampling effort, and area. However, this was not significantly different than what could be expected by random chance alone. Therefore, this analysis did not find evidence of an association between estuary mouth connectivity (`estuary_type`) and fish species richness.
+
+Region, estuary area, and sampling effort were significantly associated with fish species richness. The northern and southern regions had large differences in species richness compared to the central region (reference), with the northern region having about 40% lower richness and the southern region about 50% higher. Regions could have different habitat and geographical factors, such as climate, turbidity, salinity, temperature, freshwater inflow, and nutrients, which may influence these differences. Estuary area and sampling effort were positively associated with fish species richness, which is consistent with the ecological patterns of the species–area relationship (SAR) and the species–sampling effort relationship (SSER). 
+
+Future analysis using a Poisson generalized linear mixed model could account for repeated sampling of the same site, and additional habitat variables could be included. Including additional estuaries, estuary mouth status at the time of sampling, flow, or abundance could help clarify the relationship between estuary mouth connectivity and fish species richness in California estuaries. As California's estuaries face increasing pressure from climate change and development, these insights could help guide conservation and restoration decisions.
